@@ -1,0 +1,277 @@
+#+TITLE: Sampling depth and the shape of per-cell count distributions: preliminary literature notes
+#+DATE: 2026-12-08
+#+AUTHOR: Prepared for Aaron Osgood-Zimmerman (by Claude)
+
+* What this file is, and how far to trust it
+
+A moderately deep scan, done in about 20 web searches on 2026-12-08, to shape the
+literature-review prompt for Sam Raredon (file =lit-review-prompt-for-sam.txt= in this
+folder). It is not the review itself.
+
+Evidence levels used below:
+
+- [S] = the paper's existence, venue, and an abstract-level summary were confirmed by a
+  web search result on 2026-12-08. I did not read any full text.
+- [M] = from my memory only. Not confirmed in this session. Treat as a lead to check.
+
+No claim below rests on a full-text reading. Every "the paper shows" should be read as
+"the abstract or a search summary says".
+
+* 1. The problem, restated against Sam's manuscript
+
+Source: =~/Downloads/Quantification_of_Geometric_Form_in_Data.pdf= (draft dated
+2026-07-13), Methods section 4.9 "Single-cell data" (PDF pages 7 to 8) and Results
+section 3.5 "NR-PDKL identifies cancer in situ" (PDF page 16).
+
+NR-PDKL is the manuscript's name for "Null-Referenced Pairwise Distance Kullback-Leibler
+Divergence": the Kullback-Leibler (KL) divergence between the histogram of pairwise
+distances among a set of points and the same histogram under a uniform null.
+
+In the single-cell application (section 4.9) the construction is:
+
+1. Data: 10x Xenium human breast cancer, 167,780 cells, 313-gene targeted panel, raw
+   integer counts, no normalization.
+2. For each cell, the detected genes (count > 0) are treated as points on a
+   one-dimensional count axis.
+3. The histogram of pairwise distances |x_g - x_h| between those points is compared, by
+   KL divergence, to the histogram expected when the same number of genes is placed
+   uniformly on the count axis.
+4. Cells are grouped by number of detected genes. The upper edge of the count axis is
+   set per group by an envelope just above the maximum observed count.
+
+My reading of what this implies (my own derivation, not checked with Sam):
+
+- Because the points live on one axis, the pairwise-distance histogram of a cell is a
+  function of that cell's count histogram alone: n_k = number of genes observed at
+  count k, for k = 1, 2, ... Gene identities do not enter.
+- So the object being measured per cell is the zero-truncated "abundance frequency"
+  vector (n_1, n_2, ...). Ecologists call the same object a species abundance
+  distribution, with genes in the role of species and transcripts in the role of
+  individuals.
+- Under a Poisson measurement layer, x_g ~ Poisson(s_c * lambda_g), where lambda_g is
+  the latent expression of gene g in the cell and s_c is the cell's overall sampling
+  rate. Then the count histogram is a Poisson mixture whose mixing distribution G_c is
+  the distribution of s_c * lambda_g across the panel's genes.
+- Three parts of the statistic therefore move with s_c: (a) which genes clear zero and
+  are included at all, (b) the shape of the histogram among included genes, and (c) the
+  null, through the number of detected genes and the envelope on the maximum count.
+- This gives one precise version of Sam's remark that shallow and deep samples
+  "estimate different things": the plug-in statistic computed on observed counts
+  converges to a functional of the thinned distribution, which depends on s_c, and not
+  to a functional of G_c at a reference depth.
+
+The manuscript already treats depth as a confounder. Section 3.5 (PDF page 16) says
+"NR-PDKL is not entirely invariant with count depth" and controls for it by
+depth-binned AUROC (area under the receiver operating characteristic curve) and 1:1
+depth matching. That controls the comparison between groups. It does not change what
+the statistic estimates at a given depth, and it does not reduce draw-to-draw variance.
+
+* 2. Has a measurement layer on top of a latent expression model been tried? Yes.
+
+** 2a. The general framing exists and is well known
+
+- Sarkar and Stephens 2021, "Separating measurement and expression models clarifies
+  confusion in single-cell RNA sequencing analysis", Nature Genetics 53:770-777,
+  doi:10.1038/s41588-021-00873-4. [S] Argues for splitting models into an expression
+  model (true levels across cells) and a measurement model (the capture process), with
+  Poisson as the starting measurement model.
+  https://www.nature.com/articles/s41588-021-00873-4
+- Wang, Huang, et al. 2018, DESCEND, "Gene expression distribution deconvolution in
+  single-cell RNA sequencing", PNAS, doi:10.1073/pnas.1721085115. [S] Recovers the
+  cross-cell distribution of true expression for a gene using Efron's g-modeling
+  (empirical Bayes deconvolution). Reports that Poisson noise is adequate for UMI
+  (unique molecular identifier) counts once cell-level efficiency is accounted for, and
+  that the approach gives estimates of the Gini coefficient and coefficient of
+  variation of the true distribution. This is the closest single paper to "estimate the
+  shape of the latent distribution, not of the observed counts".
+  https://pmc.ncbi.nlm.nih.gov/articles/PMC6048536
+- Zhang, Ntranos and Tse 2020, "Determining sequencing depth in a single-cell RNA-seq
+  experiment", Nature Communications, doi:10.1038/s41467-020-14482-y. [S] Poisson
+  sampling model. Finds that the plug-in estimator is not the best one and that an
+  empirical Bayes estimator is preferred. Directly about depth.
+  https://www.nature.com/articles/s41467-020-14482-y
+- Kim et al. 2024, memento, Cell, doi:10.1016/j.cell.2024.09.044. [S] Method-of-moments
+  estimators for mean, variability and gene correlation under a sampling model, with
+  resampling for intervals. (My memory says the sampling model is hypergeometric. The
+  search did not confirm that detail.)
+- Su et al. 2023, CS-CORE, Nature Communications, doi:10.1038/s41467-023-40503-7. [S]
+  Co-expression estimation that "explicitly models sequencing depth variations and
+  measurement errors", with latent true expression. Reports inflated false positives
+  for methods that ignore this.
+- Efron 2016, "Empirical Bayes deconvolution estimates", Biometrika 103(1):1-20,
+  doi:10.1093/biomet/asv068, with the R package deconvolveR. [S] The general
+  statistical tool behind DESCEND.
+- Other implementations of the same hierarchical idea: SAVER, scVI, DCA, bayNorm,
+  BASiCS, Sanity. [M]
+
+** 2b. The zero question was argued out
+
+- Svensson 2020, "Droplet scRNA-seq is not zero-inflated", Nature Biotechnology
+  38:147-150. [S] Zeros in technical-control droplet data match count statistics.
+- Jiang et al. 2022, "Statistics or biology: the zero-inflation controversy about
+  scRNA-seq data", Genome Biology 23:31. [S] Review that separates biological from
+  non-biological zeros.
+- Choi et al. 2020, Genome Biology. [S] A partial counterpoint: finds zero inflation in
+  some genes, still recommends a negative binomial reference model.
+- Zhao et al. 2022, "Modeling zero inflation is not necessary for spatial
+  transcriptomics", Genome Biology 23:118. [S] 20 datasets, 11 technologies. Poisson or
+  negative binomial is reported sufficient for most genes.
+
+** 2c. Normalization changes shape in a depth-dependent way
+
+- Lause, Berens and Kobak 2021, analytic Pearson residuals, Genome Biology. [S]
+- Ahlmann-Eltze and Huber 2023, "Comparison of transformations for single-cell RNA-seq
+  data", Nature Methods, doi:10.1038/s41592-023-01814-1. [S]
+- Booeshaghi and Pachter on log(x+1). [M, only seen as a citation inside the
+  Ahlmann-Eltze paper]
+
+Limitation that matters for us: nearly all of section 2 deconvolves across cells, one
+gene at a time. Sam's object runs the other way: across genes, within one cell. I did
+not find a paper that does the within-cell version for single-cell or spatial data.
+Absence in about 20 searches is weak evidence. Sam's review should test this directly.
+
+* 3. The within-one-sample version is old in other fields
+
+This is where I would expect most of the reusable machinery to be.
+
+** 3a. Ecology: species abundance distributions under sampling
+
+- Preston's "veil line" (1948): a lognormal community looks monotone decreasing in a
+  small sample because rare species fall below detection. The Poisson-lognormal is the
+  standard sampled form, with maximum likelihood fitting from Bulmer 1974. [S, via
+  secondary sources]
+- The veil-line account is contested (Dewdney 1998, Clarke and colleagues 2005). A 2023
+  global analysis in Nature Ecology and Evolution (doi:10.1038/s41559-023-02173-y)
+  reports the Poisson-lognormal as the best fit for most classes. [S]
+- Chao et al. 2014, "Rarefaction and extrapolation with Hill numbers", Ecological
+  Monographs 84(1):45-67. [S] Hill numbers are diversity indices of order q, with q = 0
+  richness, q = 1 the exponential of Shannon entropy, q = 2 inverse Simpson. The paper
+  gives depth-standardized estimators with bootstrap intervals, and reports that
+  long-range extrapolation is weak. Chao and Jost 2012 standardize by sample coverage
+  (the share of the population belonging to observed species) as an alternative to
+  standardizing by sample size. [S]
+- Willis 2019, "Rarefaction, alpha diversity, and statistics", Frontiers in
+  Microbiology, doi:10.3389/fmicb.2019.02407. [S] Argues that plug-in diversity
+  estimates are biased when taxa go unobserved, that rarefying (downsampling to equal
+  depth) is not the remedy, and that diversity should be estimated with unobserved
+  species and measurement error modeled. This is nearly Aaron's proposal, stated for
+  the microbiome.
+
+** 3b. Information theory and statistics: functionals of undersampled distributions
+
+- Entropy estimators for the undersampled regime: Nemenman-Shafee-Bialek (NSB),
+  Chao-Shen, Grassberger (2003, updated 2021). [S] Hernandez, Roman and Nemenman state
+  that no estimator can be universally unbiased in this regime. [S, one-line summary]
+- Valiant and Valiant 2017, "Estimating the unseen", Journal of the ACM. [S] Entropy
+  and support size can be estimated from O(n / log n) samples for support size n, with
+  a matching lower bound. This is a hard limit on what any method can recover, and it
+  is worth stating to Sam as such.
+- Efron's g-modeling (section 2a) applies here unchanged: estimate G_c, then compute
+  any functional of it.
+
+** 3c. Consequence for Sam's statistic
+
+Rough arithmetic, labeled as such: one benchmark reports an average of 186.6 reads per
+cell for Xenium under default segmentation [S, a single number from one preprint
+summary, not checked against the breast dataset]. With a 313-gene panel that is well
+under one count per gene per cell on average. So a single cell carries little
+information about its own G_c. Any within-cell deconvolution would probably need to
+borrow strength across cells (cell type, spatial neighbors). That is the role a
+hierarchical model would play, and it is the part I have not found done. It also means
+the estimate for a cell would partly reflect its neighbors or its type, which changes
+the meaning of a per-cell score. That trade-off should be put to Sam.
+
+* 4. Entropy of single-cell transcriptomes and depth
+
+- Teschendorff and Enver 2017 (SCENT, signaling entropy), Nature Communications,
+  doi:10.1038/ncomms15599. [S] Already cited in Sam's draft (reference 13).
+- Gulati et al. 2020 (CytoTRACE): uses the number of detected genes per cell as a
+  potency signal, smoothed across similar cells. [S, secondary] The number of detected
+  genes is strongly depth dependent, so this literature must have dealt with depth
+  somehow. I did not find a focused critique. One search surfaced a paper arguing that
+  gene-diversity methods "cannot reliably reflect the true developmental potential"
+  (arXiv 2309.13518). [S, one-line summary only]
+- A cardiomyocyte transcriptomic-entropy paper (bioRxiv 2020.04.02.022632) handles
+  depth by subsampling to a common depth and keeping cells with more than 1,000
+  detected genes. [S]
+
+I found no paper that applies an undersampling-corrected entropy or Hill-number
+estimator to per-cell transcriptomes. Again, weak evidence of absence.
+
+* 5. The sampling layer in imaging-based spatial data is not only thinning
+
+Xenium and similar platforms differ from droplet sequencing in ways that matter for
+"fix the sampling layer from known methodology":
+
+- Panel selection. 313 genes chosen for cell typing are not a random sample of the
+  transcriptome. The statistic describes the panel, not the cell. [my inference]
+- Detection efficiency varies by platform and probably by gene. Benchmarks: a Broad
+  Institute FFPE (formalin-fixed paraffin-embedded) comparison of Xenium, MERSCOPE and
+  CosMx in Nature Communications, and a lung and mesothelioma comparison in Nature
+  Communications 2025 with mixed rankings. [S]
+- Segmentation error adds counts that belong to neighbors. Mitchel et al., "Impact and
+  correction of segmentation errors in spatial transcriptomics", Nature Genetics 2026.
+  [S, title only] A Helmholtz Munich preprint reports that in a 10 micrometer Xenium
+  mouse brain section only 79% of cells kept the same cell type between top and bottom
+  virtual sub-slices. [S] A 2026 preprint (DeLeakage) models transcript leakage between
+  neighboring cells with a Bayesian hierarchical model. [S]
+- Consequence: the measurement layer produces false non-zeros as well as false zeros.
+  A count of 1 from a neighbor adds a point at the low end of the count axis, which is
+  exactly where Sam's histogram is most sensitive. A pure Poisson-thinning layer would
+  miss this. [my inference]
+- A tissue section cuts through cells, so the fraction of each cell's volume that is
+  sampled varies. I did not find a direct treatment of this. [gap in my search]
+- Library size in spatial data carries biology (cell size, cell type, tissue region).
+  Bhuva et al. 2024, "Library size confounds biology in spatial transcriptomics data",
+  Genome Biology, doi:10.1186/s13059-024-03241-7 [S], and Atta et al., "Gene count
+  normalization in single-cell imaging-based spatially resolved transcriptomics" [S,
+  title and secondhand summary]. So s_c cannot be treated as purely technical. Section
+  3.5 of Sam's draft says the same thing about malignant cells.
+
+* 6. Side note outside the sampling question: prior art for the statistic itself
+
+The draft's Discussion (PDF page 18) says the authors "have yet to find a single
+existing measure" with the same behavior and concludes NR-PDKL "is genuinely novel".
+Histograms of pairwise distances as shape descriptors have a literature that the draft
+does not cite:
+
+- Osada, Funkhouser, Chazelle and Dobkin 2002, "Shape distributions", ACM Transactions
+  on Graphics. [S] The D2 descriptor is the histogram of distances between random
+  point pairs on a 3D model, compared across objects. Sam's section 3.3 uses 3D models.
+- Boutin and Kemper, "On reconstructing n-point configurations from the distribution
+  of distances" (about when the distance distribution determines the configuration),
+  and Memoli's work relating distance distributions to Gromov-Wasserstein distances.
+  [M, not confirmed by search]
+
+Referencing the distance histogram to a null ensemble by KL divergence may still be
+new. I have not checked. As a coauthor Aaron may want this looked at before
+submission. It is included as an optional second question in the prompt.
+
+* 7. My current view (opinion, low confidence)
+
+1. The idea "put a measurement layer on a latent expression model" is established for
+   single-cell data, per gene across cells.
+2. The idea "estimate a diversity or shape functional of one undersampled sample while
+   modeling the unseen part" is established in ecology, microbiome statistics and
+   information theory.
+3. I did not find the two combined for the per-cell, across-gene shape in imaging-based
+   spatial data. If that holds up under Sam's review, the open piece is narrow: a
+   hierarchical model that pools across cells to estimate each cell's latent abundance
+   distribution, with a platform-specific measurement layer that includes
+   misassignment, feeding a shape statistic with uncertainty.
+4. Known limits apply whatever we do (section 3b): at well under one count per gene,
+   much of the latent shape is not identifiable from one cell.
+5. A cheap first test before any modeling: compute an existing undersampling-corrected
+   estimator (for example coverage-standardized Hill numbers) on Sam's simulated draws
+   and see how much of the draw-to-draw variation goes away. That is a different
+   statistic from NR-PDKL, so a result either way speaks to those estimators and not to
+   a corrected NR-PDKL.
+
+* 8. What I did not do
+
+- No full-text reading of any paper.
+- No search of the imaging-platform vendors' technical notes on detection efficiency.
+- No search for spot-based platforms (Visium, Slide-seq, Stereo-seq) beyond Zhao 2022.
+- No look at Sam's simulation code, so I do not know which sampling mechanism his
+  simulated draws use.
+- No check of the three RaredonLab GitHub repositories named in the draft.

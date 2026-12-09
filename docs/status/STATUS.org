@@ -13,9 +13,17 @@ status doc in this directory. Git history holds older versions of this file.
 - Open Aaron todos: wait for Sam's reply on the eight items emailed 2026-11-24 (title, tissue-domain material, Discussion cuts, Visium paragraph, Figs 1 and 2 and the graphical abstract, biology read, annotation wording, AI-use disclosure), which blocks everything else; optionally record the inlabru version of the cluster refits.
 - Still running: nothing.
 
+** sampling-depth-lit-review
+- Latest status doc: [[file:2026-12-08a-sampling-depth-lit-review.org]] (2026-12-08)
+- State: separate from the PLOS ONE paper. AOZ and Sam are considering a hierarchical model with an explicit sampling layer for Sam's per-cell shape statistic (NR-PDKL). A literature-review prompt was written and AOZ sent it to Sam on 2026-12-08. First-pass notes are in docs/sampling-depth-lit-review/.
+- Next agent action: wait for Sam's literature review, then compare it with docs/sampling-depth-lit-review/2026-12-08-sampling-depth-lit-notes.org.
+- Open Aaron todos: optionally tell Sam that pairwise-distance histograms as shape descriptors have uncited prior art (Osada et al. 2002), since the manuscript draft claims novelty; optionally suggest testing coverage-standardized Hill numbers on Sam's simulated draws. Neither blocks anything.
+- Still running: nothing.
+
 * Dormant or closed
 
 * All status docs (newest first)
+- [[file:2026-12-08a-sampling-depth-lit-review.org]] 2026-12-08 sampling-depth-lit-review: literature-review prompt sent to Sam; first-pass notes written.
 - [[file:2026-11-24b-plosone-uncertainty-pivot.org]] 2026-11-24 plosone-uncertainty-pivot: read-through comments addressed, Discussion reorganized, draft sent to Sam.
 - [[file:2026-11-24a-plosone-uncertainty-pivot.org]] 2026-11-24 plosone-uncertainty-pivot: review, verification and voice rewrite done; AOZ mid read-through of paper-plos-voice.tex.
 - [[file:2026-10-29a-plosone-uncertainty-pivot.org]] 2026-10-29 plosone-uncertainty-pivot: reframed revision drafted on uncertainty-pivot; awaiting Sam.
