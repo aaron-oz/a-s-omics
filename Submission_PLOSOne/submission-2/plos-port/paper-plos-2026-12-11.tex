@@ -171,7 +171,7 @@ All ligand-receptor connectivity tools combine information from the ligand with 
 
 By applying spatial statistics to the raw counts, rather than to normalized counts, the model outputs estimate a proxy for local ligand-receptor binding \textit{density}, which is an absolute quantity. This differs from the relative connectivity \textit{character} that is the focus of many cell-to-cell communication tools, including our prior work \cite{Raredon2022}, and it can be normalized afterwards to yield that more familiar quantity. Because the fitted fields are continuous and share information between nearby locations, no local neighborhoods need to be constructed before the ligand and the receptor are combined.
 
-\sam{You suggested starting the first paragraph at its last sentence and perhaps cutting the whole subsection. Compromise: the subsection is cut to about a third of its length and merged with what remains of the convolution methods. It is not cut entirely because every result uses the common minimum and rests on the transcript-to-protein assumption, so both have to be stated before the model. With the ELSA comparison gone, the operator is now justified by the one-to-one binding bound alone.}
+\sam{You suggested starting the first paragraph at its last sentence and perhaps cutting the whole subsection. Compromise: the subsection is cut from about 475 words to about 300 and merged with what remains of the convolution methods. It is not cut entirely because every result uses the common minimum and rests on the transcript-to-protein assumption, so both have to be stated before the model. With the ELSA comparison gone, the operator is now justified by the one-to-one binding bound alone.}
 
 \subsubsection*{Principles of spatial modeling}
 
@@ -248,7 +248,7 @@ Stereo-seq captures polyadenylated RNA on a chip patterned with DNA nanoball spo
 
 From this atlas we selected a single section from embryonic day 16.5, section identifier \texttt{E16.5\_E1S3}, and within it a single field of view of 10,000 by 6,500 spots, spanning $x$ from 15000 to 25000 and $y$ from 11500 to 18000 in raw chip coordinates (Fig~\ref{fig:data_param}). The field of view was chosen to be visually recognizable to both experts and non-specialists and to contain several distinct organs. At the bin size used throughout (bin 50, meaning a $50\times50$ block of capture spots), it comprises 26,000 spatial locations.
 
-\sam{You suggested cutting most of these two paragraphs. Compromise: they are cut to about half. What remains is kept because Reviewer 1 wrote that the description of the sample ``is missing and lacks details'', and because every distance later in the paper is given in these spot and bin units.}
+\sam{You suggested cutting most of these two paragraphs. Compromise: they are cut from about 250 words to about 160. What remains is kept because Reviewer 1 wrote that the description of the sample ``is missing and lacks details'', and because every distance later in the paper is given in these spot and bin units.}
 
 \subsubsection*{Dataset preprocessing}
 
