@@ -93,6 +93,14 @@ are not diff markup.
 Emacs. When his edit is finished it is folded back into `paper-plos.tex` (copy it over, then set
 the two switches below for the upload).
 
+**Update 2026-12-11.** `plos-port/paper-plos-2026-12-11.tex` is the pass on Sam's comments of
+2026-12-07 (index in `feedback-from-sam-2026-12-10/comments-index.org`): Methods and Results
+separated, the tissue-domain material cut, reading by eye demoted. `paper-plos-2026-11-24.tex` is
+kept unchanged as the version Sam annotated. Red `\sam{...}` notes mark where a comment of his was
+compromised on or not taken; redefine the macro as empty to hide them. The marked-up copy of the
+pass, `paper-plos-2026-12-11-changes.pdf`, is built as in (b) below with old2.tex and new2.tex set
+to the two dated files.
+
 Two switches near the top of `paper-plos-2026-11-24.tex`:
 
 - `\plosmarginfalse` (current) gives 1 in margins for proofreading. Set `\plosmargintrue` for the
