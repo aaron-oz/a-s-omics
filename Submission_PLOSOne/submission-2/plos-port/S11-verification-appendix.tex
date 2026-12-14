@@ -1,0 +1,45 @@
+% S11 Appendix. Verification checks.
+% PLOS ONE PONE-D-26-04349, Osgood-Zimmerman & Raredon. Supporting Information.
+% Text moved from the Methods and Results of the main text on 2026-12-14, when the checks were
+% reduced there to one summary paragraph. Numbers are unchanged; only cross-references were adapted.
+% Compile: pdflatex x2 (no bibliography).
+\documentclass[10pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\usepackage{parskip}
+\begin{document}
+\begin{center}
+{\large\bfseries S11 Appendix. Verification checks.}\\[4pt]
+\emph{Osgood-Zimmerman \& Raredon}
+\end{center}
+
+This appendix reports in full the checks that are summarized in the subsection ``Verification of the computations'' of the main text. Section, figure and table names refer to the main text.
+
+\section*{What was fixed in advance, and what was added afterwards}
+
+The regions, the transects, the threshold and the randomly drawn example pairs were fixed before any posterior comparison was computed. Five elements were added afterwards. These are the posterior with its spatial correlation removed, the block-level comparison, the PKM-CD44 example, the \textit{looks different} labels at single positions, and the rank test on the observed per-bin scores. The first four were specified before their own results were computed, whereas the rank test on the observed scores was added after the other results were known. The dated design document that records this is provided with the code.
+
+\section*{Reproduction of the stored fits by the refits}
+
+The joint posterior draws come from refits of the 790 genes needed by the 1,477 ligand-receptor pairs. We compared each refit with the stored fit through the per-bin posterior medians and 95\% interval widths. For 778 of the 790 genes, the refit reproduced the stored values to within Monte Carlo error. For the remaining 12, most of them sparsely detected and used in only 17 of the 1,477 ligand-receptor pairings, the refit differed by more than Monte Carlo error, and we could not establish why. We kept those 17 pairs and flagged them. Excluding them changes no regional count by more than about 1\% and no cross-field count by more than about 2\% (S9 Table).
+
+\section*{Number of posterior draws}
+
+To check that 1,000 draws suffice for the regional intervals, we recomputed the 91 regional intervals of the example pairs on the first and second 500 draws separately. The interval endpoints differed between the two halves by a median of 0.025 on the log scale (4.5\% of the interval width, and at most 0.27), and only one credible call in 91 changed.
+
+The excursion sets are less stable than the intervals. A set is grown for as long as the fraction of draws in which every location in it exceeds zero remains at least 0.95, and that fraction is itself a Monte Carlo estimate. With 1,000 draws its standard error near 0.95 is about 0.007, so the sets carry a margin of that order. To gauge the effect, we recomputed the whole-field sets of the figure of whole-field comparisons on the first and second 500 draws separately. The bin-level sets computed on each half of the draws were 6\% to 29\% larger than the full-draw sets, whereas the block-level sets were within 7\%. For \textit{Cd44} and PKM-CD44, more than 97\% of the full-draw set lay inside each half-draw set, but for the sparse cross-field comparison only 79\% and 83\% of it did. The sizes of bin-level sets for sparse fields should therefore be read as approximate to within roughly 10\% to 20\%, and for the sparsest comparison about one bin in five of the set also depends on the draws.
+
+\section*{Agreement of two independent runs}
+
+The 91 regional comparisons of the seven example pairs (13 region comparisons each) were computed both in a local pilot and in the run on the computing cluster, with different random seeds and on different machines. The two runs agreed in 90 of the 91 credible calls, and the one disagreement had a lower interval endpoint near 1 in both runs (0.98 and 1.01). In the cluster run the posterior draws were stored as 16-bit integers on the log scale with a resolution of 0.001, which changes no reported quantity at the precision given.
+
+\section*{Sensitivity to the priors}
+
+We refitted the 13 genes of the seven example pairs with the range prior halved, with it doubled, and with the prior on the marginal standard deviation relaxed by a factor of ten ($P(\sigma_i > 1) = 0.05$), and recomputed the same 91 comparisons. Halving or doubling the range prior changed no credible call and left the median interval width unchanged to within 0.5\%. Relaxing the prior on the marginal standard deviation altered two calls of 91 (both from credible to not credible), with a median width ratio of 0.99 (range 0.67 to 1.15), which is of the same order as the one call that changes between two halves of the posterior draws.
+
+\section*{The lognormal approximation behind the comparison of the plug-in map with the posterior}
+
+The comparison of the plug-in map with the posterior median and the posterior mean of the interaction field approximates each marginal posterior by a lognormal distribution matched to its stored median and 95\% interval. We checked the approximation in three ways. First, on the log scale the stored intervals were close to symmetric (median ratio of upper to lower half-width 0.998, with 90\% of gene-bin combinations between 0.88 and 1.12, over all bins of the 790 genes that enter the pairs). Second, the implied posterior means agreed with the stored ones to within 10\% for 90\% of feature-bin combinations. Third, for the seven example pairs we compared the approximation with the joint posterior draws. The approximate and draw-based posterior medians of the interaction field differed by a median of 0.02 to 0.06 on the log scale per pair (90th percentile 0.05 to 0.15, Pearson correlation over bins at least 0.997), which is comparable to the Monte Carlo error of a per-bin median from 1,000 draws. For single pairs with little overstatement, the share of bins overstated by more than 10\% differed between the approximation and the draws by up to 15 percentage points. The percentages reported for the plug-in map in the main text should therefore be read as approximate.
+
+\end{document}

@@ -101,6 +101,14 @@ compromised on or not taken; redefine the macro as empty to hide them. The marke
 pass, `paper-plos-2026-12-11-changes.pdf`, is built as in (b) below with old2.tex and new2.tex set
 to the two dated files.
 
+**Update 2026-12-14 (supporting items).** In `paper-plos-2026-12-11.tex` the supporting items
+are renumbered after the tissue-domain cut: the old S5, S6, S7, S10 and S15 are dropped, S16 is
+to be attached to the response letter, and old S8, S9, S11, S12, S13, S14 are now S5, S6, S7, S8,
+S9, S10. A new S11 Appendix (`plos-port/S11-verification-appendix.tex`, pdflatex twice, 2 pages)
+holds the verification checks. Not yet done: the staged files in `supporting-information/` and
+their README still carry the old numbers, as do `response-to-reviewers.tex`, the S13 Table source
+and `S9-notation-to-code.tex`.
+
 Two switches near the top of `paper-plos-2026-11-24.tex`:
 
 - `\plosmarginfalse` (current) gives 1 in margins for proofreading. Set `\plosmargintrue` for the
