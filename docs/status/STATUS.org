@@ -7,10 +7,10 @@ status doc in this directory. Git history holds older versions of this file.
 
 * Active lines of work
 ** plosone-uncertainty-pivot
-- Latest status doc: [[file:2026-11-24b-plosone-uncertainty-pivot.org]] (2026-11-24)
-- State: AOZ finished his read-through, all 24 of his comments were addressed, and the draft was emailed to Sam on 2026-11-24. The working manuscript is Submission_PLOSOne/submission-2/plos-port/paper-plos-2026-11-24.tex (renamed from paper-plos-voice.tex) on branch uncertainty-pivot (through 106bf1f, pushed, not merged).
-- Next agent action: when Sam replies, apply his answers, then update the response letter, copy the draft over paper-plos.tex and build the PLOS marked-up copy.
-- Open Aaron todos: wait for Sam's reply on the eight items emailed 2026-11-24 (title, tissue-domain material, Discussion cuts, Visium paragraph, Figs 1 and 2 and the graphical abstract, biology read, annotation wording, AI-use disclosure), which blocks everything else; optionally record the inlabru version of the cluster refits.
+- Latest status doc: [[file:2026-12-14a-plosone-uncertainty-pivot.org]] (2026-12-14)
+- State: Sam's 90 notes of 2026-12-07 were applied and the paper was tightened. The working manuscript is Submission_PLOSOne/submission-2/plos-port/paper-plos-2026-12-11.tex on branch uncertainty-pivot (through e29ec3d, pushed, not merged to main), with a new supplement, S11-verification-appendix.tex. It is in the shared Dropbox folder with 13 red notes to Sam and waits for his reading. The response letter and cover letter are not yet updated.
+- Next agent action: when Sam replies, apply his answers to the red notes and remove them, then update the response letter and cover letter (new title, new supporting-item numbers, the tissue-domain controls reported to Reviewer 2).
+- Open Aaron todos: read the 13 red notes to Sam in paper-plos-2026-12-11.pdf before he does; tell Sam the draft is ready, which starts the review everything else waits on; ask Sam for his biology read of the example pairs, his additions to the AI-use disclosure, whether he wants a figure for the three-in-ten result, which values his lab feeds a Wilcoxon test, and whether the cut tissue-domain work is planned as a second paper.
 - Still running: nothing.
 
 ** sampling-depth-lit-review
@@ -23,6 +23,7 @@ status doc in this directory. Git history holds older versions of this file.
 * Dormant or closed
 
 * All status docs (newest first)
+- [[file:2026-12-14a-plosone-uncertainty-pivot.org]] 2026-12-14 plosone-uncertainty-pivot: Sam's notes applied, Methods and Results separated, tissue-domain material cut, new draft and verification supplement in Dropbox for Sam.
 - [[file:2026-12-08a-sampling-depth-lit-review.org]] 2026-12-08 sampling-depth-lit-review: literature-review prompt sent to Sam; first-pass notes written.
 - [[file:2026-11-24b-plosone-uncertainty-pivot.org]] 2026-11-24 plosone-uncertainty-pivot: read-through comments addressed, Discussion reorganized, draft sent to Sam.
 - [[file:2026-11-24a-plosone-uncertainty-pivot.org]] 2026-11-24 plosone-uncertainty-pivot: review, verification and voice rewrite done; AOZ mid read-through of paper-plos-voice.tex.
