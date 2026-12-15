@@ -20,7 +20,7 @@ This appendix reports in full the checks that are summarized in the subsection `
 
 \section*{What was fixed in advance, and what was added afterwards}
 
-The regions, the transects, the threshold and the randomly drawn example pairs were fixed before any posterior comparison was computed. Five elements were added afterwards. These are the posterior with its spatial correlation removed, the block-level comparison, the PKM-CD44 example, the \textit{looks different} labels at single positions, and the rank test on the observed per-bin scores. The first four were specified before their own results were computed, whereas the rank test on the observed scores was added after the other results were known. The dated design document that records this is provided with the code.
+The regions, the transects, the threshold and the randomly drawn example pairs were fixed before any posterior comparison was computed. Five elements were added afterwards. These are the posterior with its spatial correlation removed, the block-level comparison, the PKM-CD44 example, the \textit{looks different} labels at single positions, and the rank test on the observed per-bin scores. The first four were specified before their own results were computed, whereas the rank test on the observed scores, including its versions with the product and with z-scored genes, was added after the other results were known. The dated design document that records this is provided with the code.
 
 \section*{Reproduction of the stored fits by the refits}
 
@@ -64,5 +64,27 @@ The rank-sum comparator of the main text is applied to the plug-in map, which di
 The overstatement was large for three of the seven pairs (a median over bins of 61\% for WNT4-FZD6, 67\% for RSPO1-LGR6 and 24\% for VEGFA-KDR) and close to zero for the other four. The rank test nevertheless found a difference in 82 of the 91 comparisons on the plug-in map and in 81 on the posterior-median map, whereas 42 were credible by the joint posterior. Five individual calls differed between the two maps, three in one direction and two in the other. The number of comparisons that were significant by the rank test but not credible was 41 on the plug-in map and 39 on the posterior-median map. On the published plug-in map, which is the map used for the counts in the main text, the test found a difference in 79 of the same 91 comparisons, and it differed from the test on the rebuilt plug-in map in five calls, which indicates how much the refit alone moves the result.
 
 In these seven pairs, the number of differences found by the rank test therefore does not appear to come from the overstatement of the plug-in map. We have not repeated this check for all 1,477 pairs, because the per-bin posterior median of the interaction field was not stored for them, and four of the seven pairs were chosen and not drawn at random.
+
+\section*{Rank tests on observed scores, with and without z-scored genes}
+
+The main text applies the rank-sum test to the observed score of each bin, which is the minimum or the product of the log-normalized counts of the ligand and of the receptor. The normalized count is $\log(1 + 10^4\, y_i(\bs)/N(\bs))$, where $y_i(\bs)$ is the count of gene $i$ at bin $\bs$ and $N(\bs)$ is the total count of the bin. Some analyses also standardize each gene before combining the two. To see whether this matters, we repeated the test after converting the normalized counts of each gene to z-scores, using the mean and standard deviation of that gene over all 26,000 bins of the field of view. Table A gives the results for all 1,477 pairs and 13 region comparisons (19,201 comparisons), with the joint posterior as the reference. The joint posterior found 8,915 credible differences. It is itself a model-based estimate and not the truth.
+
+\begin{center}
+\small
+\begin{tabular}{|l|r|r|r|r|}
+  \hline
+  Observed score & Undefined & Called different & of which not credible & Credible but missed \\
+  \hline
+  Log-normalized, minimum & 3,086 & 7,300 (38\%) & 1,479 (20\%) & 3,094 (35\%) \\
+  Log-normalized, product & 3,086 & 7,317 (38\%) & 1,495 (20\%) & 3,093 (35\%) \\
+  z-scored, minimum & 30 & 13,790 (72\%) & 5,971 (43\%) & 1,096 (12\%) \\
+  z-scored, product & 7 & 13,685 (71\%) & 5,815 (42\%) & 1,045 (12\%) \\
+  \hline
+\end{tabular}
+\end{center}
+\noindent \textbf{Table A. Rank-sum tests on four versions of the observed score.} \textbf{Undefined}: every bin of both regions has the same score. \textbf{Called different}: $p < 0.05$, two-sided, with bins treated as independent observations. \textbf{Not credible}: the joint posterior 95\% interval for the ratio of regional averages includes 1. \textbf{Credible but missed}: that interval excludes 1, and the test is undefined or has $p \ge 0.05$. Percentages are of all 19,201 comparisons, of the comparisons called different, and of the 8,915 credible differences, respectively.
+
+\medskip
+Whether the two genes were combined by the minimum or by the product made little difference, whereas standardizing each gene first nearly doubled the number of differences found. The test on z-scored genes missed fewer credible differences, but a larger share of the differences it found were not credible. One possible reason is that the two kinds of score respond to different bins. Without z-scores, the score is zero unless both genes are detected in the bin, which happened at a median over pairs of 0.5\% of the bins. With z-scores, a bin in which only one of the two genes is detected can also change the score, and this happened at a median of 16.5\% of the bins. The test may therefore respond to a difference in one gene alone. We have not tested this explanation directly. Capping the z-scores at 10, which is the default of Seurat, changed the number of differences found by at most one.
 
 \end{document}

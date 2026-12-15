@@ -36,7 +36,8 @@ supported by the data, for averages over regions, along transects and over whole
 each answer beside the readings commonly made without a posterior. On the tissue section studied,
 many differences that look clear on the maps are not supported once the uncertainty, and in
 particular its spatial correlation, is accounted for. The tissue-domain analysis of the original
-submission is retained in a shorter section, with the controls the reviewers requested. Because the
+submission has been removed, and we are considering making it a paper of its own. The controls the
+reviewers requested for it are reported in the response letter. Because the
 changes are extensive, the revision summary and the clean manuscript will be easier to read than
 the marked-up copy, which we provide as required.
 
