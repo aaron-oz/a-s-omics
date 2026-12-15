@@ -1,0 +1,366 @@
+#+TITLE: Sam's comments on paper-plos-2026-11-24 (index)
+#+DATE: 2026-12-10
+
+Index of the 90 sticky notes in =paper-plos-2026-11-24-msbr.pdf= (annotated by Sam between 2026-11-25 and 2026-12-07, received 2026-12-10), extracted mechanically from the PDF. Page is the printed page (n/36), which equals the PDF page. Line is the line in =../plos-port/paper-plos-2026-11-24.tex= (commit 106bf1f) of the paragraph the note sits on, assigned by hand by the agent; a note icon marks a spot, not a span, so the paragraph is an inference in a few cases (notes 6, 20 and 32 are the least certain). "At" is the manuscript text on the line the icon sits on. Theme is the agent's grouping, not Sam's.
+
+Themes: cut-domains (8), cut-other (8), framing (11), jargon (13), placement (4), praise (19), results-style (10), small (6), tense (3), voice (8)
+
+* 01. p1, line 83: Title  :small:
+- At: "uncertainty with spatial Bayesian hierarchical models"
+- Sam: i think we could tighten title
+
+* 02. p1, line 108: Abstract  :framing:
+- At: "point estimates, including to judge whether a field is higher in one region than another. Such a reading"
+- Sam: i think we could refine this opening. i've been chatting with claude for a grant i'm writing and i think the main thing is that while other techniques assess statistical enrichment, they do not model a posterior probability / intrinsically account for measurement error, which i'm learning i think is the real value of your technique (?)
+
+* 03. p1, line 108: Abstract  :praise:
+- At: "information than its size suggests. We fit a Bayesian hierarchical geostatistical model to the raw counts of each ligand and receptor gene in one field of view "
+- Sam: nice
+
+* 04. p1, line 108: Abstract  :framing:
+- At: "with Stereo-seq. Joint posterior draws from these fits give posteriors of 1,477 interaction fields, which we use to ask whether the differences visible on the m"
+- Sam: maybe we should frame as a general method, not just "we applied to one field of view"?
+
+* 05. p1, line 108: Abstract  :jargon:
+- At: "sets is used as the primary decision tool. Of 19,201 comparisons between pairs of regions, 11,527 show a ratio of at least 1.25 on the plug-in maps (the maps co"
+- Sam: this language is rather beyond me, but i defer, if you understand it
+
+* 06. p1, line 108: Abstract  :jargon:
+- At: "statement must hold for all of them at once than when each is judged separately. Clustering all of the fields yields tissue domains that are more spatially cohe"
+- Sam: i don't know what this sentence means
+
+* 07. p1, line 108: Abstract  :cut_domains:
+- At: "agree with the published anatomical annotation more closely than expected by chance. The fields estimate the potential for signaling under the standard co-expre"
+- Sam: yes i would definitely cut this, and from the paper
+
+* 08. p1, line 108: Abstract  :cut_other:
+- At: "the potential for signaling under the standard co-expression assumption, not signaling itself."
+- Sam: i don't think this last sentence is necessary?
+
+* 09. p1, line 122: Introduction > Morphogenic field interactions are fundamental to tissue biology and regenerative medicine  :framing:
+- At: "Morphogenic field interactions are fundamental to tissue biology and regenerative medicine"
+- Sam: i think we should just say, 'ligand-receptor interactions' and cut the morphogenic field language in this subheading
+
+* 10. p2, line 117: Fig 1 caption  :small:
+- At: "no glyph, because it is not estimated separately but is assumed to be proportional to transcript density. The posterior of each estimated ligand-receptor field,"
+- Sam: assumed to be .... 'in this work.'
+
+* 11. p2, line 126: Introduction > Morphogenic field interactions are fundamental to tissue biology and regenerative medicine  :praise:
+- At: "tightly localized cellular differentiation, proliferation, and migration events. These morphogenic field"
+- Sam: i'm fine with this language here i think
+
+* 12. p3, line 128: Introduction > Morphogenic field interactions are fundamental to tissue biology and regenerative medicine  :framing:
+- At: "uncertainty, the high-dimensional patterns of extracellular signaling that have long been theorized to be"
+- Sam: i think this last sentence could be tuned to uncertainty rather thaan high dimensionality
+
+* 13. p3, line 134: Introduction > Biological tissues are spatially structured  :framing:
+- At: "interpretation of the data. When approaching morphogenic field analysis, i.e., the quantitative study of high-dimensional extracellular signaling mediated by li"
+- Sam: can cut MFA here
+
+* 14. p3, line 140: Introduction > The critical need for spatial statistics in tissue biology  :framing:
+- At: "measured at discrete spatial locations as input and to produce estimates of continuous spatial fields as outputs, along with estimates of uncertainty, which act"
+- Sam: is this really what we are doing or was this sam misunderstanding? i think we can edit this paragraph or cut to focus explicityl on uncertainty
+
+* 15. p3, line 144: Introduction > Reading interaction fields under uncertainty  :framing:
+- At: "of ligand-receptor interaction are read. Such maps are usually interpreted by eye: a field that looks higher in"
+- Sam: i think we are weighing this too much. while technically true that biologists do read these by eye, that isn't really the main problem, because they inevitably have tools that incorporate estimates of statistical significance. however, those tests are ones that either use some kind of a metadata permutation test or a spatial permutation test to assess local or categorical enrichment. so we aren't framing the problme quite right with this language (my fault). but i DO think that your tooling is valuable and unique, in that it is explicitly modeling a posterior probability and accounts for measuremnt error, which i do not think existing tools in spatial ligand-receptor analysis do.
+
+* 16. p4, line 144: Introduction > Reading interaction fields under uncertainty  :framing:
+- At: "there, meaning that it is easy for those viewing these data to be over-confident in the signals that they see. Tests that treat locations as independent observa"
+- Sam: again, i would cut this language, and frame our work as an alternate statistical approach, not a counter to 'viewing by eye'
+
+* 17. p4, line 144: Introduction > Reading interaction fields under uncertainty  :jargon:
+- At: "as the largest set of locations at which a field exceeds a reference with a stated joint probability [22]. Joint statements of this kind have been used to map a"
+- Sam: woof this is a hevay lift for this reader, it is beyond my expertise
+
+* 18. p4, line 144: Introduction > Reading interaction fields under uncertainty  :framing:
+- At: "incorporate into their own work as the standard way to perform comparisons. Several existing methods share individual parts of this approach. Gaussian-process m"
+- Sam: agressive! necessary? maybe good, i dunno
+
+* 19. p4, line 146: Introduction > Reading interaction fields under uncertainty  :praise:
+- At: "analytical nulls [31,32]. To our knowledge it is the combination of these parts that is new, namely a posterior over continuous expression fields, the interacti"
+- Sam: these are the main contrasts statistically, i think
+
+* 20. p4, line 146: Introduction > Reading interaction fields under uncertainty  :praise:
+- At: "We compare our approach with each of these methods in the Discussion."
+- Sam: i really like this paragraph
+
+* 21. p4, line 148: Introduction > Reading interaction fields under uncertainty  :framing:
+- At: "one field of view of a mouse embryo section, obtaining a posterior for every gene field and, from the two partners’ posteriors, a posterior for every ligand-rec"
+- Sam: again i might not emphasize the single field of view element
+
+* 22. p4, line 148: Introduction > Reading interaction fields under uncertainty  :jargon:
+- At: "partners’ posteriors, a posterior for every ligand-receptor interaction field. Our central question is whether the differences that are visible on the plug-in m"
+- Sam: partners?
+
+* 23. p4, line 148: Introduction > Reading interaction fields under uncertainty  :jargon:
+- At: "the differences that are visible on the plug-in maps of these fields, which are the maps computed from the point estimate of each gene, are supported by the dat"
+- Sam: what is a plug-in map?
+
+* 24. p4, line 148: Introduction > Reading interaction fields under uncertainty  :jargon:
+- At: "to be the primary answer. Beside each answer we set the readings that are usually made without a posterior: the map itself, read with an explicit threshold, and"
+- Sam: this is very complex language for me to follow. does it make sense to you?
+
+* 25. p4, line 148: Introduction > Reading interaction fields under uncertainty  :jargon:
+- At: "independent observations. The regions, the transects, the threshold and the randomly drawn example pairs were fixed before any posterior comparison was computed"
+- Sam: can we simplify this language to make more clear?
+
+* 26. p4, line 148: Introduction > Reading interaction fields under uncertainty  :cut_other:
+- At: "were fixed before any posterior comparison was computed to avoid selection bias. The analyses that were added after that point are each dated in the design docu"
+- Sam: i think could cut this sentence?
+
+* 27. p4, line 148: Introduction > Reading interaction fields under uncertainty  :cut_other:
+- At: "added after that point are each dated in the design document provided with the code. Because these fields were developed to study many interactions at once, we "
+- Sam: also could cut?
+
+* 28. p4, line 148: Introduction > Reading interaction fields under uncertainty  :cut_domains:
+- At: "domains show. Throughout, the demonstration is on one field of view of one section of one embryo, and the fields estimate the potential for signaling under the "
+- Sam: would cut from the paper
+
+* 29. p4, line 148: Introduction > Reading interaction fields under uncertainty  :cut_other:
+- At: "fields estimate the potential for signaling under the co-expression assumption, not signaling itself."
+- Sam: would cut this sentence
+
+* 30. p4, line 156: Materials and methods > Principles of ligand-receptor analysis  :framing:
+- At: "Our focus in this paper was to model a useful proxy for local ligand-receptor binding density. This is different from local ligand-receptor connectivity charact"
+- Sam: i think this is no longer the focus?
+
+* 31. p5, line 156: Materials and methods > Principles of ligand-receptor analysis  :cut_other:
+- At: "quantity can be carried forward without the reference-dependence that a relative one introduces. By applying spatial statistics to the raw counts in spatial tra"
+- Sam: i think could maybe cut all sentences in this paragraph before this, and just srat here, which is the main point of the paragraph?
+
+* 32. p5, line 160: Materials and methods > Principles of ligand-receptor analysis  :cut_other:
+- At: "reflect specific molecular properties, and the convolution approach customized to reflect binding kinetics. Principles of spatial modeling"
+- Sam: i almost think we could consider cutting this entire subsection
+
+* 33. p5, line 166: Materials and methods > Principles of spatial modeling  :praise:
+- At: "One of the primary decisions to make when performing a spatial statistical analysis is whether the spatial"
+- Sam: love it
+
+* 34. p6, line 182: Materials and methods > A general approach to spatial hierarchical modeling  :small:
+- At: "probabilistic distribution. The state of the cell and the previously listed cell characteristics drive the stochastic mRNA production discussed in the above des"
+- Sam: we could cite this: https://www.biorxiv.org/content/10.64898/2026.12.02.770721v1
+
+* 35. p7, line 213: Materials and methods > A general spatial statistical model for spatialomics  :voice:
+- At: "We have quantified what that choice costs, comparing the 23 features fitted under both specifications."
+- Sam: this section 'sound AI'. it might be OK, but just noting it
+
+* 36. p7, line 215: Materials and methods > A general spatial statistical model for spatialomics  :voice:
+- At: "The fitted feature fields agree closely in spatial pattern: the Pearson correlation between the joint and offset"
+- Sam: this is recognizable ai phrasing
+
+* 37. p8, line 215: Materials and methods > A general spatial statistical model for spatialomics  :placement:
+- At: "sharpened them. We adopted the conditional fixed offset specification for the full feature set on that basis: it preserves the"
+- Sam: this all feels like results to me, not methods. if it is necessary to retain, maybe move? or perhaps we could cut?
+
+* 38. p8, line 217: Materials and methods > A general spatial statistical model for spatialomics  :voice:
+- At: "We adopted the conditional fixed offset specification for the full feature set on that basis: it preserves the spatial structure the downstream analyses use and"
+- Sam: this colon framing is another ai tell that i don't love
+
+* 39. p8, line 217: Materials and methods > A general spatial statistical model for spatialomics  :voice:
+- At: "about absolute magnitude, and we would expect the joint model to matter more at lower sequencing depth,"
+- Sam: Opus has a tendency to 'record it's reasoning' in text, which i don't think is necessary
+
+* 40. p8, line 221: Materials and methods > A general spatial statistical model for spatialomics  :voice:
+- At: "constraint is imposed on each fitted field so that αi and ui(s) are separately identifiable. In the implementation, the Gaussian processes are not represented b"
+- Sam: can we edit and simplify this to convey just the most essential facts? anyone who wants technical detail can download and play with our code i think...
+
+* 41. p8, line 221: Materials and methods > A general spatial statistical model for spatialomics  :voice:
+- At: "the SPDE representation [37], in which a Mat´ern field is approximated by a Gaussian Markov random field"
+- Sam: also a weird way of saying this, we should just sate what we did, not what we didn't do....
+
+* 42. p8, line 226: Materials and methods > Quantification of categorical spatial structure  :cut_domains:
+- At: "neighborhood. Computational experiments"
+- Sam: do we still need this, if we do the above cuts? i suspect will be cut...
+
+* 43. p8, line 238: Materials and methods > Dataset selection  :cut_other:
+- At: "consult the original publication for the experimental protocol. We selected this resource because it is publicly available, information-rich, straightforward to"
+- Sam: i would cut this sentence
+
+* 44. p9, line 233: Fig 2 caption  :placement:
+- At: "Fig 2. Data parameters. (A) Total counts (unique molecular identifiers) per bin over the whole section E16.5 E1S3 from [41], at bin 50. The dashed box is the fi"
+- Sam: I think this figure should come in the results, or no?
+
+* 45. p10, line 240: Materials and methods > Dataset selection  :voice:
+- At: "not specify. The field of view was chosen to be visually recognizable to both experts and non-specialists and to contain several distinct organs, allowing close"
+- Sam: this is Opus getting obsessed with units, I would cut the vast majority of these paragraphs, I don't think they are necessary, and people in the field will find this obseqious
+
+* 46. p10, line 242: Materials and methods > Dataset selection  :cut_other:
+- At: "comprises 26,000 spatial locations, each of which is an observation in the models below."
+- Sam: cut this last clause
+
+* 47. p10, line 254: Materials and methods > Dataset modeling  :praise:
+- At: "smaller, so pairs that share a partner which is the smaller of the two at every location yield identical fields. Seven pairs of the ligand GDF9 with different r"
+- Sam: makes sense!
+
+* 48. p10, line 254: Materials and methods > Dataset modeling  :praise:
+- At: "1449 numerically distinct fields under that operator."
+- Sam: interesting!
+
+* 49. p11, line 289: Materials and methods > Quantitative optimization of ligand-receptor convolution  :cut_domains:
+- At: "Our goal was to learn which methods yielded the most fine-grained and spatially organized clusters by"
+- Sam: so should we cut this whole section? i think we can without issues?
+
+* 50. p12, line 295: Materials and methods > Quantifying the relationship between spatial structure and hyperfield dimensionality  :cut_domains:
+- At: "full-depth clustering used 1481 columns. We expect the effect to be small, since four duplicated columns are scaled alongside more than a thousand others, but w"
+- Sam: i think we cut this entire section as well?
+
+* 51. p12, line 302: Materials and methods > Uncertainty-aware comparison of interaction fields  :voice:
+- At: "availability)."
+- Sam: can we tighten this? it feels like we are telling the reader what we are going to tell them, before we tell them, when in a Methods section I feel like we could just simply and concisely, tell them directly
+
+* 52. p13, line 307: Materials and methods > Joint posterior draws  :praise:
+- At: "one credible call in 91."
+- Sam: ok
+
+* 53. p13, line 311: Materials and methods > Posterior of an interaction field  :jargon:
+- At: "All comparisons are made on the rate scale, so that differences in sequencing depth between locations cannot appear as differences in the field. For a ligand-re"
+- Sam: 'rate scale'? is this a term of art?
+
+* 54. p13, line 315: Materials and methods > Regions and transects  :tense:
+- At: "our regional comparisons, we consider two kinds of regions. The first are five fixed boxes of 15 × 15 bins (225 bins each), two in the heart, one in the liver a"
+- Sam: do we want this in present tense? i am more familiar with past tense and i think it often reads stronger for a reviewer
+
+* 55. p14, line 319: Materials and methods > Quantities compared  :tense:
+- At: "detect structure larger than the fitted correlation range."
+- Sam: i think this is all ok, but i would shift to past tense
+
+* 56. p14, line 334: Materials and methods > Inference  :praise:
+- At: "location already in the set exceeds zero remains at least 0.95."
+- Sam: this is a little beyond my expertise, but i trust and defer to you
+
+* 57. p14, line 342: Materials and methods > The readings we compare against  :praise:
+- At: "each transect position, bin and block."
+- Sam: i like this, it makes sense, nice approach
+
+* 58. p15, line 344: Materials and methods > The readings we compare against  :praise:
+- At: "paired Wilcoxon signed-rank test on the two shape-normalized plug-in fields, evaluated bin by bin."
+- Sam: beautiful, lots of people inlcuding our own group do this all the time
+
+* 59. p15, line 344: Materials and methods > The readings we compare against  :praise:
+- At: "paired Wilcoxon signed-rank test on the two shape-normalized plug-in fields, evaluated bin by bin."
+- Sam: great comparator
+
+* 60. p15, line 346: Materials and methods > The readings we compare against  :praise:
+- At: "happens whenever a kernel-smoothed or imputed field is compared between groups of spots, and this comparator stands for that practice. For completeness, we also"
+- Sam: nice, makes sense
+
+* 61. p15, line 348: Materials and methods > The readings we compare against  :praise:
+- At: "comparator and the joint posterior is therefore the effect of the correlation alone."
+- Sam: interesting!
+
+* 62. p15, line 354: Materials and methods > Example selection and the systematic run  :praise:
+- At: "disagreement has a lower interval endpoint near 1 in both runs (0.98 and 1.01)."
+- Sam: this all seems thoughtful and very rigorous
+
+* 63. p15, line 360: Materials and methods > Use of artificial intelligence tools  :small:
+- At: "Fable 5.2), in preparing this revision. It was used in three ways. First, it wrote and revised analysis code under our direction, including the scripts for the "
+- Sam: might not want to call it a 'revision' in the main text?
+
+* 64. p16, line 360: Materials and methods > Use of artificial intelligence tools  :praise:
+- At: "The authors take responsibility for all content of this article."
+- Sam: sounds good
+
+* 65. p16, line 366: Results > Raw counts, rather than normalized counts, are the appropriate input for spatial modeling  :small:
+- At: "Cd44 for clarity rather than because it is special: the effect is visible there against an unambiguous anatomical landmark, the developing spine, which makes th"
+- Sam: might add 'biologically'
+
+* 66. p16, line 379: Results > Poisson likelihood model outperforms ZIP and ZAP models  :praise:
+- At: "−1.77 against −2.15), and a higher score is worse."
+- Sam: this is 'above me' but i trust you
+
+* 67. p17, line 371: Fig 3 caption  :praise:
+- At: "Fig 3. Raw vs. count-normalized topology. Example comparison between raw count topology vs. count-normalized topology for a single feature (Cd44). 1st column is"
+- Sam: this still 'hits'
+
+* 68. p18, line 410: Results > The interaction fields are plug-in estimates, and differ from their posterior summaries  :results_style:
+- At: "alone."
+- Sam: is there a way to tighten this paragraph? i'm starting to get lost
+
+* 69. p18, line 412: Results > The interaction fields are plug-in estimates, and differ from their posterior summaries  :placement:
+- At: "more than 10% differed between the approximation and the draws by up to 15 percentage points."
+- Sam: should this paragraph be in methods or no?
+
+* 70. p18, line 421: Results > The interaction fields are plug-in estimates, and differ from their posterior summaries  :tense:
+- At: "overstatement has a median of only 1.3%, but its distribution is heavy-tailed: it exceeds 10% in 35% of pair-bin combinations and 25% in 22% (Fig 5). The overst"
+- Sam: present vs past tense here?
+
+* 71. p19, line 403: Fig 4 caption  :small:
+- At: "performing of the three spatial models tested."
+- Sam: what feature is this?
+
+* 72. p19, line 421: Results > The interaction fields are plug-in estimates, and differ from their posterior summaries  :results_style:
+- At: "posterior mean of M(s) in a median of 91% of bins per pair."
+- Sam: what do we learn from all of this? i.e. what should we take away?
+
+* 73. p19, line 425: Results > The interaction fields are plug-in estimates, and differ from their posterior summaries  :results_style:
+- At: "another, and this is the question the following sections ask. Those sections use the joint posterior draws"
+- Sam: this is weridly worded to me for a results section, a little too much explication / teaching. i want to be able to see clear conclusions in the topic sentences of each paragraph
+
+* 74. p20, line 417: Fig 5 caption  :jargon:
+- At: "Fig 5. Plug-in interaction fields against their posteriors. (A) For each bin, the 90th percentile across the 1,477 ligand-receptor pairs of the relative oversta"
+- Sam: this is hard for me to understand, because i don't have a good definition of either 'plug-in field' nor 'posteriors'. this is probably because of my lack of statistical training.
+
+* 75. p20, line 430: Results > Region comparisons  :results_style:
+- At: "than in another? Fig 6 shows the regions and transects that were fixed in advance (panel A). For the three"
+- Sam: i think we can tighten so that there is a clear topic sentence here. currently this reads as a kind of narrative?
+
+* 76. p22, line 445: Results > Region comparisons  :results_style:
+- At: "cross-field count by more than about 2% (S13 Table). Table 2. The plug-in reading against the posterior, across all 1,477 ligand-receptor pairs. Each"
+- Sam: so what do we learn from all of this? what do you conclude from this experiment? what should we, the reader, conclude?
+
+* 77. p22, line 480: Results > Transects  :results_style:
+- At: "A transect asks a different question of the map. The question is no longer whether two named regions differ, but where along a line a field departs from its own"
+- Sam: i feel like i'm being taught from first principles. but i'm imaging being a reviewer, and i think i would want to simply be told the results of a clearly defined experiment, without the explanation for why we did the experiment?
+
+* 78. p23, line 487: Fig 7 caption  :results_style:
+- At: "Fig 7. A transect from heart into liver. (A, B) The plug-in maps of ADAM12-ITGB1, the pair drawn at random for this transect, and of Cd44, for the 22 rows of bi"
+- Sam: what is the take away from this figure? can we put in the title?
+
+* 79. p23, line 487: Fig 7 caption  :results_style:
+- At: "Fig 7. A transect from heart into liver. (A, B) The plug-in maps of ADAM12-ITGB1, the pair drawn at random for this transect, and of Cd44, for the 22 rows of bi"
+- Sam: help the reader understand and 'read' the figure correctly?
+
+* 80. p24, line 519: Results > Tissue domains from the full set of interaction fields  :cut_domains:
+- At: "number of clusters and their spatial entropy to observe changes in spatial domain architecture in both histologic space and a uniform manifold approximation and"
+- Sam: we can cut this
+
+* 81. p25, line 502: Fig 8 caption  :results_style:
+- At: "Fig 8. Whole-field comparisons. Row A shows the cross-field example, CALM1-KCNQ3 over CALM1-PDE1A, with each field first divided by its own average over the fie"
+- Sam: i think the title fo the figure should be the conclusion we should take
+
+* 82. p26, line 515: Fig 9 caption  :cut_domains:
+- At: "150, 650 and 1,300 interaction fields, entered in order of decreasing standardized variance, and on all 1,477. Top row:"
+- Sam: this whole section gets cut, but it also looks like you've done something interesting here....perhaps a separate paper?
+
+* 83. p27, line 530: Results > Controls  :placement:
+- At: "Controls"
+- Sam: can we incoporate these into relevant sections above? i haven't seen this before where they are stated at the end...
+
+* 84. p27, line 540: Discussion  :jargon:
+- At: "Interaction fields estimated from spatial transcriptomics are frequently read from plug-in maps. The central finding of this paper is that, on the section studi"
+- Sam: this terminology is foreign to me, so i think it is risky. is this a term of art?
+
+* 85. p27, line 540: Discussion  :results_style:
+- At: "by the posterior. The share is far higher for small regions within one tissue, where it is 83% and 91%, than"
+- Sam: this is a surprise to me, wwas is stated prominently / do we have a clear figure showing that 30% of features are not possible to meaningfully interpret without posteriors?
+
+* 86. p27, line 540: Discussion  :jargon:
+- At: "for whole organs (Table 2). Along transects and over whole fields, far fewer locations are identified when a statement must hold for all of them at once than wh"
+- Sam: identified as what?
+
+* 87. p27, line 542: Discussion  :jargon:
+- At: "and posterior is due to the upward bias of the plug-in operator (Fig 5) rather than to uncertainty. We also note that finding a comparison not credible is not e"
+- Sam: this is so hard for me to understand, i'm lost
+
+* 88. p29, line 560: Discussion > Relationship to existing methods  :cut_domains:
+- At: "major anatomical structures while resolving substructure within them. We have not run a head-to-head"
+- Sam: can cut
+
+* 89. p30, line 580: Discussion > Future directions  :jargon:
+- At: "region as a whole, in the spirit of cluster-extent inference in functional neuroimaging, would use spatial"
+- Sam: whoa wut
+
+* 90. p31, line 584: Discussion > Conclusion  :praise:
+- At: "researchers or the direction of later work."
+- Sam: this is a clear paragraph

@@ -99,7 +99,11 @@ separated, the tissue-domain material cut, reading by eye demoted. `paper-plos-2
 kept unchanged as the version Sam annotated. Red `\sam{...}` notes mark where a comment of his was
 compromised on or not taken; redefine the macro as empty to hide them. The marked-up copy of the
 pass, `paper-plos-2026-12-11-changes.pdf`, is built as in (b) below with old2.tex and new2.tex set
-to the two dated files.
+to the two dated files. The script writes `paper-plos-voice-claude-edits.tex`; rename it, and if the build
+reports "missing \\item" errors, move the `{\\OLDPAR ...}` line that follows `\\begin{enumerate}` to the
+line before it (a removed paragraph placed inside the list), then rebuild. The copy is not tracked
+and was last built before the plug-in section moved to the S11 Appendix (2026-12-14), so rebuild
+it before use.
 
 **Update 2026-12-14 (supporting items).** In `paper-plos-2026-12-11.tex` the supporting items
 are renumbered after the tissue-domain cut: the old S5, S6, S7, S10 and S15 are dropped, S16 is
