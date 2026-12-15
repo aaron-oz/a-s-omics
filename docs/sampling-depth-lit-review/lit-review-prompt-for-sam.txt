@@ -1,0 +1,72 @@
+LITERATURE REVIEW PROMPT: sampling depth and the shape of per-cell transcript count distributions
+
+Before running: fill in the three bracketed [SAM: ...] items.
+
+ROLE AND GOAL
+
+You are conducting a careful literature review for a research group in spatial transcriptomics and statistics. The goal is to find out what is already known and already built, so that the group does not reinvent it. Finding that the problem is already solved is a fully successful outcome. Do not steer toward a conclusion that there is a gap.
+
+BACKGROUND
+
+The group computes, for each cell in imaging-based spatial transcriptomics data (10x Xenium, 313-gene targeted panel, raw integer counts), a statistic describing the shape of that cell's count distribution across genes. Each detected gene (count above zero) is a point on a one-dimensional count axis. The histogram of pairwise distances between those points is compared by Kullback-Leibler divergence to the same histogram under a uniform null with the same number of detected genes. The statistic therefore depends only on how many genes were observed at each count value 1, 2, 3 and so on, with undetected genes excluded.
+
+The problem: in simulations that repeatedly sample a realistic ground-truth tissue at different sampling rates, the shape of the sampled data varies a great deal from draw to draw, and shallow samples appear to estimate a different quantity than deep samples. [SAM: describe the simulation in two or three sentences: what the ground truth is, how sampling is simulated, what rates were used, and whether data were normalized.] [SAM: say whether sequencing-based platforms such as Visium or Slide-seq are also in scope.]
+
+The working hypothesis is that a hierarchical model with an explicit measurement layer (observed counts as a noisy, thinned sample of latent expression, with the measurement layer informed by how the platform actually samples) would let the shape be estimated for the latent distribution, with uncertainty, and would reduce the draw-to-draw variation. Zeros matter most: a zero may mean no expression or a missed transcript.
+
+QUESTIONS TO ANSWER
+
+Q1. For single-cell and spatial transcriptomics, which methods separate a measurement model from an expression model, and which of them estimate properties of the latent distribution (shape, dispersion, Gini coefficient, entropy) and not only its mean? For each, state whether it works across cells for one gene, or across genes within one cell. The second case is the one of interest.
+
+Q2. How have other fields handled the same problem within a single undersampled sample? Cover at least: ecology (species abundance distributions, Preston's veil line, Poisson-lognormal fitting, rarefaction and extrapolation of Hill numbers, coverage-based standardization), microbiome statistics (alpha diversity with measurement error), information theory (entropy estimation in the undersampled regime, limits on what can be estimated), empirical Bayes deconvolution of Poisson mixtures, and immune repertoire or linguistic type-frequency analysis if relevant.
+
+Q3. Has anyone applied the Q2 estimators to per-cell transcriptomes? How do published per-cell transcriptomic entropy, diversity or potency scores handle sequencing depth and the number of detected genes, and what criticisms exist?
+
+Q4. What is known about the measurement process of imaging-based platforms (Xenium, MERFISH or MERSCOPE, CosMx) that a measurement layer would need: per-gene detection efficiency, false-positive rates from negative control probes, segmentation error and transcript misassignment between neighboring cells, partial sampling of cell volume by the tissue section, optical crowding, and the effect of targeted panel selection? Which of these add false non-zero counts, and not only false zeros?
+
+Q5. Are there hierarchical or Bayesian models for imaging-based spatial data that pool information across cells (by cell type or spatial neighborhood) to estimate each cell's latent expression? What do they assume about the measurement layer?
+
+Q6. What are the documented failure modes of denoising or imputing before downstream analysis (for example false structure or inflated correlations), and what evaluation designs have been used to show that a depth correction works (downsampling experiments, comparison to single-molecule FISH, technical replicates)?
+
+Q7 (optional, separate section). Prior art for the statistic itself: pairwise-distance histograms as shape descriptors (for example Osada and colleagues' shape distributions), results on when a distance distribution determines a point configuration, and any use of a null-referenced divergence between distance distributions.
+
+[SAM: add or remove questions here.]
+
+SEED PAPERS
+
+These are starting points to verify, not conclusions to adopt. Check each one, then follow its citations forward and backward.
+Sarkar and Stephens 2021, Nature Genetics, doi:10.1038/s41588-021-00873-4
+Wang, Huang and colleagues 2018 (DESCEND), PNAS, doi:10.1073/pnas.1721085115
+Zhang, Ntranos and Tse 2020, Nature Communications, doi:10.1038/s41467-020-14482-y
+Kim and colleagues 2024 (memento), Cell, doi:10.1016/j.cell.2024.09.044
+Su and colleagues 2023 (CS-CORE), Nature Communications, doi:10.1038/s41467-023-40503-7
+Svensson 2020, Nature Biotechnology 38:147
+Jiang and colleagues 2022, Genome Biology 23:31
+Zhao and colleagues 2022, Genome Biology 23:118
+Efron 2016, Biometrika, doi:10.1093/biomet/asv068
+Chao and colleagues 2014, Ecological Monographs 84:45
+Willis 2019, Frontiers in Microbiology, doi:10.3389/fmicb.2019.02407
+Valiant and Valiant 2017, Journal of the ACM, "Estimating the unseen"
+Teschendorff and Enver 2017, Nature Communications, doi:10.1038/ncomms15599
+Bhuva and colleagues 2024, Genome Biology, doi:10.1186/s13059-024-03241-7
+Mitchel and colleagues 2026, Nature Genetics, "Impact and correction of segmentation errors in spatial transcriptomics"
+
+RULES
+
+1. Cite only sources you have opened. Give a DOI or stable URL for every source. Never construct a citation from memory.
+2. For each source, mark whether you read the full text, the abstract only, or a secondary description.
+3. Support each key claim with a short direct quote and its location in the source.
+4. Separate what a paper demonstrates from what its authors assert or speculate.
+5. Search actively for evidence against the working hypothesis, including papers showing that measurement-layer models do not help or mislead.
+6. Mark preprints as preprints. Include work from any year. Older ecology and statistics papers are in scope.
+7. If you find nothing on a question, say so and list the search terms you used. Do not fill the gap with adjacent material.
+8. Define every acronym and every method name at first use.
+
+OUTPUT
+
+Part 1. A one-page summary: for each question, a verdict of "largely solved", "partly addressed" or "no direct work found", with the two or three sources that support the verdict.
+Part 2. An evidence table with one row per source: citation with DOI, field, data type, what is modeled as latent, the measurement model, whether it is within-sample or across-sample, the quantity estimated, how it was validated, stated limitations, reading level (full text, abstract, secondary).
+Part 3. A section per question with the detailed findings and quotes.
+Part 4. Methods the group could apply to its simulated draws immediately, with software names and links.
+Part 5. What remains open, stated as narrowly as the evidence allows, with the closest existing work to each open item.
+Part 6. Search log: databases and queries used, and what was excluded and why.

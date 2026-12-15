@@ -1,0 +1,131 @@
+#+TITLE: Status: sampling-depth-lit-review (2026-12-08)
+#+DATE: 2026-12-08
+
+* Read this first
+- This line of work is separate from the PLOS ONE submission tracked elsewhere in this
+  repo. Aaron Osgood-Zimmerman (AOZ) and Sam Raredon are considering whether a
+  hierarchical model with an explicit sampling (measurement) layer would reduce the
+  draw-to-draw variability Sam reports when he computes a per-cell shape statistic on
+  shallowly sampled spatial transcriptomics counts. Sam asked for a literature review
+  before any new research. AOZ agreed to write the prompt for that review. The prompt
+  was written and AOZ reported on 2026-12-08 that he sent it to Sam. The single most
+  important next action is to wait for Sam's review, then compare it with the notes
+  listed under "Key files".
+- Previous status doc in this line of work: none.
+- Session ended with: /end-session. Session notes: no compaction.
+
+* Background a new agent needs
+- Sam's statistic is called NR-PDKL (Null-Referenced Pairwise Distance Kullback-Leibler
+  Divergence) in his manuscript draft "Quantification of Geometric Form in Data" (22
+  pages, dated 2026-07-13; AOZ is a coauthor). The copy read this session was
+  =~/Downloads/Quantification_of_Geometric_Form_in_Data.pdf= on AOZ's machine. It is
+  not in this repo.
+- In the draft's single-cell application (Methods section 4.9, PDF pages 7 to 8), each
+  cell's detected genes (count above zero) are points on a one-dimensional count axis.
+  The statistic is the Kullback-Leibler divergence between the histogram of pairwise
+  distances among those points and the same histogram under a uniform null. Data: 10x
+  Xenium human breast cancer, 313-gene targeted panel, raw integer counts.
+- The agent's reading (its own derivation, not checked with Sam): the statistic depends
+  only on the cell's count histogram (number of genes at count 1, 2, 3 and so on), the
+  same object ecologists call a species abundance distribution, with genes as species.
+- The agent has not seen Sam's simulation or his code.
+
+* What this session accomplished
+- Read the manuscript draft named above. Verified (the agent read the extracted text).
+- First-pass literature scan for AOZ: about 20 web searches on 2026-12-08, abstracts
+  and search summaries only, no full texts. Written to
+  =docs/sampling-depth-lit-review/2026-12-08-sampling-depth-lit-notes.org=. Each
+  citation there is marked [S] (existence and abstract-level summary confirmed by a
+  search result) or [M] (from the agent's memory, unconfirmed).
+- Literature-review prompt for Sam:
+  =docs/sampling-depth-lit-review/lit-review-prompt-for-sam.txt=. It has three
+  bracketed [SAM: ...] items Sam must fill in before running it. AOZ reported it sent.
+- Checked AOZ's cover email to Sam against the notes and gave a revised version. AOZ
+  reported it sent. The agent did not see the sent text, so the wording Sam received is
+  not recorded here.
+
+* Decisions made, and why
+- The agent ran the scan itself, serially, with no sub-agents. Reason: AOZ's standing
+  rule against unrequested parallel agents.
+- AOZ ruled on 2026-12-08 that this line of work lives inside the a-s-omics repo, not
+  in a standalone folder. The agent chose =docs/sampling-depth-lit-review/= on =main=
+  and AOZ approved it ("proceed"). The standalone folder
+  =~/code/omics-depth-litreview/= was deleted with AOZ's approval after the commit.
+
+* Tried and ruled out
+- Nothing was tried and ruled out. No modeling or data analysis was done.
+
+* Findings so far (low confidence, abstract-level reading only)
+- A measurement layer on top of a latent expression model is established for
+  single-cell RNA sequencing, mostly across cells for one gene (Sarkar and Stephens
+  2021; Wang et al. 2018, DESCEND; Zhang, Ntranos and Tse 2020; Su et al. 2023,
+  CS-CORE).
+- Estimating the shape or diversity of one undersampled sample while modeling the
+  unseen part is established in ecology, microbiome statistics and information theory
+  (Chao et al. 2014; Willis 2019; Valiant and Valiant 2017).
+- The scan did not find the two combined for a within-cell, across-gene shape in
+  single-cell or imaging-based spatial data. This is weak evidence of absence. Several
+  single-cell methods (scVI, SAVER; from memory, unconfirmed) do put a count sampling
+  layer on every gene in every cell, so the possible gap is narrower than "no per-cell
+  sampling models".
+- The agent's inference: in imaging-based data the measurement process adds false
+  non-zero counts (segmentation error, transcript leakage), not only false zeros.
+- Not covered: full texts, vendor technical notes on detection efficiency, spot-based
+  platforms beyond one paper, Sam's simulation code.
+
+* Current state
+** Git
+- Repo =a-s-omics=, branch =main=: this status doc, the =STATUS.org= entry, and the two
+  files under =docs/sampling-depth-lit-review/= were committed together and pushed to
+  =origin/main=. The temporary worktree and branch used for the commit were removed.
+- The Dropbox working tree (=~/Dropbox/genetics/a-s-omics=) is on branch
+  =uncertainty-pivot= and was not touched, so these files do not appear there.
+** Running or scheduled
+- Nothing.
+** Flagged before shutdown but not done
+- Nothing was flagged.
+** Permissions Aaron granted this session
+- None that carry any scope beyond this session's commit and folder deletion.
+
+* Todos for the next agent
+1. When Sam's literature review arrives, compare its per-question verdicts with the
+   section "My current view" in the notes file. Start from
+   =docs/sampling-depth-lit-review/2026-12-08-sampling-depth-lit-notes.org=. Done when
+   AOZ has a short written comparison saying which of the agent's tentative conclusions
+   held and which did not. Trap: the notes are abstract-level only, so where Sam's
+   review read full texts, his review takes precedence.
+2. Before citing any source marked [M] in the notes file, confirm it exists and says
+   what the notes claim.
+3. Do not start modeling work on the strength of the notes alone. AOZ and Sam agreed
+   the literature review comes first.
+
+* Todos for Aaron
+1. Optional: decide whether to raise a prior-art point with Sam now. The manuscript
+   draft's Discussion (PDF page 18) says the statistic "is genuinely novel". Histograms
+   of pairwise distances as shape descriptors go back at least to Osada, Funkhouser,
+   Chazelle and Dobkin 2002, "Shape distributions", ACM Transactions on Graphics, which
+   the draft does not cite. Whether referencing the histogram to a null ensemble by
+   Kullback-Leibler divergence is new was not checked.
+   - Raise it now: one message, and it leaves time to cite or differentiate before
+     submission. Recommended, since AOZ is a coauthor.
+   - Wait for Sam's review: no effort, but the question is marked optional in the
+     prompt (Q7) and he may skip it.
+   - Blocks nothing if deferred. Note that the notes file on =main= states this point,
+     and Sam will see it if he pulls =main= into his fork.
+2. Optional: suggest a cheap first test to Sam. Run an existing undersampling-corrected
+   estimator (for example coverage-standardized Hill numbers, the diversity indices of
+   Chao et al. 2014) on his simulated draws and see how much draw-to-draw variation
+   remains. This is a different statistic from NR-PDKL, so the result would speak to
+   those estimators and not to a corrected NR-PDKL. Can wait for Sam's review. Blocks
+   nothing.
+
+* Documentation updated this session
+- =docs/sampling-depth-lit-review/2026-12-08-sampling-depth-lit-notes.org=: new,
+  first-pass literature notes.
+- =docs/sampling-depth-lit-review/lit-review-prompt-for-sam.txt=: new, the prompt.
+- Both were added in the same commit as this status doc (see =git log -- docs/=).
+
+* Key files
+- =docs/sampling-depth-lit-review/2026-12-08-sampling-depth-lit-notes.org=: literature
+  notes with evidence levels, the restatement of Sam's statistic, and what was not done.
+- =docs/sampling-depth-lit-review/lit-review-prompt-for-sam.txt=: the prompt as sent.

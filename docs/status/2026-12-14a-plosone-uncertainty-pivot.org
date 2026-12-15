@@ -1,0 +1,101 @@
+#+TITLE: Status: PLOS One revision, uncertainty reframing (2026-12-14)
+#+DATE: 2026-12-14
+
+* Read this first
+- This line of work is the round-1 revision of PLOS ONE manuscript PONE-D-26-04349 by Aaron Osgood-Zimmerman (AOZ) and Micha Sam Brickman Raredon (Sam). On 2026-12-10 Sam returned an annotated PDF with 90 margin notes on the draft of 2026-11-24. This session (2026-12-10 to 2026-12-14) applied his notes, separated the Methods from the Results, cut the tissue-domain material, and then tightened the whole paper. The new draft is in the shared Dropbox folder, waiting for Sam to read it.
+- The working manuscript is =Submission_PLOSOne/submission-2/plos-port/paper-plos-2026-12-11.tex= on branch =uncertainty-pivot= (pushed through e29ec3d, not merged to main). It is 30 pages. By the agent's script count, which excludes the abstract, captions, tables, equations and the red notes, it is about 5,570 words without the Methods and about 11,040 with them, against about 8,830 and 16,120 for the draft Sam read. =paper-plos-2026-11-24.tex= is kept unchanged as the version Sam annotated.
+- The single most important next action: wait for Sam's reading of the new draft, then update the response letter and the cover letter, which still describe the paper as it was on 2026-11-24.
+- Previous status doc in this line of work: =docs/status/2026-11-24b-plosone-uncertainty-pivot.org=.
+- Session ended with: /end-session. Session notes: no auto-compaction was noticed. The machine restarted at 12:27 EST on 2026-12-11 in the middle of a commit, which is described under "What this session accomplished".
+
+* What this session accomplished
+All paths are relative to the repo root =/var/home/aoz/Dropbox/genetics/a-s-omics= (working tree in Dropbox, git directory at =~/code/a-s-omics.git=). Everything below was done or read by the agent itself unless marked "reported".
+- Sam's feedback was filed in =Submission_PLOSOne/submission-2/feedback-from-sam-2026-12-10/=. The annotated PDF =paper-plos-2026-11-24-msbr.pdf= (9.4 MB) is untracked. =comments-index.org=, which lists each of the 90 notes with its printed page, its line in =paper-plos-2026-11-24.tex=, the text beside it and Sam's words, is tracked (commit 5022b3e). The grouping of notes into themes in that file is the agent's, not Sam's.
+- A new dated manuscript, =plos-port/paper-plos-2026-12-11.tex=, was written in a worktree and merged into =uncertainty-pivot= (merge commit 97a4347). The main changes, in the order they were made:
+  - The Methods and the Results are separated. Numbers that had sat in the Methods moved to the Results, and derivations and definitions that had sat in the Results moved to the Methods.
+  - The tissue-domain material is cut and reserved for a second paper: the ELSA subsection (ELSA is the entropy-based local indicator of spatial association), the optimization of the ligand-receptor operator by clustering, the feature-depth sweeps, the old Fig 9, the Results section on tissue domains and its Controls subsection.
+  - The framing follows Sam: the paper presents a posterior for each interaction field as an alternative to tests of enrichment and tests that treat locations as independent. Reading a map by eye is reduced to one clause. In the regional results the rank test comes first and the thresholded plug-in map second, and the two tables are in that order.
+  - The title is "Comparing uncertain maps of ligand-receptor interaction with spatial Bayesian hierarchical models" (AOZ, 2026-12-11, Sam to confirm). It is changed in the manuscript only.
+  - Two tightening passes removed repetition. "Relationship to existing methods" in the Discussion is now Table 4 plus one paragraph.
+  - The verification checks are one paragraph in the Results ("Verification of the computations"). Their detail is in a new supplement, =plos-port/S11-verification-appendix.tex= (4 pages, pdflatex twice, no bibliography). The supplement also holds the prespecification log, the comparison of the plug-in map with the posterior of the interaction field with its figure (the former main-text Fig 5), and the seven-pair rank test described below.
+  - The Results section on the plug-in map is removed. Its caveat is two sentences beside the threshold result. Main-text figures are now 1 to 7 (regions 5, transect 6, whole fields 7) and tables 1 to 4.
+  - Plain glosses were added at first use outside the Methods for "posterior distribution", "joint statements", "credible", "95% interval", "excursion sets" and "simultaneous band".
+  - The single-section limit is stated in the abstract, once in the Introduction, in the Limitations and in the Conclusion, and nowhere else.
+  - The manuscript carries 13 red notes to Sam, written with the macro =\sam{...}=, each marking a place where one of his notes was compromised on or not taken, with the reason. Redefining the macro as empty (near line 76) hides them.
+- Literature check, from the full texts saved in =/var/home/aoz/data/a-s-omics-lit/= and from source code downloaded from GitHub: SpatialDM tests spatial co-expression and compares conditions across samples only. CytoSignal (version 0.5.1) has a multisample differential test that fits a negative binomial mixed model through the NEBULA package, with the dataset as the subject and covariates such as cluster or region as fixed effects. NEBULA (version 1.5.9) has a subject-level random effect and a cell-level overdispersion and no spatial term. The agent ran NEBULA on one subject of its bundled sample data: it ran without error and the subject-level variance sat at its lower bound of 0.0001. CytoSignal itself was not installed or run. The Introduction, the Discussion and Table 4 state these facts. Two bibliography entries were added to =plos-port/references-uq.bib=: =he2021nebula= (author list from Crossref) and =liu2026csl= (a preprint Sam suggested; the agent read only its abstract).
+- Seven-pair rank test: =code-spatial-smoothing/uncertainty/pilot/wilcoxon-postmedian.R= with results in =results-wilcoxon-postmedian.csv= in the same folder. For the seven example ligand-receptor pairs and the 13 fixed region comparisons (91 comparisons), a two-sided Wilcoxon rank-sum test at level 0.05 with bins treated as independent was significant in 82 comparisons on the plug-in map rebuilt from the posterior draws, in 81 on the per-bin posterior median of the interaction field (which has no plug-in overstatement), and in 79 on the published plug-in map. The joint posterior found 42 credible. This suggests that, in these seven pairs, the number of differences the rank test finds does not come from the upward bias of the plug-in map. It is a subset (four of the seven pairs were chosen, three drawn at random) and cannot replace the 90% figure of the manuscript.
+- Supporting items were renumbered in the manuscript after the tissue-domain cut. The old S5, S6, S7 Files, S10 Fig and S15 Fig are dropped. The old S16 Appendix (operator comparison and domain controls) is to be attached to the response letter. The old S8 File, S9 Table, S11 Fig, S12 Fig, S13 Table and S14 File are now S5 File, S6 Table, S7 Fig, S8 Fig, S9 Table and S10 File. The new S11 Appendix is the verification supplement. S5 File and S10 File are now cited in the text.
+- Voice guide (outside this repo): =~/code/llm-prompts/skills/aaron-voice/SKILL.md=. Rule 4 was rewritten around its purpose ("Acknowledge limitations and do not overstate"), rule 44 ("Do not repeat ourselves") and rule 45 ("Say what we did, not what we did not do") were added. Merged to main of =~/code/llm-prompts= (merge commits 1d7df8e and 62c75af).
+- Git repair on 2026-12-11: the machine restart left six zero-byte object files in =~/code/a-s-omics.git=, belonging to a commit that had already been pushed. The agent deleted the six empty files and fetched the commit back from GitHub. =git fsck --connectivity-only= was clean afterwards and again at the end of the session.
+
+* Decisions made, and why
+- Separate the Methods from the Results cleanly, keeping their order (AOZ, 2026-12-11, agreeing with Sam).
+- Demote reading by eye, and lead with the posterior against independence-assuming tests (AOZ, 2026-12-11). No permutation-null analysis is added. The published tools test enrichment, which is a different question, and CytoSignal's region regression treats cells within a section as independent, which is the same class as the rank test already reported (AOZ, after the agent's check of the papers and code).
+- Report the three tissue-domain controls to Reviewer 2 in the response letter only (AOZ, 2026-12-11).
+- Title as above (AOZ, 2026-12-11).
+- Keep the term "plug-in map" (agent, accepted by AOZ on 2026-12-14). It is the standard statistical term, and "point-estimate map" would also describe the map of the posterior median, which the paper compares it with.
+- Figure titles stay short and descriptive, with the take-away as the first sentence of the caption (agent's compromise between Sam's request and AOZ's convention; AOZ accepted on 2026-12-11).
+- Address Sam's comments wherever possible, and mark compromises and pushbacks in the text with red notes to Sam (AOZ, 2026-12-11).
+- Write for an intelligent reader with a good memory who reads the paper in one sitting, and remove repetition (AOZ, 2026-12-11). A study-wide limit is stated once up front and once in the Limitations (AOZ, 2026-12-14).
+- One paragraph of verification in the Results, with the rest in a supplement (AOZ, 2026-12-14).
+- Remove the plug-in Results section and move Fig 5 to the supplement (AOZ, 2026-12-14). It had been the bridge to the tissue-domain analysis, which is gone.
+- Supporting items: drop the five tissue-domain items, keep the interactive fields, move the old S16 Appendix to the response letter (AOZ, 2026-12-14).
+- Report the seven-pair rank test in the S11 Appendix and in one sentence of the Discussion, and do not run an all-pairs version (AOZ, 2026-12-14).
+- Abstract wording for the two sentences Sam could not follow (AOZ, 2026-12-14).
+- Keep one Future directions sentence on modeling the total count jointly at lower sequencing depth (AOZ, 2026-12-14).
+- Merge the pass into =uncertainty-pivot= so that it reaches the Dropbox folder. The merge to main still waits for Sam (AOZ, 2026-12-14).
+- The response letter and cover letter are done last, after the manuscript edit is settled (AOZ, 2026-12-11).
+
+* Tried and ruled out
+- Running SpatialDM or CytoSignal on this section as comparators: not run. See the second decision above.
+- A rank test on the posterior-median map for all 1,477 pairs: not run. The per-bin posterior median of the interaction field was stored only for the seven example pairs. The full posterior draws (about 41 GB) were written to scratch space on the Hyak cluster and the agent did not check whether they still exist. The seven-pair version moved the count from 82 to 81 of 91.
+- A target of 4,000 words without the Methods (Sam's norm): dropped by AOZ on 2026-12-14. Reaching it would have moved the model-building results and the positioning against other methods, both of which the reviewers asked for, out of the main text.
+
+* Current state
+** Git
+- Repo =/var/home/aoz/Dropbox/genetics/a-s-omics=: branch =uncertainty-pivot= at e29ec3d, pushed, 44 commits ahead of main, not merged to main (waits for Sam). The feature branch =sam-feedback-2026-12-11= is merged into it. Its worktree and local branch were removed on 2026-12-14 with AOZ's approval, and the remote branch =origin/sam-feedback-2026-12-11= is kept as a record. No worktrees remain except the main checkout.
+- Untracked on purpose in the Dropbox tree: Sam's annotated PDF, built PDFs (=paper-plos-2026-12-11.pdf= and =S11-verification-appendix.pdf= were copied into =plos-port/= so Sam can open them), and AOZ's own untracked folders.
+- Repo =~/code/llm-prompts=: main at 62c75af, pushed, clean.
+** Running or scheduled
+- Nothing.
+** Flagged before shutdown but not done
+- None.
+** Permissions Aaron granted this session
+- Merge =sam-feedback-2026-12-11= into =uncertainty-pivot=. Merge the two voice-guide branches into main of =~/code/llm-prompts=. Remove the =sam-feedback= worktree and branch. Commit the notes index. These do not carry over.
+
+* Todos for the next agent
+1. When Sam has read =plos-port/paper-plos-2026-12-11.pdf=: apply his answers to the 13 red =\sam{...}= notes, then delete the notes and the macro definition. Before editing, check that AOZ's Emacs buffer for the file is unmodified (=distrobox enter emacs-r -- emacsclient --eval '(buffer-modified-p (get-file-buffer "<absolute path>"))'=). Report every change by section, line, printed page and opening words, and rebuild the marked-up copy (=Submission_PLOSOne/submission-2/README-build.md=, section 2c and the update of 2026-12-11).
+2. Update =Submission_PLOSOne/submission-2/response-to-reviewers.tex= and =cover-letter-draft.org=. They still carry the title of 2026-11-23, the old supporting-item numbers (the dropped items are cited 16 times in the response letter), the old table and figure numbers, and the tissue-domain analysis as part of the paper. The response to Reviewer 2 must report what the three controls found (spatial permutation, agreement with the published annotation, and the ligand-receptor pair shuffle, which did not make the domains less coherent) and say that the domain analysis is held for a separate paper. Attach =plos-port/S16-controls-appendix.tex= to the letter. Run =python3 check-response-letter.py= in =Submission_PLOSOne/submission-2=. Never edit reviewer quotes (the =\begin{rev}= blocks).
+3. Rename the staged supporting files in =Submission_PLOSOne/submission-2/supporting-information/= and update its README to the new numbers. The S13 Table source (=S13_Table.tex=, generated by =code-spatial-smoothing/uncertainty/klone/make-S13-S14.R=) and =plos-port/S9-notation-to-code.tex= carry old numbers in their titles. Stage =S11-verification-appendix.pdf=.
+4. Fold back when the text is final: copy =paper-plos-2026-12-11.tex= over =paper-plos.tex=, set =\plosmargintrue= and =\embedfigsfalse=, regenerate the upload figure files with =export-submission-figures.sh= (seven main figures now, and the script still writes nine), and build the marked-up copy PLOS requires (README-build.md section 2, with =--disable-citation-markup=).
+5. Consistency items carried over from 2026-11-24: the supplementary region figure (now S8 Fig, =fig-regions-all-SI.png=) uses full region names while the main figure uses abbreviations, and =cover-letter-draft.org= still calls the anatomical annotation "independent".
+6. After AOZ and Sam approve: merge =uncertainty-pivot= into main with --no-ff, after =git merge-tree --write-tree origin/main origin/uncertainty-pivot=.
+- Traps: the working tree is in Dropbox, so do not switch branches there; use a worktree under =~/code/a-s-omics-worktrees/=. bibtex reports one "Repeated entry" for =Granados2024= in =references-msbr.bib=, and the PDF still builds. The marked-up copy =paper-plos-2026-12-11-changes.pdf= is not tracked and no copy remains, so rebuild it. Follow =~/code/llm-prompts/skills/aaron-voice/SKILL.md= for any prose, including the rules added this session.
+
+* Todos for Aaron
+1. Read the 13 red notes to Sam in =plos-port/paper-plos-2026-12-11.pdf= before he does. They are addressed to him and are already in the shared Dropbox folder. If one reads wrong, edit it or tell the next agent. Nothing is blocked by deferring this, unless Sam opens the file first.
+2. Tell Sam the new draft is ready and where it is. This starts his review, which the response letter and the merge to main wait on.
+3. Ask Sam for what is still owed or came up this session. None of these blocks the draft, and the first two block submission.
+   - His biology read of the example comparisons (CALR-ITGA2B, NID1-ITGB1, ADAM12-ITGB1, CALM1-KCNQ3 against CALM1-PDE1A, and PKM-CD44).
+   - His additions to the Methods subsection "Use of artificial intelligence tools".
+   - Whether he wants a figure for the result that about three in ten visible regional differences were not supported by the posterior. No figure shows it now.
+   - Which values his lab feeds a Wilcoxon test when comparing regions, raw per-spot scores or smoothed ones. The manuscript reports both, at 38% and 90% of comparisons called different.
+   - Whether the cut tissue-domain work is a real plan for a second paper, since the response letter will say so.
+4. Optional: supply a sentence of your own as the example for voice rule 4. The examples there now were written by an agent and accepted by you.
+5. Optional, carried over: record which inlabru version the cluster refits used (only 2.13.0 is recorded, in =code-spatial-smoothing/uncertainty/pilot/FIDELITY.org=), and delete the cluster scratch outputs.
+
+* Documentation updated this session
+- =Submission_PLOSOne/submission-2/README-build.md=: the new working file, the red notes, the renumbered supporting items and what still carries old numbers, and how to rebuild the marked-up copy (commits c549c65, 070c7e4, 5022b3e, e29ec3d on =uncertainty-pivot=).
+- =Submission_PLOSOne/submission-2/feedback-from-sam-2026-12-10/comments-index.org=: the index of Sam's notes (5022b3e).
+- =~/code/llm-prompts/skills/aaron-voice/SKILL.md=: rules 4, 44 and 45 (merges 1d7df8e and 62c75af on main of that repo).
+
+* Key files
+- =Submission_PLOSOne/submission-2/plos-port/paper-plos-2026-12-11.tex=: the working manuscript.
+- =Submission_PLOSOne/submission-2/plos-port/paper-plos-2026-11-24.tex=: the version Sam annotated. The line numbers in the notes index refer to it.
+- =Submission_PLOSOne/submission-2/plos-port/S11-verification-appendix.tex=: the new supplement.
+- =Submission_PLOSOne/submission-2/feedback-from-sam-2026-12-10/comments-index.org=: Sam's 90 notes.
+- =Submission_PLOSOne/submission-2/README-build.md=: how to build everything.
+- =Submission_PLOSOne/submission-2/response-to-reviewers.tex=, =cover-letter-draft.org=: the letters, not yet updated.
+- =code-spatial-smoothing/uncertainty/pilot/wilcoxon-postmedian.R=: the seven-pair rank test.
+- =/var/home/aoz/data/a-s-omics-lit/=: full texts of the related methods (outside the repo).
+- =~/code/llm-prompts/skills/aaron-voice/SKILL.md=: the voice guide for any prose in this paper.

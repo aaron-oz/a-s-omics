@@ -1,0 +1,86 @@
+#+TITLE: Status: PLOS One revision, uncertainty reframing (2026-12-15)
+#+DATE: 2026-12-15
+
+* Read this first
+- This line of work is the round-1 revision of PLOS ONE manuscript PONE-D-26-04349 by Aaron Osgood-Zimmerman (AOZ) and Micha Sam Brickman Raredon (Sam). The paper compares ligand-receptor interaction fields between tissue regions with the joint posterior of a Bayesian spatial model, and sets that beside tests that treat locations as independent.
+- The working manuscript is =Submission_PLOSOne/submission-2/plos-port/paper-plos-2026-12-11.tex= on branch =uncertainty-pivot=. It has not changed since 2026-12-14 (30 pages, builds with 0 errors). It carries 13 red notes to Sam and is in the shared Dropbox folder. AOZ is reviewing it.
+- The single most important next action: when AOZ passes on Sam's exact recipe for his lab's Wilcoxon region test, run that recipe on all pairs and bring it into the paper (first todo below). Until then, do not edit the =.tex= without asking AOZ, because he is reading it.
+- Previous status doc: =docs/status/2026-12-14a-plosone-uncertainty-pivot.org=. It has the full account of the 2026-12-10 to 2026-12-14 pass on Sam's 90 notes, with the decisions behind it.
+- Session ended with: /handoff. Session notes: no auto-compaction was noticed. This is a continuation of the session that wrote the previous doc.
+
+* What this session accomplished
+All paths are relative to =/var/home/aoz/Dropbox/genetics/a-s-omics= (working tree in Dropbox, git directory at =~/code/a-s-omics.git=). Everything here was run or read by the agent unless marked "relayed".
+- Relayed by AOZ: for a Wilcoxon rank-sum test between regions, Sam's lab uses raw values, or raw values that have been standardized. AOZ is "almost 100%" sure that they standardize each gene before combining the ligand and the receptor. AOZ sent Sam a message on 2026-12-15 asking for the recipe. The question drafted for it was whether they only normalize for depth and log or also z-score each gene, over which cells or bins, and whether they multiply, average or combine another way.
+- The paper's existing raw test was cross-tabulated against the joint posterior, from =code-spatial-smoothing/uncertainty/klone/results/regional-rawwilcox.csv= and =regional.csv= in the same folder. The test uses min(ligand count, receptor count) / total counts at each bin, for 1,477 pairs by 13 region comparisons (19,201 comparisons). "Credible" means that the posterior 95% interval for the ratio of the two regional averages excludes 1.
+
+| Raw rank test | Credible | Not credible | Total |
+|---------------+----------+--------------+-------|
+| Finds a difference (p < 0.05) | 5,821 | 1,479 | 7,300 |
+| Finds none | 2,756 | 6,059 | 8,815 |
+| Undefined (every bin zero in both regions) | 338 | 2,748 | 3,086 |
+
+- Candidate versions of Sam's test were run on the same 19,201 comparisons: =code-spatial-smoothing/uncertainty/klone/standardize-first-wilcoxon.R=, with p-values in =klone/results/regional-standardize-first-wilcox.csv= (commit c90744d). The script reproduces the stored raw test exactly.
+
+| Score tested | Called different | Of those, not credible | Credible differences missed (of 8,915) |
+|--------------+------------------+------------------------+----------------------------------------|
+| Depth-normalized, minimum (the paper's raw test) | 7,300 (38%) | 1,479 (20%) | 3,094 (35%) |
+| Depth-normalized and logged, product | 7,317 (38%) | 1,495 (20%) | 3,093 (35%) |
+| Genes z-scored, minimum | 13,790 (72%) | 5,971 (43%) | 1,096 (12%) |
+| Genes z-scored, product | 13,685 (71%) | 5,815 (42%) | 1,045 (12%) |
+| Genes z-scored, mean | 14,113 (74%) | 5,975 (42%) | 777 (9%) |
+
+- For the z-scored versions the agent scaled log1p(10,000 x count / total count) per gene over the whole field of view. That is a guess at the lab's recipe.
+- The agent's explanation for the jump, which is reasoning and was not tested: almost every raw bin is zero, so the unscaled score is zero unless both genes are detected. After z-scoring, a bin with only one gene detected can change the score, so the test may respond to one gene and not to the interaction.
+- For comparison, the rank test on the smoothed plug-in map calls 90% different, and the joint posterior 46%.
+
+* Decisions made, and why
+- Commit the script and results above to =uncertainty-pivot= (AOZ, 2026-12-15).
+- Merge main into =uncertainty-pivot=, so that the status docs are present in the Dropbox checkout (AOZ, 2026-12-15).
+- Leave the Methods sentence on the raw score as it is for now (AOZ, 2026-12-15). The agent had recommended this so that the file stays still during AOZ's review and the passage is rewritten once.
+- Sam's biology read of the example pairs is optional and does not block submission (the agent's conclusion after AOZ asked on 2026-12-15 whether it was needed). The ligand-receptor pairs shown in the main figures were random draws from screened candidates, /Cd44/ was chosen because its pattern is easy to see, and the paper makes no biological claim about any of them. The previous status doc says this read blocks submission, which is wrong. No example should be swapped on the basis of such a read, since that would undo the protection against selection.
+
+* Tried and ruled out
+- Nothing new. The previous status doc lists what was ruled out before (SpatialDM and CytoSignal as comparators, an all-pairs rank test on the posterior-median map, a 4,000-word target).
+
+* Current state
+** Git
+- Branch =uncertainty-pivot=: pushed at c90744d when this doc was written, followed by a merge of main that brings in this doc. Not merged to main, which waits for Sam's review and AOZ's approval.
+- No worktrees are kept. The remote branch =origin/sam-feedback-2026-12-11= is fully merged and kept as a record.
+- =~/code/llm-prompts=: main at 62c75af, pushed, clean.
+- Untracked on purpose in the Dropbox tree: Sam's annotated PDF, built PDFs, and AOZ's own folders.
+** Running or scheduled
+- Nothing.
+** Flagged before shutdown but not done
+- None.
+** Permissions Aaron granted this session
+- The commit and the merge named under "Decisions". They do not carry over.
+
+* Todos for the next agent
+1. When AOZ passes on Sam's recipe, run it by adding a version to =standardize-first-wilcoxon.R=, or confirm that one of the versions there matches it. Then propose to AOZ: a row in the table of rank tests (label =tab:readings=, in the regional Results), a short section in =plos-port/S11-verification-appendix.tex=, and which numbers belong in the abstract. The agent's view is that the abstract should not give the smoothed-map 90% alone, since a lab that works as Sam's does would read it as describing them. Name the exact version tested wherever the result is reported. Treat the posterior as the reference and not as truth.
+2. Rewrite the Methods paragraph that opens "We applied the test to the smoothed map, and not to the observed counts, for a practical reason" (line 341 of the manuscript). It says the raw score "is rarely examined directly, whereas the smoothed map is", which Sam's answer contradicts. It also introduces the raw test with "For completeness". Present both as common practice. Do this with the first todo, after AOZ's go.
+3. Add to the Results paragraph that opens "The rank-sum test behaved very differently" (line 431) that the raw test missed 35% of the credible differences and that 20% of the differences it found were not credible. Propose the wording to AOZ first.
+4. Apply Sam's and AOZ's answers to the 13 red =\sam{...}= notes, then delete the notes and the macro. Before any edit, check that AOZ's Emacs buffer is unmodified (=distrobox enter emacs-r -- emacsclient --eval '(buffer-modified-p (get-file-buffer "<absolute path>"))'=) and that =git status= shows no edits of his to commit first. Report each change by section, line, printed page and opening words, with a marked-up copy (=Submission_PLOSOne/submission-2/README-build.md=, section 2c).
+5. Update =Submission_PLOSOne/submission-2/response-to-reviewers.tex= and =cover-letter-draft.org=, which AOZ wants done last. They still describe the 2026-11-24 draft: old title, old supporting-item numbers, old figure and table numbers, and the tissue-domain analysis. Reviewer 2 must be told what the three tissue-domain controls found, including that shuffling the ligand-receptor pairs did not make the domains less coherent, and that the domain analysis is held for a separate paper. Attach =plos-port/S16-controls-appendix.tex=. The cover letter also still calls the anatomical annotation "independent", although it was derived by clustering the same data. Run =python3 check-response-letter.py= in =Submission_PLOSOne/submission-2=. Never edit reviewer quotes (the =\begin{rev}= blocks).
+6. Rename the staged files in =Submission_PLOSOne/submission-2/supporting-information/= to the new numbers (old S8, S9, S11, S12, S13, S14 are now S5, S6, S7, S8, S9, S10), update its README and the titles inside =S13_Table.tex= and =plos-port/S9-notation-to-code.tex=, and stage the S11 Appendix. The supplementary region figure (now S8 Fig) uses full region names while the main figure uses abbreviations.
+7. When the text is final: copy =paper-plos-2026-12-11.tex= over =paper-plos.tex=, set =\plosmargintrue= and =\embedfigsfalse=, regenerate the upload figures with =export-submission-figures.sh= (there are seven main figures now, and =README-build.md= describes the script as writing nine), and build the marked-up copy PLOS requires (README-build.md section 2, with =--disable-citation-markup=).
+8. After AOZ and Sam approve, merge =uncertainty-pivot= into main with --no-ff, after a =git merge-tree --write-tree= check.
+- Traps: the working tree is in Dropbox and shared with Sam, so do not switch branches there. Use a worktree under =~/code/a-s-omics-worktrees/=. Follow =~/code/llm-prompts/skills/aaron-voice/SKILL.md= for any prose. New status docs are committed to main, and reach the Dropbox checkout only when main is merged into =uncertainty-pivot=.
+
+* Todos for Aaron
+1. Pass on Sam's answer about the Wilcoxon recipe. The choice that matters most is whether his lab z-scores each gene, since that moves the result from 38% to more than 70% called different. It blocks the first three agent todos.
+2. Review =plos-port/paper-plos-2026-12-11.tex= (or the PDF beside it) and the 13 red notes to Sam. If you edit the file, tell the next agent, so that it works from your saved version. It blocks clearing the notes.
+3. Get from Sam his review of the draft and his additions to the Methods subsection "Use of artificial intelligence tools". Both block submission.
+4. Ask Sam two smaller questions. Does he want a figure for the result that about three in ten visible regional differences were not supported by the posterior? The options are a new figure or leaving it in the abstract and Table 3, and the agent has no strong view. Is the cut tissue-domain work planned as a second paper? The response letter will say so, so this blocks the letter's wording.
+5. Optional: Sam's biology read of the example pairs as a sanity check on the data, a sentence of your own as the example for voice rule 4, the inlabru version of the cluster refits, and deleting the cluster scratch outputs.
+
+* Documentation updated this session
+- None beyond the header of =standardize-first-wilcoxon.R= (c90744d) and this doc.
+
+* Key files
+- =Submission_PLOSOne/submission-2/plos-port/paper-plos-2026-12-11.tex=: the working manuscript.
+- =Submission_PLOSOne/submission-2/plos-port/S11-verification-appendix.tex=: the verification supplement.
+- =code-spatial-smoothing/uncertainty/klone/standardize-first-wilcoxon.R=: candidate versions of Sam's test.
+- =code-spatial-smoothing/uncertainty/klone/raw-wilcoxon.R=: the raw test now in the paper.
+- =code-spatial-smoothing/uncertainty/klone/results/regional.csv=: the posterior result for every pair and region comparison.
+- =Submission_PLOSOne/submission-2/feedback-from-sam-2026-12-10/comments-index.org=: Sam's 90 notes.
+- =Submission_PLOSOne/submission-2/README-build.md=: how to build everything.
