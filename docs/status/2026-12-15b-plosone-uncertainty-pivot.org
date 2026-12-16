@@ -1,0 +1,69 @@
+#+TITLE: Status: PLOS One revision, uncertainty reframing (2026-12-15, second session)
+#+DATE: 2026-12-15
+
+* Read this first
+- This line of work is the round-1 revision of PLOS ONE manuscript PONE-D-26-04349 by Aaron Osgood-Zimmerman (AOZ) and Micha Sam Brickman Raredon (Sam). The paper compares ligand-receptor interaction fields between tissue regions with the joint posterior of a Bayesian spatial model, and sets that beside rank tests that treat locations as independent.
+- The manuscript =Submission_PLOSOne/submission-2/plos-port/paper-plos-2026-12-15.tex= (31 pages, 0 errors) is finished for this pass and ready for AOZ to send to Sam. It carries 13 red notes (=\sam{}=, compromises on Sam's earlier comments) and 4 purple notes (=\ask{}=, questions for Sam).
+- Most important next action: wait for Sam's reply, then apply his answers and add the share-or-amount check to the paper. Do not edit the =.tex= before asking AOZ whether he or Sam has edited it.
+- Previous status doc: =docs/status/2026-12-15a-plosone-uncertainty-pivot.org=.
+- Session ended with: /end-session. Session notes: no auto-compaction was noticed.
+
+* What this session accomplished
+Paths are relative to =/var/home/aoz/Dropbox/genetics/a-s-omics= (working tree in Dropbox, git directory =~/code/a-s-omics.git=). All items were run or read by the agent unless marked "relayed".
+- Sam's Wilcoxon recipe (relayed by AOZ): depth-normalize with log1p (standard Seurat workflow), combine ligand and receptor by product or minimum, then a Wilcoxon rank-sum test. Z-scores can be used first, but most tools use the values before z-scoring. With the minimum it is identical to the raw test already in the paper. Script =code-spatial-smoothing/uncertainty/klone/standardize-first-wilcoxon.R=. Of 19,201 region comparisons: 7,300 (38%) called different with the minimum and 7,317 (38%) with the product. With the minimum, 20% of those were not credible (posterior 95% interval for the ratio of regional averages includes 1) and 3,094 of 8,915 (35%) credible differences were missed. With z-scored genes, 71% to 72% were called different.
+- The recipe is in the abstract, Methods, Results, Table 2, Discussion, and Table A of the S11 Appendix.
+- Missed differences follow sparsity: 77% missed where at most 0.1% of bins have a nonzero score, 8% where more than 5% do. Script =klone/missed-by-sparsity.R=, Table B of the S11 Appendix.
+- AOZ did a full editing pass (commit f53c55d). His bracketed comments were answered and applied (commit fe47edb).
+- The text now says that all fields are relative to the total transcript count at a location. Two older passages had called the output an absolute density.
+- Share-or-amount check, NOT in the paper: script =code-spatial-smoothing/uncertainty/pilot/amount-scale.R=, output =pilot/results-regional-amount.csv=. "Share" is the rate lambda, per unit of total count. "Amount" is lambda times the observed total count of the bin. Over the seven example pairs (91 region comparisons), 42 are credible on the share scale and 57 on the amount scale, 39 on both, 21 on only one (15 of those involve the liver), and 3 are credible on both in opposite directions. All 13 /Cd44/ comparisons are credible on both. The totals were treated as known.
+- New =plos-port/S6-model-details.tex= (S6 Appendix: priors, mesh, notation-to-code table).
+- Emacs: =C-c C-a= skipped BibTeX on files AUCTeX had never saved. Fixed with =TeX-parse-self= in =~/code/emacs-config/config.org= (merge 2274b3c on master, takes effect at the next Emacs restart).
+
+* Decisions made, and why
+- Compare on the share scale and state the tradeoff plainly (AOZ). Reason: the total count mixes capture efficiency with the mRNA content of the tissue, and the data cannot separate them.
+- The share-or-amount check will go into the paper, but only after Sam replies (AOZ). Proposed form: a short section in the S11 Appendix and one sentence in the Limitations.
+- No single-section caveat and no 31% result in the abstract (AOZ). Scope is stated in the Introduction and the Limitations.
+- Avoid "spurious" for differences the posterior does not support, since not credible does not mean that two regions are alike (AOZ agreed). One use remains in the last sentence of the Conclusion.
+- The table of related methods stays in the Discussion (AOZ).
+- The range of the Matern covariance is described as the distance where correlation falls to "approximately 0.1", following INLA papers (AOZ). The exact value at smoothness 1 is 0.14.
+- The tissue-domain analysis is described as "we are considering making it a paper of its own" (AOZ).
+- Supporting items are now: S1 to S5 File (archives), S6 Appendix (model details), S7 Fig (regions and threshold examples), S8 Fig (all example comparisons), S9 File (per-pair results), S10 Table (refit check), S11 Appendix (verification).
+- The manuscript source and its PDF share one name, dated when the draft is completed and shared (AOZ). The source was =paper-plos-2026-12-11.tex= until this session.
+- Merge =uncertainty-pivot= into main before Sam's review (AOZ, 2026-12-15). This replaces the earlier plan to wait.
+
+* Tried and ruled out
+- A rough all-pairs version of the share-or-amount check, which rescaled each posterior interval by the ratio of mean total counts, changed about 5,400 of 19,201 calls. It is an approximation and should not be cited.
+
+* Current state
+** Git
+- =uncertainty-pivot= is pushed at 5cbe13c and merged to main at 4fa26d5. The Dropbox tree stays on =uncertainty-pivot=, and main is merged back into it after this doc is pushed, so that the doc is present there.
+- No worktrees are kept. The local branch =main= in =~/code/a-s-omics.git= is old (6f1c6b2), so read =origin/main=.
+- =~/code/emacs-config=: master at 2274b3c, pushed. Its other worktrees belong to other sessions.
+- Untracked on purpose in the Dropbox tree: built PDFs, marked-up copies (=paper-plos-2026-12-11-edits-2026-12-15{,b,c}=), AOZ's own folders.
+** Running or scheduled
+- Nothing.
+** Flagged before shutdown but not done
+- None.
+** Permissions Aaron granted this session
+- The commits, pushes and merges named above. They do not carry over.
+
+* Todos for the next agent
+1. When Sam replies, apply his and AOZ's answers to the 13 red and 4 purple notes, then delete the notes and both macros. First check that AOZ's Emacs buffer is unmodified and matches the disk, and that =git status= shows no edits of his. If the buffer is stale and unmodified, revert it after editing the file. Cite line numbers as printed in the PDF margin, not =.tex= line numbers.
+2. Add the share-or-amount check: a short section in =plos-port/S11-verification-appendix.tex= and one sentence in the Limitations. The abstract is at about 298 words, and the agent believes the PLOS limit is 300, so do not add to it.
+3. Update =response-to-reviewers.tex= and =cover-letter-draft.org= (in =Submission_PLOSOne/submission-2/=), which AOZ wants last. Only the tissue-domain sentences are current. Title, figure, table and supporting-item numbers are old. The R2.1 and R2.2 answers must point to the S6 Appendix. Attach =plos-port/S16-controls-appendix.tex=. The cover letter still calls the anatomical annotation independent, although it was derived by clustering the same data, and the Methods also says "independent of the fields being compared". Run =python3 check-response-letter.py= there. Never edit reviewer quotes.
+4. Rename the staged files in =supporting-information/= to the numbers above, update its README and the title inside =S13_Table.tex=, and stage the S6 and S11 Appendices. Check whether the per-pair file should include the product-version p-values.
+5. When the text is final: copy it over =paper-plos.tex=, set =\plosmargintrue= and =\embedfigsfalse=, export the figures, and build the marked-up copy PLOS requires (=README-build.md=, section 2, with =--disable-citation-markup=).
+- Traps: do not switch branches in the Dropbox tree. New status docs reach it only when main is merged into =uncertainty-pivot=.
+
+* Todos for Aaron
+1. Send Sam =Submission_PLOSOne/submission-2/plos-port/paper-plos-2026-12-15.pdf=, with =S6-model-details.pdf= and =S11-verification-appendix.pdf= from the same folder. This blocks everything else. If the =.tex= changes before it is sent, recompile first.
+2. Get from Sam his review, his AI-tool use for the Methods subsection, whether he wants a figure for the result that 31% of visible differences were not credible (AOZ leans to no figure), and whether the share or the amount is the better scale. The first two block resubmission.
+
+* Documentation updated this session
+- =Submission_PLOSOne/submission-2/README-build.md=: new order of supporting items, and the purple notes (fe47edb). File naming rule (5cbe13c).
+
+* Key files
+- =Submission_PLOSOne/submission-2/plos-port/paper-plos-2026-12-15.tex=: the manuscript.
+- =Submission_PLOSOne/submission-2/plos-port/S6-model-details.tex= and =S11-verification-appendix.tex=: the two appendices.
+- =code-spatial-smoothing/uncertainty/pilot/amount-scale.R=: the share-or-amount check.
+- =Submission_PLOSOne/submission-2/README-build.md=: how to build everything.
