@@ -93,6 +93,10 @@ are not diff markup.
 Emacs. When his edit is finished it is folded back into `paper-plos.tex` (copy it over, then set
 the two switches below for the upload).
 
+**File names (2026-12-15).** The working manuscript is now `plos-port/paper-plos-2026-12-15.tex`, renamed from
+`paper-plos-2026-12-11.tex`. The source and its PDF share one name, which carries the date that draft was completed
+and shared with Sam. The notes below use the old name.
+
 **Update 2026-12-11.** `plos-port/paper-plos-2026-12-11.tex` is the pass on Sam's comments of
 2026-12-07 (index in `feedback-from-sam-2026-12-10/comments-index.org`): Methods and Results
 separated, the tissue-domain material cut, reading by eye demoted. `paper-plos-2026-11-24.tex` is
