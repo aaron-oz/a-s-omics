@@ -7,10 +7,10 @@ status doc in this directory. Git history holds older versions of this file.
 
 * Active lines of work
 ** plosone-uncertainty-pivot
-- Latest status doc: [[file:2026-12-15a-plosone-uncertainty-pivot.org]] (2026-12-15)
-- State: the manuscript, Submission_PLOSOne/submission-2/plos-port/paper-plos-2026-12-11.tex on branch uncertainty-pivot (not merged to main), is with AOZ and Sam for review. Sam's lab runs its Wilcoxon region test on raw or standardized raw values. Candidate versions were run (38% of comparisons called different without per-gene z-scores, 71% to 74% with them) and are not yet in the paper.
-- Next agent action: when AOZ passes on Sam's exact recipe, run it, then propose the table row, the S11 Appendix section, the abstract numbers, and the fix to the Methods sentence that says the raw score is rarely examined. Do not edit the manuscript before asking AOZ.
-- Open Aaron todos: pass on Sam's Wilcoxon recipe; review the draft and its 13 red notes; get Sam's review and his additions to the AI-use disclosure (both block submission); ask Sam whether he wants a figure for the three-in-ten result and whether the tissue-domain work will be a second paper.
+- Latest status doc: [[file:2026-12-15b-plosone-uncertainty-pivot.org]] (2026-12-15)
+- State: the draft Submission_PLOSOne/submission-2/plos-port/paper-plos-2026-12-15.tex (renamed from paper-plos-2026-12-11.tex) is complete for this pass and ready for AOZ to send to Sam, with 13 red and 4 purple notes. Branch uncertainty-pivot is merged to main. A check of the region comparisons on the amount of mRNA, instead of the share of mRNA that the paper uses, is done for the seven example pairs (21 of 91 are credible on only one scale) and is not yet in the paper.
+- Next agent action: when Sam replies, apply the answers to the notes and add the share-or-amount check to the S11 Appendix and the Limitations. Then update the response and cover letters and the staged supporting files. Ask AOZ before editing the manuscript.
+- Open Aaron todos: send Sam the PDF with the S6 and S11 Appendices; get from Sam his review and his AI-tool use (both block submission), whether he wants a figure for the 31% result, and whether the share or the amount is the better scale.
 - Still running: nothing.
 
 ** sampling-depth-lit-review
@@ -23,6 +23,7 @@ status doc in this directory. Git history holds older versions of this file.
 * Dormant or closed
 
 * All status docs (newest first)
+- [[file:2026-12-15b-plosone-uncertainty-pivot.org]] 2026-12-15 plosone-uncertainty-pivot: AOZ's editing pass and Sam's Wilcoxon recipe applied, draft ready for Sam, share-or-amount check run.
 - [[file:2026-12-15a-plosone-uncertainty-pivot.org]] 2026-12-15 plosone-uncertainty-pivot: candidate versions of Sam's Wilcoxon test run; waiting for his recipe and for review of the draft.
 - [[file:2026-12-14a-plosone-uncertainty-pivot.org]] 2026-12-14 plosone-uncertainty-pivot: Sam's notes applied, Methods and Results separated, tissue-domain material cut, new draft and verification supplement in Dropbox for Sam.
 - [[file:2026-12-08a-sampling-depth-lit-review.org]] 2026-12-08 sampling-depth-lit-review: literature-review prompt sent to Sam; first-pass notes written.
