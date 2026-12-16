@@ -1,0 +1,114 @@
+% S11 Appendix. Verification checks.
+% PLOS ONE PONE-D-26-04349, Osgood-Zimmerman & Raredon. Supporting Information.
+% Text moved from the Methods and Results of the main text on 2026-12-14, when the checks were
+% reduced there to one summary paragraph. Numbers are unchanged; only cross-references were adapted.
+% Compile: pdflatex x2 (no bibliography). Fig A is ../figures-regenerated/fig-plugin-main.png, the former main-text Fig 5.
+\documentclass[10pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\usepackage{parskip}
+\usepackage{graphicx}
+\providecommand{\bs}{\boldsymbol{s}}
+\begin{document}
+\begin{center}
+{\large\bfseries S11 Appendix. Verification checks.}\\[4pt]
+\emph{Osgood-Zimmerman \& Raredon}
+\end{center}
+
+This appendix reports in full the checks that are summarized in the subsection ``Verification of the computations'' of the main text. Section, figure and table names refer to the main text.
+
+\section*{What was fixed in advance, and what was added afterwards}
+
+The regions, the transects, the threshold and the randomly drawn example pairs were fixed before any posterior comparison was computed. Five elements were added afterwards. These are the posterior with its spatial correlation removed, the block-level comparison, the PKM-CD44 example, the \textit{looks different} labels at single positions, and the rank test on the observed per-bin scores. The first four were specified before their own results were computed, whereas the rank test on the observed scores, including its versions with the product and with z-scored genes and the breakdown by sparsity, was added after the other results were known. The dated design document that records this is provided with the code.
+
+\section*{Reproduction of the stored fits by the refits}
+
+The joint posterior draws come from refits of the 790 genes needed by the 1,477 ligand-receptor pairs. We compared each refit with the stored fit through the per-bin posterior medians and 95\% interval widths. For 778 of the 790 genes, the refit reproduced the stored values to within Monte Carlo error. For the remaining 12, most of them sparsely detected and used in only 17 of the 1,477 ligand-receptor pairings, the refit differed by more than Monte Carlo error, and we could not establish why. We kept those 17 pairs and flagged them. Excluding them changes no regional count by more than about 1\% and no cross-field count by more than about 2\% (S10 Table).
+
+\section*{Number of posterior draws}
+
+To check that 1,000 draws suffice for the regional intervals, we recomputed the 91 regional intervals of the example pairs on the first and second 500 draws separately. The interval endpoints differed between the two halves by a median of 0.025 on the log scale (4.5\% of the interval width, and at most 0.27), and only one credible call in 91 changed.
+
+The excursion sets are less stable than the intervals. A set is grown for as long as the fraction of draws in which every location in it exceeds zero remains at least 0.95, and that fraction is itself a Monte Carlo estimate. With 1,000 draws its standard error near 0.95 is about 0.007, so the sets carry a margin of that order. To gauge the effect, we recomputed the whole-field sets of the figure of whole-field comparisons on the first and second 500 draws separately. The bin-level sets computed on each half of the draws were 6\% to 29\% larger than the full-draw sets, whereas the block-level sets were within 7\%. For \textit{Cd44} and PKM-CD44, more than 97\% of the full-draw set lay inside each half-draw set, but for the sparse cross-field comparison only 79\% and 83\% of it did. The sizes of bin-level sets for sparse fields should therefore be read as approximate to within roughly 10\% to 20\%, and for the sparsest comparison about one bin in five of the set also depends on the draws.
+
+\section*{Agreement of two independent runs}
+
+The 91 regional comparisons of the seven example pairs (13 region comparisons each) were computed both in a local pilot and in the run on the computing cluster, with different random seeds and on different machines. The two runs agreed in 90 of the 91 credible calls, and the one disagreement had a lower interval endpoint near 1 in both runs (0.98 and 1.01). In the cluster run the posterior draws were stored as 16-bit integers on the log scale with a resolution of 0.001, which changes no reported quantity at the precision given.
+
+\section*{Sensitivity to the priors}
+
+We refitted the 13 genes of the seven example pairs with the range prior halved, with it doubled, and with the prior on the marginal standard deviation relaxed by a factor of ten ($P(\sigma_i > 1) = 0.05$), and recomputed the same 91 comparisons. Halving or doubling the range prior changed no credible call and left the median interval width unchanged to within 0.5\%. Relaxing the prior on the marginal standard deviation altered two calls of 91 (both from credible to not credible), with a median width ratio of 0.99 (range 0.67 to 1.15), which is of the same order as the one call that changes between two halves of the posterior draws.
+
+\section*{The plug-in map against the posterior of the interaction field}
+
+The plug-in map is, at every bin, the smaller of the posterior medians of the ligand and of the receptor, $\min(\tilde{L}(\bs), \tilde{R}(\bs))$. It is not a summary of the posterior of the interaction field $M(\bs) = \min(L(\bs), R(\bs))$, and the Methods of the main text show that it can never be lower than the posterior median of $M(\bs)$. We call the relative excess of the plug-in value over that posterior median the \textit{overstatement}. To measure it, we compared the plug-in value with the posterior median and the posterior mean of $M(\bs)$, for all 1,477 pairs and all 26,000 bins. Because the ligand and the receptor were fitted separately, the posterior of $M(\bs)$ follows from the two marginal posteriors alone, and for this comparison we approximated each marginal posterior by a lognormal distribution matched to its stored median and 95\% interval, which corresponds to a Gaussian posterior on the scale of the linear predictor.
+
+The plug-in map, which combines the point estimates of the ligand and of the receptor, was never lower than the posterior median of the interaction field $M(\bs)$, and at a substantial minority of locations it was considerably higher (Fig A). Across all 1,477 pairs and 26,000 bins the overstatement had a median of only 1.3\%, but its distribution was heavy-tailed. Taking every pair at every bin (1,477 pairs at 26,000 bins each), the overstatement exceeded 10\% at 35\% of them and exceeded 25\% at 22\% of them. The overstatement was concentrated where neither the ligand nor the receptor is clearly the limiting one, that is, where the posteriors of the two genes overlap. The per-pair Spearman correlation between the overstatement and the standardized gap between the log-scale posterior medians of the two genes had a median of $-0.98$. Relative to the posterior mean of $M(\bs)$, the direction reversed. The posteriors of the single genes are wide and right-skewed (median log-scale standard deviation 1.01 over all bins of the 790 genes that enter the pairs), so their means lie well above their medians, and the plug-in field fell below the posterior mean of $M(\bs)$ in a median of 91\% of bins per pair.
+
+The spatial pattern was changed much less than the level. Per pair, the Pearson correlation over bins between the plug-in field and the posterior median of $M(\bs)$ had a median of 0.988 (5th percentile 0.963), and between the plug-in field and the posterior mean of $M(\bs)$ a median of 0.967 (5th percentile 0.905). The plug-in map therefore differs from the posterior summaries of the interaction field mainly in level and little in spatial pattern. Where a difference seen on the plug-in map is not supported by the posterior, part of the reason can therefore be this difference in level, and not only the uncertainty of the field.
+
+\begin{center}
+\includegraphics[width=\linewidth]{../figures-regenerated/fig-plugin-main.png}
+\end{center}
+\noindent \textbf{Fig A. Plug-in interaction fields against their posteriors.} The plug-in field is never below the posterior median of the interaction field, and it exceeds that median most where the ligand and the receptor are at similar levels. The \textit{plug-in field} is the map made from the point estimates of the two genes, $\min(\tilde{L}, \tilde{R})$, where $\tilde{L}$ and $\tilde{R}$ are the posterior medians of the ligand and of the receptor. The \textit{posterior} of the interaction field $M = \min(L, R)$ is its whole distribution given the data, summarized here by its median or its mean. \textbf{(A)} For each bin, the 90th percentile across the 1,477 ligand-receptor pairs of the relative overstatement of the plug-in field over the posterior median of $M$. \textbf{(B)} The same overstatement against the standardized gap between the two genes, $|\log\tilde{L} - \log\tilde{R}| / \sqrt{\sigma_L^2 + \sigma_R^2}$, where $\sigma_L$ and $\sigma_R$ are the log-scale posterior standard deviations, for 500 random bins from each of 200 random pairs. Shading counts bins on a log scale. \textbf{(C)} Per pair, the Pearson correlation over bins between the plug-in field and the posterior median (bottom) or posterior mean (top) of $M$. Posteriors of $M$ are computed from lognormal approximations to the stored marginal posteriors.
+
+\subsection*{Checks of the lognormal approximation}
+
+We checked the lognormal approximation in three ways. First, on the log scale the stored intervals were close to symmetric (median ratio of upper to lower half-width 0.998, with 90\% of gene-bin combinations between 0.88 and 1.12, over all bins of the 790 genes that enter the pairs). Second, the implied posterior means agreed with the stored ones to within 10\% for 90\% of feature-bin combinations. Third, for the seven example pairs we compared the approximation with the joint posterior draws. The approximate and draw-based posterior medians of the interaction field differed by a median of 0.02 to 0.06 on the log scale per pair (90th percentile 0.05 to 0.15, Pearson correlation over bins at least 0.997), which is comparable to the Monte Carlo error of a per-bin median from 1,000 draws. For single pairs with little overstatement, the share of bins overstated by more than 10\% differed between the approximation and the draws by up to 15 percentage points. The percentages reported for the plug-in map in the main text should therefore be read as approximate.
+
+\section*{A rank test on a map without the plug-in overstatement}
+
+The rank-sum comparator of the main text is applied to the plug-in map, which differs from the posterior in two ways: it carries no uncertainty, and the minimum inflates its level by an amount that varies over the tissue. To see whether that inflation contributes to the number of differences the rank test finds, we repeated the test on a map without it, for the seven example pairs, whose joint posterior draws we hold in full. For each pair we built two maps from the same 1,000 draws. The first is the plug-in map, the smaller of the two per-bin posterior medians. The second is the per-bin posterior median of the interaction field itself, which has no overstatement. On each map we ran the two-sided Wilcoxon rank-sum test at level 0.05, with bins treated as independent observations, for each of the 13 fixed region comparisons (91 tests per map).
+
+The overstatement was large for three of the seven pairs (a median over bins of 61\% for WNT4-FZD6, 67\% for RSPO1-LGR6 and 24\% for VEGFA-KDR) and close to zero for the other four. The rank test nevertheless found a difference in 82 of the 91 comparisons on the plug-in map and in 81 on the posterior-median map, whereas 42 were credible by the joint posterior. Five individual calls differed between the two maps, three in one direction and two in the other. The number of comparisons that were significant by the rank test but not credible was 41 on the plug-in map and 39 on the posterior-median map. On the published plug-in map, which is the map used for the counts in the main text, the test found a difference in 79 of the same 91 comparisons, and it differed from the test on the rebuilt plug-in map in five calls, which indicates how much the refit alone moves the result.
+
+In these seven pairs, the number of differences found by the rank test therefore does not appear to come from the overstatement of the plug-in map. We have not repeated this check for all 1,477 pairs, because the per-bin posterior median of the interaction field was not stored for them, and four of the seven pairs were chosen and not drawn at random.
+
+\section*{Rank tests on observed scores, with and without z-scored genes}
+
+The main text applies the rank-sum test to the observed score of each bin, which is the minimum or the product of the log-normalized counts of the ligand and of the receptor. The normalized count is $\log(1 + 10^4\, y_i(\bs)/N(\bs))$, where $y_i(\bs)$ is the count of gene $i$ at bin $\bs$ and $N(\bs)$ is the total count of the bin. Some analyses also standardize each gene before combining the two. To see whether this matters, we repeated the test after converting the normalized counts of each gene to z-scores, using the mean and standard deviation of that gene over all 26,000 bins of the field of view. Table A gives the results for all 1,477 pairs and 13 region comparisons (19,201 comparisons), with the joint posterior as the reference. The joint posterior found 8,915 credible differences. It is itself a model-based estimate and not the truth.
+
+\begin{center}
+\small
+\begin{tabular}{|l|r|r|r|r|}
+  \hline
+  Observed score & Undefined & Called different & of which not credible & Credible but missed \\
+  \hline
+  Log-normalized, minimum & 3,086 & 7,300 (38\%) & 1,479 (20\%) & 3,094 (35\%) \\
+  Log-normalized, product & 3,086 & 7,317 (38\%) & 1,495 (20\%) & 3,093 (35\%) \\
+  z-scored, minimum & 30 & 13,790 (72\%) & 5,971 (43\%) & 1,096 (12\%) \\
+  z-scored, product & 7 & 13,685 (71\%) & 5,815 (42\%) & 1,045 (12\%) \\
+  \hline
+\end{tabular}
+\end{center}
+\noindent \textbf{Table A. Rank-sum tests on four versions of the observed score.} \textbf{Undefined}: every bin of both regions has the same score. \textbf{Called different}: $p < 0.05$, two-sided, with bins treated as independent observations. \textbf{Not credible}: the joint posterior 95\% interval for the ratio of regional averages includes 1. \textbf{Credible but missed}: that interval excludes 1, and the test is undefined or has $p \ge 0.05$. Percentages are of all 19,201 comparisons, of the comparisons called different, and of the 8,915 credible differences, respectively.
+
+\medskip
+Whether the two genes were combined by the minimum or by the product made little difference, whereas standardizing each gene first nearly doubled the number of differences found. The test on z-scored genes missed fewer credible differences, but a larger share of the differences it found were not credible. One possible reason is that the two kinds of score respond to different bins. Without z-scores, the score is zero unless both genes are detected in the bin, which happened at a median over pairs of 0.5\% of the bins. With z-scores, a bin in which only one of the two genes is detected can also change the score, and this happened at a median of 16.5\% of the bins. The test may therefore respond to a difference in one gene alone. We have not tested this explanation directly. Capping the z-scores at 10, which is the default of Seurat, changed the number of differences found by at most one.
+
+\section*{Credible differences missed by the rank test, by sparsity}
+
+The rank-sum test on the log-normalized scores, combined by the minimum, missed 3,094 of the 8,915 credible differences. To see whether the missed differences are those with sparse scores, we grouped the credible differences by the share of bins, over the two regions together, whose observed score is not zero (Table B). The share missed fell steadily as the scores became less sparse, from 77\% where at most 0.1\% of the bins had a nonzero score to 8\% where more than 5\% did. The typical size of the differences was similar across the groups, so the pattern does not appear to be explained by smaller differences in the sparser groups. The grouping was chosen after the main results were known, and the groups may differ in other ways, such as the size of the regions compared.
+
+\begin{center}
+\small
+\begin{tabular}{|l|r|r|r|}
+  \hline
+  Bins with a nonzero score & Credible differences & Missed by the rank test & Median ratio \\
+  \hline
+  None & 338 & 338 (100\%) & 1.99 \\
+  Up to 0.1\% & 1,084 & 835 (77\%) & 1.73 \\
+  0.1\% to 0.2\% & 735 & 366 (50\%) & 1.60 \\
+  0.2\% to 0.5\% & 1,515 & 621 (41\%) & 1.69 \\
+  0.5\% to 1\% & 1,273 & 366 (29\%) & 1.76 \\
+  1\% to 5\% & 2,563 & 455 (18\%) & 1.85 \\
+  Over 5\% & 1,407 & 113 (8\%) & 2.02 \\
+  \hline
+  All & 8,915 & 3,094 (35\%) & \\
+  \hline
+\end{tabular}
+\end{center}
+\noindent \textbf{Table B. Credible differences missed by the rank-sum test, by the sparsity of the observed score.} \textbf{Credible differences}: the joint posterior 95\% interval for the ratio of regional averages excludes 1. \textbf{Missed}: the test has $p \ge 0.05$, or is undefined because every score is zero. \textbf{Median ratio}: the median over the group of the posterior median ratio of the two regional averages, larger over smaller.
+
+\end{document}
