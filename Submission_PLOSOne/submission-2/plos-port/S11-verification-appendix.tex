@@ -20,11 +20,11 @@ This appendix reports in full the checks that are summarized in the subsection `
 
 \section*{What was fixed in advance, and what was added afterwards}
 
-The regions, the transects, the threshold and the randomly drawn example pairs were fixed before any posterior comparison was computed. Five elements were added afterwards. These are the posterior with its spatial correlation removed, the block-level comparison, the PKM-CD44 example, the \textit{looks different} labels at single positions, and the rank test on the observed per-bin scores. The first four were specified before their own results were computed, whereas the rank test on the observed scores, including its versions with the product and with z-scored genes, was added after the other results were known. The dated design document that records this is provided with the code.
+The regions, the transects, the threshold and the randomly drawn example pairs were fixed before any posterior comparison was computed. Five elements were added afterwards. These are the posterior with its spatial correlation removed, the block-level comparison, the PKM-CD44 example, the \textit{looks different} labels at single positions, and the rank test on the observed per-bin scores. The first four were specified before their own results were computed, whereas the rank test on the observed scores, including its versions with the product and with z-scored genes and the breakdown by sparsity, was added after the other results were known. The dated design document that records this is provided with the code.
 
 \section*{Reproduction of the stored fits by the refits}
 
-The joint posterior draws come from refits of the 790 genes needed by the 1,477 ligand-receptor pairs. We compared each refit with the stored fit through the per-bin posterior medians and 95\% interval widths. For 778 of the 790 genes, the refit reproduced the stored values to within Monte Carlo error. For the remaining 12, most of them sparsely detected and used in only 17 of the 1,477 ligand-receptor pairings, the refit differed by more than Monte Carlo error, and we could not establish why. We kept those 17 pairs and flagged them. Excluding them changes no regional count by more than about 1\% and no cross-field count by more than about 2\% (S9 Table).
+The joint posterior draws come from refits of the 790 genes needed by the 1,477 ligand-receptor pairs. We compared each refit with the stored fit through the per-bin posterior medians and 95\% interval widths. For 778 of the 790 genes, the refit reproduced the stored values to within Monte Carlo error. For the remaining 12, most of them sparsely detected and used in only 17 of the 1,477 ligand-receptor pairings, the refit differed by more than Monte Carlo error, and we could not establish why. We kept those 17 pairs and flagged them. Excluding them changes no regional count by more than about 1\% and no cross-field count by more than about 2\% (S10 Table).
 
 \section*{Number of posterior draws}
 
@@ -86,5 +86,29 @@ The main text applies the rank-sum test to the observed score of each bin, which
 
 \medskip
 Whether the two genes were combined by the minimum or by the product made little difference, whereas standardizing each gene first nearly doubled the number of differences found. The test on z-scored genes missed fewer credible differences, but a larger share of the differences it found were not credible. One possible reason is that the two kinds of score respond to different bins. Without z-scores, the score is zero unless both genes are detected in the bin, which happened at a median over pairs of 0.5\% of the bins. With z-scores, a bin in which only one of the two genes is detected can also change the score, and this happened at a median of 16.5\% of the bins. The test may therefore respond to a difference in one gene alone. We have not tested this explanation directly. Capping the z-scores at 10, which is the default of Seurat, changed the number of differences found by at most one.
+
+\section*{Credible differences missed by the rank test, by sparsity}
+
+The rank-sum test on the log-normalized scores, combined by the minimum, missed 3,094 of the 8,915 credible differences. To see whether the missed differences are those with sparse scores, we grouped the credible differences by the share of bins, over the two regions together, whose observed score is not zero (Table B). The share missed fell steadily as the scores became less sparse, from 77\% where at most 0.1\% of the bins had a nonzero score to 8\% where more than 5\% did. The typical size of the differences was similar across the groups, so the pattern does not appear to be explained by smaller differences in the sparser groups. The grouping was chosen after the main results were known, and the groups may differ in other ways, such as the size of the regions compared.
+
+\begin{center}
+\small
+\begin{tabular}{|l|r|r|r|}
+  \hline
+  Bins with a nonzero score & Credible differences & Missed by the rank test & Median ratio \\
+  \hline
+  None & 338 & 338 (100\%) & 1.99 \\
+  Up to 0.1\% & 1,084 & 835 (77\%) & 1.73 \\
+  0.1\% to 0.2\% & 735 & 366 (50\%) & 1.60 \\
+  0.2\% to 0.5\% & 1,515 & 621 (41\%) & 1.69 \\
+  0.5\% to 1\% & 1,273 & 366 (29\%) & 1.76 \\
+  1\% to 5\% & 2,563 & 455 (18\%) & 1.85 \\
+  Over 5\% & 1,407 & 113 (8\%) & 2.02 \\
+  \hline
+  All & 8,915 & 3,094 (35\%) & \\
+  \hline
+\end{tabular}
+\end{center}
+\noindent \textbf{Table B. Credible differences missed by the rank-sum test, by the sparsity of the observed score.} \textbf{Credible differences}: the joint posterior 95\% interval for the ratio of regional averages excludes 1. \textbf{Missed}: the test has $p \ge 0.05$, or is undefined because every score is zero. \textbf{Median ratio}: the median over the group of the posterior median ratio of the two regional averages, larger over smaller.
 
 \end{document}

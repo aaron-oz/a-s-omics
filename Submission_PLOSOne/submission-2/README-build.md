@@ -113,6 +113,12 @@ holds the verification checks. Not yet done: the staged files in `supporting-inf
 their README still carry the old numbers, as do `response-to-reviewers.tex`, the S13 Table source
 and `S9-notation-to-code.tex`.
 
+**Update 2026-12-15 (supporting items).** The order is now S1 to S5 File (archives, unchanged), S6 Appendix
+(`plos-port/S6-model-details.tex`, pdflatex twice, which replaces `S9-notation-to-code.tex` and adds the priors and
+mesh), S7 Fig, S8 Fig, S9 File (per-pair results, was S10), S10 Table (refits, was S9), S11 Appendix. The staged
+files and the response letter still carry older numbers. Purple `\ask{...}` notes in the manuscript are questions
+for Sam, and are to be removed before submission like the red ones.
+
 Two switches near the top of `paper-plos-2026-11-24.tex`:
 
 - `\plosmarginfalse` (current) gives 1 in margins for proofreading. Set `\plosmargintrue` for the
