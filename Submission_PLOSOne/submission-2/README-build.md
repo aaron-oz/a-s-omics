@@ -20,6 +20,7 @@ distrobox enter bittensor-ubuntu -- bash -c "cd plos-port && \
   pdflatex -interaction=nonstopmode paper-plos.tex && bibtex paper-plos && \
   pdflatex -interaction=nonstopmode paper-plos.tex && pdflatex -interaction=nonstopmode paper-plos.tex && \
   latexdiff --math-markup=off --disable-citation-markup $T/old.tex paper-plos.tex > paper-plos-diff.tex && \
+  sed -i -e 's/\\ref{fig:convolution_compare}/5/g' -e 's/\\ref{fig:spatial_domains}/6/g' paper-plos-diff.tex && \
   pdflatex -interaction=nonstopmode paper-plos-diff.tex; bibtex paper-plos-diff; \
   pdflatex -interaction=nonstopmode paper-plos-diff.tex; pdflatex -interaction=nonstopmode paper-plos-diff.tex; \
   cd .. && pdflatex -interaction=nonstopmode response-to-reviewers.tex && \
@@ -27,8 +28,9 @@ distrobox enter bittensor-ubuntu -- bash -c "cd plos-port && \
 ```
 
 As built on 2026-12-21: `paper-plos.pdf` 31 pages, `paper-plos-diff.pdf` 39 pages, both with 0
-errors. The marked-up copy has four undefined references, all inside deleted text that cited the
-removed operator-comparison and domain figures; they print as ?? in struck-through text. Still to do before upload: set `\draftmodefalse` in `response-to-reviewers.tex` once the
+errors and no undefined references. The `sed` step is needed because deleted text cites the two
+figures of the original submission that were removed (its Figs 5 and 6); without it those four
+citations print as ?? in the struck-through text. Still to do before upload: set `\draftmodefalse` in `response-to-reviewers.tex` once the
 graphical abstract (R1.5) is approved, and rerun `python3 check-response-letter.py`.
 
 **Update 2026-10-29 (uncertainty reframing, branch `uncertainty-pivot`).** The manuscript now has
