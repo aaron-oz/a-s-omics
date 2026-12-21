@@ -16,11 +16,11 @@
 \emph{Osgood-Zimmerman \& Raredon}
 \end{center}
 
-This appendix reports in full the checks that are summarized in the subsection ``Verification of the computations'' of the main text. Section, figure and table names refer to the main text.
+This appendix reports in full the checks that are summarized in the subsection ``Verification of the computations'' of the main text, and one further check, on the scale of the comparisons, that is referred to in its Limitations. Section, figure and table names refer to the main text.
 
 \section*{What was fixed in advance, and what was added afterwards}
 
-The regions, the transects, the threshold and the randomly drawn example pairs were fixed before any posterior comparison was computed. Five elements were added afterwards. These are the posterior with its spatial correlation removed, the block-level comparison, the PKM-CD44 example, the \textit{looks different} labels at single positions, and the rank test on the observed per-bin scores. The first four were specified before their own results were computed, whereas the rank test on the observed scores, including its versions with the product and with z-scored genes and the breakdown by sparsity, was added after the other results were known. The dated design document that records this is provided with the code.
+The regions, the transects, the threshold and the randomly drawn example pairs were fixed before any posterior comparison was computed. Five elements were added afterwards. These are the posterior with its spatial correlation removed, the block-level comparison, the PKM-CD44 example, the \textit{looks different} labels at single positions, and the rank test on the observed per-bin scores. The first four were specified before their own results were computed, whereas the rank test on the observed scores, including its versions with the product and with z-scored genes and the breakdown by sparsity, was added after the other results were known. The comparison on the amount scale, reported in the last section of this appendix, was also added after the other results were known. The dated design document that records this is provided with the code.
 
 \section*{Reproduction of the stored fits by the refits}
 
@@ -110,5 +110,15 @@ The rank-sum test on the log-normalized scores, combined by the minimum, missed 
 \end{tabular}
 \end{center}
 \noindent \textbf{Table B. Credible differences missed by the rank-sum test, by the sparsity of the observed score.} \textbf{Credible differences}: the joint posterior 95\% interval for the ratio of regional averages excludes 1. \textbf{Missed}: the test has $p \ge 0.05$, or is undefined because every score is zero. \textbf{Median ratio}: the median over the group of the posterior median ratio of the two regional averages, larger over smaller.
+
+\section*{Comparisons on the amount scale}
+
+All comparisons in the main text are made on the rate scale, that is, on $\lambda_i(\bs)$, the expected count of gene $i$ per unit of total count. We refer to this here as the \textit{share} scale, because a higher value means that the gene makes up a larger share of the transcripts counted at a location. The total count of a bin, $N(\bs)$, reflects both how efficiently transcripts were captured there and how much mRNA the tissue contained, and these data cannot separate the two. If the total counts differ between two regions mostly because of capture efficiency, the share is the appropriate scale for comparing them. If they differ mostly because of the mRNA content of the tissue, a comparison of expected counts, which we call the \textit{amount} scale, would be closer to the quantity of interest. Both can be true at once.
+
+To see how much the choice matters, we repeated the 91 regional comparisons of the seven example pairs, and the 13 comparisons of \textit{Cd44}, on the amount scale. In each posterior draw $d$ we multiplied the interaction field at each bin by the observed total count of that bin, $M^{(d)}(\bs)\, N(\bs)$, and then computed the regional averages, their ratio and its 95\% interval as on the share scale. The total counts were treated as known, so the intervals on the amount scale include no uncertainty from them.
+
+Of the 91 comparisons, 42 were credible on the share scale and 57 on the amount scale. Thirty-nine were credible on both, 3 only on the share scale, 18 only on the amount scale, and 31 on neither. The credible call therefore differed between the two scales in 21 of the 91 comparisons, and 15 of those 21 involved the liver. The mean total count per bin in the annotated liver was between 0.46 and 0.59 times that in each of the heart, lung, spinal cord and thymus. Of the 39 comparisons that were credible on both scales, 3 pointed in opposite directions, and all three compared the liver with the spinal cord or the thymus. All 13 comparisons of \textit{Cd44} were credible on both scales, but 5 of them pointed in opposite directions, and 4 of those 5 involved the liver. For example, the ratio of the \textit{Cd44} averages in the liver and in the spinal cord was 1.69 (95\% interval 1.66 to 1.71) on the share scale and 0.72 (0.71 to 0.73) on the amount scale.
+
+Which of two regions has the higher level can therefore depend on the scale when their total counts differ by a factor of about two, as they do here between the liver and the other tissues. These data cannot tell us which scale is the right one for a given pair of regions. This check covers only the seven example pairs, four of which were chosen and not drawn at random, and \textit{Cd44}. We have not repeated it for all 1,477 pairs.
 
 \end{document}
