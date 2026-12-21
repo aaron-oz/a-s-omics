@@ -1,5 +1,36 @@
 # Building the revision (PLOS ONE PONE-D-26-04349)
 
+**Update 2026-12-21 (state for upload).** Sam replied to every note in the 2026-12-15 draft
+(`feedback-from-sam-2026-12-21/`); the notes and their macros are removed and the title is settled.
+`plos-port/paper-plos-2026-12-15.tex` remains the file the authors edit. `plos-port/paper-plos.tex`
+is a generated copy of it with the two upload switches set, so do not edit it; regenerate it and
+everything that depends on it with the commands below, run from `Submission_PLOSOne/submission-2/`.
+There are seven main figures and supporting items S1 to S11; the staged files and how each is
+built are listed in `supporting-information/README-supporting-information.md`. The response letter
+now ends with an appendix, `response-appendix-controls.tex`, which it reads with `\input`.
+
+```bash
+T=$(mktemp -d)
+sed -e 's/\\newif\\ifplosmargin\\plosmarginfalse/\\newif\\ifplosmargin\\plosmargintrue/' \
+    -e 's/\\newif\\ifembedfigs\\embedfigstrue/\\newif\\ifembedfigs\\embedfigsfalse/' \
+    plos-port/paper-plos-2026-12-15.tex > plos-port/paper-plos.tex
+git show rev1-baseline:Submission_PLOSOne/submission-2/plos-port/paper-plos.tex > $T/old.tex
+bash export-submission-figures.sh          # Fig1.tif to Fig7.tif in submission-figures/
+distrobox enter bittensor-ubuntu -- bash -c "cd plos-port && \
+  pdflatex -interaction=nonstopmode paper-plos.tex && bibtex paper-plos && \
+  pdflatex -interaction=nonstopmode paper-plos.tex && pdflatex -interaction=nonstopmode paper-plos.tex && \
+  latexdiff --math-markup=off --disable-citation-markup $T/old.tex paper-plos.tex > paper-plos-diff.tex && \
+  pdflatex -interaction=nonstopmode paper-plos-diff.tex; bibtex paper-plos-diff; \
+  pdflatex -interaction=nonstopmode paper-plos-diff.tex; pdflatex -interaction=nonstopmode paper-plos-diff.tex; \
+  cd .. && pdflatex -interaction=nonstopmode response-to-reviewers.tex && \
+  pdflatex -interaction=nonstopmode response-to-reviewers.tex"
+```
+
+As built on 2026-12-21: `paper-plos.pdf` 31 pages, `paper-plos-diff.pdf` 39 pages, both with 0
+errors. The marked-up copy has four undefined references, all inside deleted text that cited the
+removed operator-comparison and domain figures; they print as ?? in struck-through text. Still to do before upload: set `\draftmodefalse` in `response-to-reviewers.tex` once the
+graphical abstract (R1.5) is approved, and rerun `python3 check-response-letter.py`.
+
 **Update 2026-10-29 (uncertainty reframing, branch `uncertainty-pivot`).** The manuscript now has
 nine main figures and SI items S9 to S16. Figure sources, all scripted and all at 8 pt or larger:
 Fig 1 `figures-regenerated/fig1-schematic.R`; Fig 2 `figures-regenerated/fig2-data-parameters.R`

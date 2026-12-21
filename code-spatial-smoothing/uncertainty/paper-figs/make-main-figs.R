@@ -179,7 +179,7 @@ g <- g + plot_layout(heights = c(1, 1, 1, 0.33))
 save(g, "fig-wholefield-main.png", 7.5, 5.1)
 cat("done\n")
 
-## ---- SI: cross-field regional comparison (added to S12 Fig under the all-pairs region figure)
+## ---- SI: cross-field regional comparison (appended under the all-pairs region figure to make S8 Fig, formerly S12 Fig; see supporting-information/README)
 x <- fread(file.path(pd, "results-crossfield-regional.csv"))
 x <- merge(x, fread(file.path(pd, "results-shuffle-crossfield.csv"))[, .(region, dec_lo, dec_hi)], by = "region")
 x[, cat := lab(looks_diff, credible)][, reg := factor(nice[region], levels = rev(nice))]

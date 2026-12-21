@@ -44,7 +44,7 @@ pC <- ggplot(sm, aes(pct, reading, fill = reading == "Joint posterior")) + geom_
   labs(title = "Across 1,477 ligand-receptor pairs", subtitle = "share of 19,201 region comparisons called different", x = NULL, y = NULL)
 g <- (pA | (pB / pC)) + plot_layout(widths = c(1.15, 1)) +
   plot_annotation(title = "Do visible differences in ligand-receptor fields survive their uncertainty?",
-                  caption = "One E16.5 mouse embryo section (Stereo-seq); the 19,201 comparisons share regions and pairs, so the shares are not rates. Fields estimate the potential for signaling, not signaling itself.",
+                  caption = "One E16.5 mouse embryo section (Stereo-seq); the 19,201 comparisons share regions and pairs, so the shares are not rates.",
                   theme = theme(plot.title = element_text(family = FONT, face = "bold", size = 16, hjust = 0.5),
                                 plot.caption = element_text(family = FONT, size = 10, colour = "grey35", hjust = 0.5)))
 agg_png("graphical-abstract-uq.png", width = 12, height = 7, units = "in", res = 250); print(g); invisible(dev.off())
