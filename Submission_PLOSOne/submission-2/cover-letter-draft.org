@@ -21,20 +21,20 @@ point-by-point response to the reviewers and the marked-up manuscript. The respo
 summary of the revision and ends with an appendix. We thank you and the reviewers for a careful
 review, and you for the extension that made a thorough revision possible.
 
-The reviewer's comments did we believe the best reviews do: they
-encouraged us to think critically about our work, above and beyond the
-provided comments. While reflecting on the reviewers' comments on
+The reviewers' comments did what we believe the best reviews do: they
+encouraged us to think critically about our work, beyond the specific
+points raised. While reflecting on their comments on
 controls and baselines and on the reach of our claims, we concluded
 that what our framework offers beyond existing methods is a spatial
 posterior distribution over every gene field and every ligand-receptor
-interaction field, and that the paper should be about what having
-these distributions over fields allows. The revised manuscript asks
+interaction field, and that the paper should be about what these
+distributions make possible. The revision therefore reframes the paper. The revised manuscript asks
 whether differences between parts of these fields are supported by the
 data, for averages over regions, along transects and over whole
 fields, and sets each answer beside answers commonly obtained without
 a posterior. On the tissue section studied, many differences that look
 clear on the maps, or that a test treating locations as independent
-supports, are not supported once the uncertainty, and in particular
+finds, are not supported once the uncertainty, and in particular
 its spatial correlation, is accounted for. The tissue-domain analysis
 of the original submission has been removed, and we are considering
 making it a paper of its own. The controls the reviewers requested for
@@ -55,7 +55,7 @@ academic editor and both reviewers. In summary:
   receptor is paired with which ligand does not make them less coherent, a result we report in
   full with the limit it places on our conclusions.
 - We positioned the work against the methods the reviewers named and against the closest
-  precedents for the new analysis, read in full, and narrowed our contribution statement to the
+  precedents for the new analysis, and narrowed our contribution statement to the
   combination we offer.
 - We rewrote the model specification, added an appendix with a table mapping every mathematical
   symbol to the code that implements it, documented the analysis repository for reproduction, and

@@ -28,10 +28,9 @@ distrobox enter bittensor-ubuntu -- bash -c "cd plos-port && \
 ```
 
 As built on 2026-12-21: `paper-plos.pdf` 31 pages, `paper-plos-diff.pdf` 39 pages, both with 0
-errors and no undefined references. The `sed` step is needed because deleted text cites the two
+errors and no undefined references (draft mode in the response letter was switched off the same day, after the graphical abstract was approved). The `sed` step is needed because deleted text cites the two
 figures of the original submission that were removed (its Figs 5 and 6); without it those four
-citations print as ?? in the struck-through text. Still to do before upload: set `\draftmodefalse` in `response-to-reviewers.tex` once the
-graphical abstract (R1.5) is approved, and rerun `python3 check-response-letter.py`.
+citations print as ?? in the struck-through text. Before upload, rerun `python3 check-response-letter.py`.
 
 **Update 2026-10-29 (uncertainty reframing, branch `uncertainty-pivot`).** The manuscript now has
 nine main figures and SI items S9 to S16. Figure sources, all scripted and all at 8 pt or larger:

@@ -15,7 +15,7 @@ r <- fread(file.path(repo, "code-spatial-smoothing/uncertainty/pilot/results-shu
 d <- data.table(i = (tc$x - 15025) / 50 + 1, j = (tc$y - 11525) / 50 + 1, v = M["ADAM12-ITGB1", ] / tc$total.count)
 bx <- D$boxes[name %in% c("box-heart-1", "box-heart-2")]
 ## portrait window around the two boxes (the full field of view is 200 x 130 bins)
-xl <- c(min(bx$i0) - 14, max(bx$i1) + 14); w <- diff(xl); h <- 1.3 * w   # height 1.3 times the width, to fill the panel
+xl <- c(min(bx$i0) - 14, max(bx$i1) + 14); w <- diff(xl); h <- 1.52 * w   # height about 1.5 times the width, which fills the panel so that no gap is left under the title
 yc <- (min(bx$j0) + max(bx$j1)) / 2; yl <- c(yc - h / 2, yc + h / 2)
 yl <- yl - max(0, yl[2] - 130) + max(0, 1 - yl[1])   # keep the window inside the 130 rows of the field of view
 d <- d[i >= xl[1] & i <= xl[2] & j >= yl[1] & j <= yl[2]]

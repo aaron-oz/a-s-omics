@@ -29,7 +29,7 @@
 %% the Open items section and the status summary, and makes any remaining marker
 %% render loudly so nothing slips through.
 %% ---------------------------------------------------------------------------
-\newif\ifdraftmode\draftmodetrue
+\newif\ifdraftmode\draftmodefalse
 
 %% ---------------------------------------------------------------------------
 %% One vocabulary, used for both the item status and the inline marker, so the
@@ -50,7 +50,8 @@
 %% \long so a marker may span paragraphs.
 \long\def\todo#1{\textcolor{red}{\textbf{[TODO: #1]}}}
 \long\def\incomplete#1{\textcolor{red}{\textbf{[INCOMPLETE: #1]}}}
-\newcommand{\status}[1]{\textcolor{gray}{\small\textsf{[#1]}}}
+%% The status label is printed only in draft mode, so the submitted letter carries none.
+\newcommand{\status}[1]{\ifdraftmode\textcolor{gray}{\small\textsf{[#1]}}\fi}
 
 %% Reviewer text, quoted verbatim.
 \newenvironment{rev}{\begin{leftbar}\itshape\small}{\end{leftbar}}
@@ -59,7 +60,7 @@
 \author{PLOS ONE, PONE-D-26-04349 \quad (Osgood-Zimmerman \& Raredon)\\
 \small ``Comparing uncertain maps of ligand-receptor interaction with spatial Bayesian hierarchical models''\\
 \small Originally submitted as ``Spatial Modeling of Tissues for Morphogenic Field Analysis''}
-\date{Draft of 2026-12-21 \quad$\vert$\quad Revision deadline: December 2026}
+\date{\ifdraftmode Draft of 2026-12-21 \quad$\vert$\quad Revision deadline: December 2026\else December 2026\fi}
 
 \begin{document}
 \maketitle
@@ -202,8 +203,8 @@ the whole revision is \texttt{REVISION-SUMMARY-2026-10-08.org}.
 \subsection*{A. Needs Sam}
 
 \begin{enumerate}[leftmargin=*]
-\item \textbf{Graphical abstract (R1.5)}: redrawn for the uncertainty message
-(\texttt{figures-regenerated/graphical-abstract-uq.png}); AOZ and Sam to review.
+\item \textbf{Graphical abstract (R1.5)}: redrawn and approved by AOZ on 2026-12-21
+(\texttt{figures-regenerated/graphical-abstract-uq.png}). Sam has not yet seen the redrawn version.
 \end{enumerate}
 
 \subsection*{B. Author sign-off on substantive text}
@@ -253,7 +254,7 @@ R1.1  & Comparative analysis vs existing methods & Done \\
 R1.2  & Tissue sample and methods detail & Done \\
 R1.3  & Figures too small, reorganize & Done \\
 R1.4  & Small-scale disease proof of concept & Done \\
-R1.5  & Better graphical abstract & Incomplete, authors to review \\
+R1.5  & Better graphical abstract & Done \\
 \midrule
 R2.1  & Define model parameters and priors at first use & Done \\
 R2.2  & Notation-to-code supplementary table & Done \\
@@ -521,7 +522,7 @@ would produce an illustrative figure that we could not defend statistically, whi
 opposite of what this manuscript argues for. We have noted the application to diseased
 tissue as future work in the Discussion, with what it would require.
 
-\subsection{R1.5. Graphical abstract} \status{INCOMPLETE}
+\subsection{R1.5. Graphical abstract} \status{DONE}
 
 \begin{rev}
 Minor comment: The graphical abstract submitted did not do the work justice, consider a
@@ -537,9 +538,6 @@ comparison as read from the map, by a rank test on the map values that treats lo
 independent, by the posterior with its spatial correlation removed, and by the joint posterior,
 which does not support the difference. On the lower right is the share of all 19,201 region
 comparisons in which each method finds a difference.
-
-\incomplete{Draft at \texttt{figures-regenerated/graphical-abstract-uq.png}, made by
-\texttt{graphical-abstract-uq.R} (2026-10-23, redrawn 2026-12-21 after AOZ's review). Both authors to approve before submission.}
 
 \section{Reviewer 2}
 
