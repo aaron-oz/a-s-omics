@@ -21,23 +21,30 @@ point-by-point response to the reviewers and the marked-up manuscript. The respo
 summary of the revision and ends with an appendix. We thank you and the reviewers for a careful
 review, and you for the extension that made a thorough revision possible.
 
-We want to be clear at the outset that the revision reframes the paper. Working through the
-reviewers' comments on positioning, on controls and baselines, and on the reach of our claims, we
-concluded that what our framework offers beyond existing methods is a posterior distribution over
-every gene field and every ligand-receptor interaction field, and that the paper should be about
-using it. The revised manuscript asks whether differences between parts of these fields are
-supported by the data, for averages over regions, along transects and over whole fields, and sets
-each answer beside answers commonly obtained without a posterior. On the tissue section studied,
-many differences that look clear on the maps, or that a test treating locations as independent
-finds, are not supported once the uncertainty, and in particular its spatial correlation, is
-accounted for. The tissue-domain analysis of the original submission has been removed, and we are
-considering making it a paper of its own. The controls the reviewers requested for it are reported
-in the response letter and its appendix. Because the changes are extensive, the revision summary
-and the clean manuscript will be easier to read than the marked-up copy, which we provide as
-required.
+The reviewer's comments did we believe the best reviews do: they
+encouraged us to think critically about our work, above and beyond the
+provided comments. While reflecting on the reviewers' comments on
+controls and baselines and on the reach of our claims, we concluded
+that what our framework offers beyond existing methods is a spatial
+posterior distribution over every gene field and every ligand-receptor
+interaction field, and that the paper should be about what having
+these distributions over fields allows. The revised manuscript asks
+whether differences between parts of these fields are supported by the
+data, for averages over regions, along transects and over whole
+fields, and sets each answer beside answers commonly obtained without
+a posterior. On the tissue section studied, many differences that look
+clear on the maps, or that a test treating locations as independent
+supports, are not supported once the uncertainty, and in particular
+its spatial correlation, is accounted for. The tissue-domain analysis
+of the original submission has been removed, and we are considering
+making it a paper of its own. The controls the reviewers requested for
+it are reported in the response letter and its appendix. Because the
+changes are extensive, the revision summary and the clean manuscript
+will be easier to read than the marked-up copy, which we nonetheless
+provide as required.
 
-The response letter addresses every comment from the journal, the academic editor and both
-reviewers. In summary:
+The response letter addresses every comment from the journal, the
+academic editor and both reviewers. In summary:
 
 - At Reviewer 2's request we added baselines and controls. Every comparison of an interaction
   field between regions is now set against a rank test that treats locations as independent
