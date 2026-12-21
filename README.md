@@ -15,7 +15,8 @@ high-dimensional set without dimensionality reduction.
 |---|---|
 | Reproduce the paper's results | **[`Supplements for Publication/code/README.md`](Supplements%20for%20Publication/code/README.md)** — run order, inputs, intermediates, figure scripts, package versions, and the known limits |
 | Understand the controls reported in the paper | [`code-spatial-smoothing/controls/README.md`](code-spatial-smoothing/controls/README.md) |
-| Map the paper's notation to the code | `Submission_PLOSOne/submission-2/plos-port/S9-notation-to-code.tex`, published as S9 Table |
+| Reproduce the uncertainty-aware comparisons of the revised paper | `code-spatial-smoothing/uncertainty/` (design, pilot, cluster run and figure scripts) |
+| Map the paper's notation to the code | `Submission_PLOSOne/submission-2/plos-port/S6-model-details.tex`, published as Table A of S6 Appendix |
 
 ## Layout
 
@@ -41,6 +42,7 @@ say so rather than implying the artifact is reproducible.
 The raw data are public: Chen et al. 2022 Stereo-seq mouse embryo (MOSTA), section E16.5_E1S3,
 at <https://db.cngb.org/data_resources/project/CNP0001543>.
 
-Derived outputs are archived as the manuscript's S1 through S8 Files, currently on FigShare.
+Derived outputs are archived on FigShare, as S1 to S5 File of the revised manuscript (the
+original submission had eight such archives).
 `Submission_PLOSOne/submission-2/supporting-information/README-supporting-information.md`
 has the inventory and links.
