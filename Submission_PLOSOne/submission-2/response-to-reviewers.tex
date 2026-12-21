@@ -11,6 +11,7 @@
 \usepackage{titlesec}
 \usepackage{parskip}
 \usepackage{framed}
+\usepackage{graphicx}
 
 \usepackage{amsmath,amssymb}
 
@@ -56,9 +57,9 @@
 
 \title{\vspace{-1.5em}Response to Reviewers}
 \author{PLOS ONE, PONE-D-26-04349 \quad (Osgood-Zimmerman \& Raredon)\\
-\small ``Assessing differences on maps of ligand-receptor interaction under uncertainty with spatial Bayesian hierarchical models''\\
+\small ``Comparing uncertain maps of ligand-receptor interaction with spatial Bayesian hierarchical models''\\
 \small Originally submitted as ``Spatial Modeling of Tissues for Morphogenic Field Analysis''}
-\date{Draft of 2026-10-23 \quad$\vert$\quad Revision deadline: December 2026}
+\date{Draft of 2026-12-21 \quad$\vert$\quad Revision deadline: December 2026}
 
 \begin{document}
 \maketitle
@@ -94,31 +95,33 @@ through the reviewers' comments on positioning (R1.1, R2.10), on controls and ba
 and on the reach of our claims (R2.11) led us to a clearer statement of what the framework
 offers that existing methods do not. What it offers is a posterior distribution over every gene
 field and, from it, over every ligand-receptor interaction field. The revised manuscript makes the
-use of that posterior its central result: it asks whether differences that are visible on maps of
-the interaction fields are supported by the data, for averages over regions, along transects and
-over whole fields, and it sets each answer beside the readings commonly made without a posterior.
-To do this we refitted every gene with the published model to obtain joint posterior draws,
+use of that posterior its central result: it asks whether differences between parts of an
+interaction field are supported by the data, for averages over regions, along transects and
+over whole fields, and it sets each answer beside the answers commonly obtained without a posterior.
+To do this we refitted every gene with the same model to obtain joint posterior draws,
 which the original analysis had not stored. The regions, transects and examples were fixed before
 any posterior comparison was computed. On the section studied, many differences that look clear
-on the maps are not supported once the uncertainty, and in particular its spatial correlation, is
-accounted for. The tissue-domain analysis that the original submission centered on is no longer in
-the manuscript, and we are considering making it a paper of its own. We ran the controls that the
-reviewers asked for, and we report them in Section R2.8 and in the appendix attached to this letter.
+on the maps, or that a test treating locations as independent finds, are not supported once the
+uncertainty, and in particular its spatial correlation, is accounted for. The tissue-domain
+analysis that the original submission centered on is no longer in the manuscript, and we are
+considering making it a paper of its own. We ran the controls that the reviewers asked for on it,
+and we report them in Section R2.8 and in the appendix at the end of this letter.
 
 Reviewer 2 asked whether the framework identifies biologically meaningful spatial structure
 beyond smoothing, increased feature dimensionality, or clustering. We have addressed that
 question directly with three controls (Section R2.8): a coordinate shuffle with full model
-refitting, which collapses the domains; a concordance test against the independent anatomical
+refitting, which collapses the domains; a concordance test against the anatomical
 annotation published with the source dataset; and the ligand-receptor pair-shuffling control
 the reviewer suggested, which found no effect of the pairing on domain coherence and which we
 report in full, together with the limit it places on our conclusions. The reframed analysis
-also answers the reviewer's request for a baseline: every comparison is now set against the
-plug-in reading, a test that treats locations as independent, and the posterior with its
+also answers the reviewer's request for a baseline: every comparison between regions is now set
+against a rank test that treats locations as independent, applied both to the smoothed map and
+to normalized counts, against the map read at a threshold, and against the posterior with its
 spatial correlation removed.
 
 We have also moderated the generalizability and biological-interpretation language
-throughout, clarified the statistical model and its implementation, and added a
-supplementary table mapping every mathematical object in the manuscript to the code that
+throughout, clarified the statistical model and its implementation, and added an appendix
+(S6 Appendix) with a table mapping every mathematical object in the manuscript to the code that
 implements it.
 
 Reviewer comments are reproduced verbatim in italics, followed by our response. Because the
@@ -143,43 +146,48 @@ Aaron Osgood-Zimmerman and Micha Sam Brickman Raredon
 references are to the revised manuscript unless stated otherwise.
 
 \paragraph{Title, abstract and Introduction.} The title and abstract are rewritten around the
-central question. The Introduction keeps its three opening subsections, shortened, and adds a
-final subsection, ``Reading interaction fields under uncertainty'', which states the question,
-the related work, and what the paper does.
+central question. The Introduction is shortened to three subsections. The last,
+``Comparing interaction fields under uncertainty'', states the question, the related work, and
+what the paper does.
 
-\paragraph{Materials and methods.} The model specification is as revised for R2.1 to R2.4. A new
-subsection, ``Uncertainty-aware comparison of interaction fields'', describes: the joint posterior
-draws obtained by refitting every gene with the published specification, and the check that the
-refits reproduce the published fits (778 of 790 genes within Monte Carlo error; the 12 that do
-not, all sparsely detected, enter 17 of 1,477 pairs, which are flagged and reported both ways);
-the posterior of an interaction field; the fixed boxes, published anatomical regions and
-transects, chosen before any comparison; the quantities compared; the joint inference (excursion
-sets and simultaneous bands); the three readings we compare against; and how the examples were
-selected.
+\paragraph{Materials and methods.} The model specification is as revised for R2.1 to R2.4, with
+further detail of the priors and of the implementation, and the notation-to-code table, in S6
+Appendix. A new subsection, ``Uncertainty-aware comparison of interaction fields'', describes:
+the joint posterior draws obtained by refitting every gene with the same specification; the
+posterior of an interaction field, and the scale on which fields are compared; the fixed boxes,
+published anatomical regions and transects, chosen before any comparison; the quantities
+compared; the inference (credible intervals, excursion sets and simultaneous bands); the
+comparators that do not use the joint posterior (a rank test on the smoothed map and on
+normalized counts, the posterior with its spatial correlation removed, and the map read against a
+threshold); how the smoothed map relates to the posterior of the interaction field; and how the
+examples were selected. A final subsection states our use of artificial intelligence tools.
 
-\paragraph{Results.} Reordered. After the model comparison (Figs 3 and 4, Table 1, essentially
-unchanged), a new comparison of the plug-in interaction fields with their posteriors (Fig 5) motivates the new sections: region comparisons (new Fig 6 and Table 2), transects
-(new Fig 7) and whole fields (new Fig 8). The tissue-domain analysis (formerly
-Fig 6) has been removed, and we are considering making it a paper of its own.
+\paragraph{Results.} After the comparison of raw and normalized counts (Fig 3) and of the three
+likelihoods (Table 1 and Fig 4, corrected as described under R2.4), there are three new sections:
+region comparisons (Fig 5, Tables 2 and 3), transects (Fig 6) and whole fields (Fig 7). A closing
+paragraph summarizes four checks of the computations, which are given in full in S11 Appendix.
+One of them is that the refits reproduce the stored fits (778 of 790 genes within Monte Carlo
+error; the 12 that do not enter 17 of 1,477 pairs, which are flagged and reported both ways).
 
-\paragraph{Moved to Supporting Information.} The comparison of convolution operators (formerly
-Fig 5, now S15 Fig) and the full text of the operator comparison and of the three controls (new S16
-Appendix, moved verbatim apart from cross-references).
+\paragraph{Discussion.} Rewritten. It opens with what the comparisons found, the main source of
+the disagreement between the comparators and the joint posterior, and two cautions.
+``Relationship to existing methods'' sets our approach beside the twelve closest methods in a new
+table (Table 4) and restates our contribution more narrowly. Limitations, Future directions and a
+Conclusion follow.
 
-\paragraph{New Supporting Information.} S11 Fig (the fixed regions and transects, and the five
-examples on which the ``looks different'' threshold was set), S12 Fig (all example region
-comparisons), S13 Table (reproduction of the published fits, and every count with and without the
-flagged pairs), S14 File (per-pair results).
+\paragraph{Supporting Information.} S1 to S5 File are the data archives retained from the original
+submission, renumbered. New: S6 Appendix (model details and the notation-to-code table), S7 Fig
+(the fixed regions and transects, and the five examples on which the ``looks different'' threshold
+was set), S8 Fig (all example region comparisons), S9 File (per-pair results), S10 Table
+(reproduction of the stored fits, and every count with and without the flagged pairs) and S11
+Appendix (the verification checks in full).
 
-\paragraph{Discussion.} New opening paragraphs on what the uncertainty adds, why treating
-locations as independent fails here, and the limits of the joint statements. ``Relationship to
-existing methods'' adds the closest precedents for each part of the new analysis and restates our
-contribution more narrowly. The paragraph that said uncertainty was not propagated is replaced:
-it is now propagated for the comparisons, but not through the clustering.
-
-\paragraph{Removed.} The claim, in the original Introduction, that the results show domain
-architecture can be derived from ligand-receptor patterns alone, which the pair-shuffling control
-does not support in that form.
+\paragraph{Removed.} The tissue-domain analysis (Figures 5 and 6 of the original submission, with
+the comparison of convolution operators), its Methods, and the three data archives that belonged
+to it. We are considering making it a paper of its own. It is reported, with the controls the
+reviewers asked for, in the appendix at the end of this letter. Also removed is the claim, in the
+original Introduction, that the results show domain architecture can be derived from
+ligand-receptor patterns alone, which the pair-shuffling control does not support in that form.
 
 \vspace{1em}
 \hrule
@@ -194,20 +202,20 @@ the whole revision is \texttt{REVISION-SUMMARY-2026-10-08.org}.
 \subsection*{A. Needs Sam}
 
 \begin{enumerate}[leftmargin=*]
-\item \textbf{Title}: AOZ chose ``Assessing differences on maps of ligand-receptor interaction under uncertainty with spatial Bayesian hierarchical models'' on 2026-11-23; Sam to confirm.
+\item \textbf{Title}: the letter uses ``Comparing uncertain maps of ligand-receptor interaction with
+spatial Bayesian hierarchical models''. AOZ wrote Sam on 2026-12-21 to choose between it and
+``Assessing differences on uncertain maps of ligand-receptor connectivity with Spatialomics''.
+If the second is chosen, change the title block of this letter and the cover letter.
 \item \textbf{Graphical abstract (R1.5)}: redrawn for the uncertainty message
 (\texttt{figures-regenerated/graphical-abstract-uq.png}); Sam to review.
-\item \textbf{Figs 1 and 2}: redrawn in code 2026-10-23 (\texttt{fig1-schematic.R},
-\texttt{fig2-data-parameters.R}), Fig 1 with the uncertainty step, both with all text at 8 pt or
-larger; Sam to review against his originals.
-\item \textbf{Biology read} of the example comparisons.
 \end{enumerate}
 
 \subsection*{B. Author sign-off on substantive text}
 
 \begin{enumerate}[leftmargin=*, resume]
-\item The reframing as a whole (letter opening, revision summary, R1.1, R2.8, R2.10).
-\item New Methods subsection, new Results sections, Discussion opening, contribution statement.
+\item This letter as revised on 2026-12-21 to match \texttt{paper-plos-2026-12-15.tex}: the letter
+opening, the revision summary, R1.1 to R1.3, R2.4, R2.6 to R2.8, R2.10 to R2.12, the Additional
+corrections, and the appendix (\texttt{response-appendix-controls.tex}).
 \end{enumerate}
 
 \subsection*{C. Mechanics, immediately before upload}
@@ -216,8 +224,8 @@ larger; Sam to review against his originals.
 \item Set \texttt{\textbackslash draftmodefalse} here and confirm
 \texttt{python3 check-response-letter.py} reports no markers.
 \item In \texttt{paper-plos.tex} set \texttt{\textbackslash embedfigsfalse} and upload
-\texttt{submission-figures/Fig1.tif} to \texttt{Fig9.tif} (\texttt{bash export-submission-figures.sh}).
-\item Upload S9 Table, S10 to S12 Fig, S13 Table, S14 File, S15 Fig, S16 Appendix
+\texttt{submission-figures/Fig1.tif} to \texttt{Fig7.tif} (\texttt{bash export-submission-figures.sh}).
+\item Upload S6 Appendix, S7 Fig, S8 Fig, S9 File, S10 Table and S11 Appendix
 (\texttt{supporting-information/}).
 \item Build the manuscript, the required marked-up version (\texttt{latexdiff --math-markup=off}
 against tag \texttt{rev1-baseline}, uploaded as ``Revised Article with Changes Highlighted'') and
@@ -249,7 +257,7 @@ R1.1  & Comparative analysis vs existing methods & Done \\
 R1.2  & Tissue sample and methods detail & Done \\
 R1.3  & Figures too small, reorganize & Done \\
 R1.4  & Small-scale disease proof of concept & Done \\
-R1.5  & Better graphical abstract & Incomplete, to be redone for the new message \\
+R1.5  & Better graphical abstract & Incomplete, Sam to review \\
 \midrule
 R2.1  & Define model parameters and priors at first use & Done \\
 R2.2  & Notation-to-code supplementary table & Done \\
@@ -328,24 +336,23 @@ Please upload a copy of Supporting Information Figure/Table/etc.\ ``Supplemental
 Materials'' which you refer to in your text on page 19.
 \end{rev}
 
-\noindent We have added genuine Supporting Information files, all uploaded with this revision.
-S9 Table gives the notation-to-code mapping requested in R2.2, and S10 Fig summarizes the controls
-requested in R2.8. The reframed analysis adds S11 Fig (the fixed regions and transects, and the
-examples on which our threshold for a visible difference was set), S12 Fig (all example region
-comparisons), S13 Table (reproduction of the published fits by our refits), S14 File (per-pair
-results, about 7 MB), S15 Fig (the comparison of convolution operators, formerly Fig 5) and S16
-Appendix (the operator comparison and the controls in full). We have also confirmed that
-every S-number cited in the text now matches its intended item; S1 and S9 had no citation in
-the original text, and the S3 through S8 pointers were reassigned, because the original
-manuscript cited ``Supplement 3/4/5'' under a numbering that did not correspond to the S1--S8
-list.
+\noindent We have added Supporting Information files that are uploaded with this revision.
+S6 Appendix gives further details of the model and the notation-to-code mapping requested in R2.2.
+S7 Fig shows the fixed regions and transects, and the examples on which our threshold for a
+visible difference was set. S8 Fig shows all example region comparisons. S9 File gives the
+per-pair results (about 7 MB). S10 Table reports the reproduction of the stored fits by our
+refits, and S11 Appendix reports the verification checks in full. We have also confirmed that
+every S-number cited in the text matches its intended item. The original manuscript cited
+``Supplement 3/4/5'' under a numbering that did not correspond to its list of supplements.
 
-We must, however, be straightforward about the rest. The eight supplements are research data
-archives rather than supplementary documents: together they are 53.5 GB across 12,275 files,
-and the largest single file is 11.6 GB. They cannot be uploaded as Supporting Information
+We must, however, be straightforward about the rest. S1 to S5 File are research data
+archives rather than supplementary documents: together they are about 13 GB across 8,088 files,
+and the largest single file is 3.7 GB. They cannot be uploaded as Supporting Information
 files, and we do not think a reader would want them to be. They remain deposited externally
-and are cited individually at the appropriate points in the text. We have prepared a manifest
-recording the exact size, file count, and content type of each, which is in the repository at
+and are cited individually at the appropriate points in the text. Three further archives of the
+original submission belonged to the tissue-domain analysis and are no longer cited in the
+manuscript. We have prepared a manifest recording the exact size, file count, and content type
+of each archive, which is in the repository at
 \texttt{Submission\_PLOSOne/submission-2/supporting-information/}.
 
 We would welcome the editor's guidance on the preferred arrangement. We undertake to convert
@@ -397,36 +404,31 @@ Recommend the authors to perform a comparative analysis with other existing tech
 for spatial modelling techniques as verifications.
 \end{rev}
 
-\noindent We have added comparison and validation along four axes. The first is new to this
-revision and is now the central result; the other three are described in full in our response to
-Reviewer 2's comment R2.8.
+\noindent We have added a comparison with the ways the same question is commonly answered
+without our posterior, and it is now the central result of the manuscript.
 
-First, every comparison the revised manuscript makes between regions, along transects or over
-whole fields is set beside the ways the same question is commonly answered without our
-posterior: reading the plug-in map, a Wilcoxon test on the smoothed map values that treats
-each location as an independent observation, and our own posterior with the correlation between
-locations removed. Across 19,201 comparisons between pairs of regions (1,477 ligand-receptor
-pairs, 13 fixed region comparisons each), the Wilcoxon test finds a difference in 90\%, the
-posterior with its spatial correlation removed in 73\%, and the joint posterior in 46\% (Tables 2
-and 3); the same rank test on the observed per-bin scores, which are zero at nearly every bin,
-finds one in 38\%, so the 90\% figure is a property of testing smoothed values as independent. Of the comparisons that
-look different on the maps by a factor of at least 1.25, 31\% are not supported by the posterior.
-These counts come from one tissue section and share regions and genes, so they are not rates, but
-they show concretely where the framework changes a conclusion that a simpler reading would draw.
+Every comparison the revised manuscript makes between regions is set beside three comparators.
+The first is a Wilcoxon rank-sum test that treats each location as an independent observation.
+We applied it to the smoothed map of point estimates (the plug-in map) and, following the
+standard log-normalization workflow of Seurat, to normalized counts with no spatial model. The
+second is our own posterior with the correlation between locations removed. The third is the
+plug-in map read against a threshold. Across 19,201 comparisons between pairs of regions (1,477
+ligand-receptor pairs, 13 fixed region comparisons each), the rank test on the plug-in map found a
+difference in 90\%, the posterior with its spatial correlation removed in 73\%, and the joint
+posterior in 46\% (Table 2). The same rank test on normalized counts, which are zero at nearly
+every bin, found a difference in 38\%. Of the differences it found, 20\% were not credible by the
+joint posterior, and it missed 35\% of the credible ones. Of the comparisons that look different on
+the plug-in map by a factor of at least 1.25, 31\% were not supported by the posterior (Table 3).
+These counts come from one tissue section and share regions and genes, so they are not rates, and
+the joint posterior is itself a model-based estimate and not the truth. They show where the
+approach changes a conclusion that a simpler one would draw.
 
-Second, within our own framework we compare candidate convolution operators
-quantitatively, and this comparison includes the product operator used by CytoSignal.
-On this dataset, and in a single clustering run, the common-minimum operator we adopt gave
-more clusters and more spatially coherent domains than the product operator. This comparison is
-now S15 Fig.
-
-Third, we compare the emergent domains against an external reference that we did not
-produce: the anatomical annotations published with the source dataset by Chen et al.
-(2022). This is a comparison to an independently derived, expression-based segmentation
-of the same tissue section.
-
-Fourth, we added a spatial permutation test with full model refitting, which is the
-standard validation device in this literature.
+For the tissue-domain analysis of the original submission we had also run three further
+comparisons: of candidate convolution operators, including the product operator used by
+CytoSignal; of the domains against the anatomical annotation published with the source dataset by
+Chen et al.\ (2022); and a spatial permutation test with full model refitting. That analysis is no
+longer in the manuscript. These comparisons are described under R2.8 and in the appendix at the
+end of this letter.
 
 We want to be straightforward about what we have not done. We have not run a full
 method-versus-method benchmark against SpatialDE, BOOST-GP, SVCA, SpatialDM, or
@@ -445,12 +447,12 @@ Discussion rather than leaving it implicit.
 The methods on the tissue/patient sample obtained here is missing and lacks details.
 \end{rev}
 
-\noindent We have expanded the Dataset selection and Dataset preprocessing subsections. We
+\noindent We have revised the Dataset selection and Dataset preprocessing subsections. We
 should first clarify one point that the comment may turn on: there is no patient sample
 here. The material is a mouse embryo section taken from a public atlas, we collected no
 new tissue for this study, and we did not perform the tissue processing or sequencing
-ourselves, so the experimental protocol is properly the source publication's to report. We
-now say this explicitly rather than leaving it to be inferred.
+ourselves, so the experimental protocol is properly the source publication's to report. The
+revised text names the atlas and refers the reader to that publication for the protocol.
 
 The revised text states the source publication and resource (Chen et al.\ 2022, the Mouse
 Organogenesis Spatiotemporal Transcriptomic Atlas), the platform and the nature of its
@@ -459,8 +461,10 @@ section E16.5\_E1S3), the field of view analyzed ($x$ from 15000 to 25000 and $y
 11500 to 18000 in raw chip coordinates), the binning applied (bin 50, giving a
 $200\times130$ grid of 26,000 spatial locations), and the filtering that produced the
 analyzed feature set, including the attrition from 918 curated features to the 912 with
-converged fits and the 1477 ligand-receptor pairs computable from them. We have also
-removed the sentence describing the dataset as ``beautiful,'' which was not a reason for
+converged fits and the 1,477 ligand-receptor pairs computable from them. Positions are given in
+spot units, because the source publication does not state which chip variant carried the embryo
+sections. A new panel of Fig 2 shows where the field of view lies within the whole section. We
+have also removed the sentence describing the dataset as ``beautiful,'' which was not a reason for
 selecting it, and replaced it with our actual reasons.
 
 \subsection{R1.3. Figure size and organization} \status{DONE}
@@ -475,22 +479,23 @@ PLOS page width, with all text set at 8 point or larger at printed size; in the 
 submission some labels were drawn large and then reduced, so that they printed at about 3 to 4
 point. Figures 3 and 4 have also been corrected for the aspect-ratio distortion noted by Reviewer 2
 (R2.6), and the original Figures 5 and 6 for the same defect, which the reviewer did not flag but
-which was present there too. The four new figures of the revised manuscript (Figs 5 to 8) were
+which was present there too. The three new figures of the revised manuscript (Figs 5 to 7) were
 built at their printed size with the same standard, and Figures 1 and 2, which were hand-made
 images with some text below the journal's minimum, have been redrawn from scripts in the same
 way; Figure 1 now also shows the uncertainty step on which the revised manuscript rests.
 
-Figure numbers have changed with the reframing. The original Figure 5, the comparison of
-convolution operators, is now S15 Fig, and the original Figure 6, the tissue domains, is Fig 9.
+Figure numbers have changed with the reframing. The original Figures 5 and 6 belonged to the
+tissue-domain analysis, which is no longer in the manuscript. Their rebuilt versions are Figs A
+and B of the appendix at the end of this letter.
 
 For Figures 3 and 4 we kept the panel arrangement; their difficulty was size rather than
 ordering. The original Figures 5 and 6 we reorganized, because at the page-height limit their
-original arrangement could not be made legible. The operator comparison (now S15 Fig) shows each
-pair's ligand and receptor fields once, in a row of their own, followed by one row per
+original arrangement could not be made legible. The operator comparison (Fig A of the appendix)
+shows each pair's ligand and receptor fields once, in a row of their own, followed by one row per
 convolution operator, so the operators can be compared by reading down a column. The domain
-figure (now Fig 9) places the five feature depths in columns rather than rows, and replaces the
-five repeated summary panels with a single row of summary curves that marks the five depths
-shown; that row also carries the random-subset control described under ``Additional
+figure (Fig B of the appendix) places the five feature depths in columns rather than rows, and
+replaces the five repeated summary panels with a single row of summary curves that marks the five
+depths shown; that row also carries the random-subset control described under ``Additional
 corrections''.
 
 \subsection{R1.4. Small-scale disease proof of concept} \status{DONE}
@@ -518,8 +523,7 @@ state and tissue composition, and enough replication to distinguish a disease ef
 between-sample variation. Done in the time available on a single additional section, it
 would produce an illustrative figure that we could not defend statistically, which is the
 opposite of what this manuscript argues for. We have noted the application to diseased
-tissue as clearly future work in the Discussion, alongside the lung-tissue direction
-already mentioned there.
+tissue as future work in the Discussion, with what it would require.
 
 \subsection{R1.5. Graphical abstract} \status{INCOMPLETE}
 
@@ -571,8 +575,8 @@ evaluated at the mesh nodes. The smoothness parameter is fixed rather than estim
 penalized-complexity priors on $\theta_i$: the range prior satisfies
 $P(\rho_i < 500) = 0.95$ and the marginal standard deviation prior satisfies
 $P(\sigma_i > 0.1) = 0.05$, with the range in the same physical units as the chip
-coordinates. A sum-to-zero constraint is applied to the field for identifiability against
-the intercept. The symbols $\theta_N$ and $\Sigma(\theta_N)$ played a role only in the
+coordinates. Further details of the priors, including the sum-to-zero constraint applied to the
+field for identifiability against the intercept, are in a new appendix (S6 Appendix). The symbols $\theta_N$ and $\Sigma(\theta_N)$ played a role only in the
 latent total-count model, which the final analyses did not use; see R2.3, where we have
 clarified their status rather than leaving them ambiguous.
 
@@ -586,8 +590,9 @@ $F_i(\mathbf{s}) = \N(\mathbf{s})\times\lambda_i(\mathbf{s})$, equating a random
 $\E(F_i(\mathbf{s})) = \N(\mathbf{s})\times\lambda_i(\mathbf{s})$ was intended.
 
 We have added an explicit paragraph connecting the abstract model to its implementation,
-including the SPDE representation, the mesh, the inference method, and the number of
-posterior draws, and a supplementary table making the mapping object by object (R2.2).
+including the SPDE representation, the inference method, and the number of posterior draws.
+The mesh and the remaining details of the implementation are in S6 Appendix, with a table making
+the mapping object by object (R2.2).
 
 \subsection{R2.2. Notation-to-code mapping} \status{DONE}
 
@@ -599,7 +604,7 @@ $\theta_i$ are implemented in the code. I recommend adding a supplementary table
 each manuscript term to its corresponding code object, script, or model component.
 \end{rev}
 
-\noindent We have added this table as Supporting Information (S9 Table). Each row gives a
+\noindent We have added this table as Supporting Information (Table A of S6 Appendix). Each row gives a
 mathematical symbol, its meaning, the name of the corresponding code object, and the script
 and line at which it is constructed, so that a reader can move from any equation in the
 manuscript to the lines that implement it. It covers every symbol the reviewer names, plus
@@ -636,8 +641,8 @@ result in the manuscript comes from the joint latent model for $N(s)$.
 
 We retain the latent formulation in the model development section because it is the
 general form of the framework and because we tested it, but we now flag its status
-explicitly at the point of first presentation, in a short subsection immediately following
-the model display, rather than only in passing in the Results. That subsection states which
+explicitly at the point of first presentation, in a paragraph that follows
+the model display, rather than only in passing in the Results. That paragraph states which
 lines of the model specification the reported analyses actually use, and that every symbol
 carrying an $N$ subscript plays no part in any reported result.
 
@@ -648,7 +653,8 @@ the fitted feature fields point by point across all 26,000 locations gives a Pea
 correlation between the joint and offset fits of 0.986 to 0.997, with a median of 0.995. The
 levels differ more than that similarity in pattern suggests: the mean absolute difference
 between the two fitted fields, as a percentage of the mean fitted count for that feature,
-ranges from 5.1\% to 13.5\% with a median of 6.6\%.
+ranges from 5.1\% to 13.5\% with a median of 6.6\%. The posterior uncertainty was nearly the
+same under the two specifications (median ratio of posterior standard deviations 0.998).
 
 We think this supports the choice we made while also being more honest than the original
 wording. The spatial pattern, which is what every downstream step in this manuscript uses, is
@@ -683,23 +689,25 @@ We have also rewritten the Table 1 caption completely, and in doing so we found 
 corrected an error in how the table had been read.
 
 The parenthetical percentages are the mean across features of the ratio of that model's
-score to the Poisson score \emph{for the same feature}, so 100\% denotes a model
-indistinguishable from Poisson. They are ratios, not differences, and they are not the
+score to the Poisson score \emph{for the same feature}, so 100\% denotes a model whose average
+per-feature score equals Poisson's. They are ratios, not differences, and they are not the
 ratio of the two averages printed in the table, which is why 0.29 against 0.21 appears as
 111\% rather than 138\%. The old caption called them an ``average percentage difference,''
 which is a misnomer for a ratio; the new caption defines them correctly and defines every
 abbreviation.
 
 The error concerns the Dawid-Sebastiani column, reported in the table as MDS, the mean
-Dawid-Sebastiani score. Because MDS is negative, a ratio below
-100\% corresponds to a score \emph{nearer zero}, and DS is negatively oriented, so a ratio
-below 100\% indicates worse performance rather than better. Reading the 85\% and 82\%
-entries as ZIP and ZAP outperforming Poisson, which is the natural reading and one we had
-made ourselves while preparing this response, inverts the result. Comparing the raw values
-directly, Poisson at $-2.15$ is better than ZIP at $-1.78$ and ZAP at $-1.77$. Poisson is
-therefore the best model on all four scores, not three of four, and no criterion disagrees.
-The new caption warns the reader about this explicitly and directs them to the raw MDS
-values.
+Dawid-Sebastiani score. The original table gave 85\% and 82\% for ZIP and ZAP in that column.
+Because MDS is negative here, a ratio below 100\% corresponds to a score \emph{nearer zero}, and
+DS is negatively oriented, so those entries indicated worse performance than Poisson rather than
+better. Reading them as ZIP and ZAP outperforming Poisson, which is the natural reading and one
+we had made ourselves while preparing this response, inverts the result. More fundamentally, a
+ratio of two Dawid-Sebastiani scores has no clear meaning, because the score has no zero that
+corresponds to a perfect prediction. We have therefore removed the percentages from the MDS
+column, and the revised Methods and Results compare MDS by difference: the average score was 0.37
+higher (worse) for ZIP and 0.38 higher for ZAP than for Poisson ($-1.78$ and $-1.77$ against
+$-2.15$). Poisson is therefore the best model on all four scores, not three of four, and no
+criterion disagrees.
 
 On which criteria we prioritized: we prioritized the two proper scoring rules over the
 point-forecast measures, because the manuscript's argument concerns the quality of the
@@ -771,11 +779,12 @@ required.
 We have corrected this at source rather than only in the affected figures: all 151 occurrences
 across the pipeline scripts now use \texttt{asp = 1}, so any figure regenerated from this
 point is correct. Figures 3 and 4 have been regenerated from a script at the correct aspect
-ratio. The original Figures 5 and 6 (now S15 Fig and Fig 9) had a separate, unflagged version of
-the same defect: their spatial
+ratio. The original Figures 5 and 6, which are no longer in the manuscript (see R2.8), had a
+separate, unflagged version of the same defect: their spatial
 panels were drawn by a plotting routine that stretches each panel to fill the space given to
 it. We have corrected those as well, fixing the aspect ratio to the true 200 by 130 bin
-geometry, and rebuilt both figures from scripts. All four scripts are in the repository at
+geometry, and the rebuilt figures are Figs A and B of the appendix at the end of this letter.
+All four scripts are in the repository at
 \texttt{Submission\_PLOSOne/submission-2/figures-regenerated/}.
 
 \subsection{R2.7. Captions for Figures 5 and 6} \status{DONE}
@@ -786,29 +795,34 @@ rows and columns, and a more explicit connection between the visual evidence and
 conclusions drawn.
 \end{rev}
 
-\noindent With the reframing, the original Figure 5 is now S15 Fig and the original Figure 6 is
-Fig 9; the captions travel with them. We have rewritten both captions to be self-contained: each now defines every
-abbreviation used in the panel, states what the rows and columns represent, and says
-explicitly what the reader should take from the figure and how it supports the claim made
-in the text.
+\noindent The original Figures 5 and 6 belonged to the tissue-domain analysis, which is no
+longer in the manuscript (see R2.8). We had rewritten both captions before that decision, and
+the rebuilt figures appear with those captions as Figs A and B of the appendix at the end of this
+letter. Each caption now defines every abbreviation used in the panel, states what the rows and
+columns represent, and says explicitly what the reader should take from the figure and how it
+supports the claim made in the text.
 
-Concretely, the Figure 5 caption now identifies the three convolution operators (with the
-code labels \texttt{m.est.prod}, \texttt{m.est.gm} and \texttt{m.est.min} used in the code),
-the four example ligand-receptor pairs and their input fields, the interaction field each
-operator produces, the resulting tissue domains and the corresponding entrogram, and what the
+Concretely, the caption of the operator comparison (Fig A) now identifies the three convolution
+operators (with the code labels \texttt{m.est.prod}, \texttt{m.est.gm} and \texttt{m.est.min} used
+in the code), the four example ligand-receptor pairs and their input fields, the interaction field
+each operator produces, the resulting tissue domains and the corresponding entrogram, and what the
 two summary panels plot. It states that cluster colors are arbitrary labels, so that the
 comparable quantities across columns are the number of domains and their spatial
 organization, and it says which direction of the summary scatter is favorable.
 
-The Figure 6 caption now states the five feature depths, identifies each row, explains the
-entrogram scale and how to read a coherent domain from it, explains the summary curves
-(including the random-subset control), and identifies the eight three-dimensional surfaces
+The caption of the domain figure (Fig B) now states the five feature depths, identifies each row,
+explains the entrogram scale and how to read a coherent domain from it, explains the summary
+curves (including the random-subset control), and identifies the eight three-dimensional surfaces
 and the sub-region they cover. It also carries caveats that the figure cannot show on its
 own: that the fields are model-derived estimates rather than measurements of binding, and
 that each domain map is a single run of a clustering step whose exact reproducibility we
 have not established.
 
-Both figures were also reorganized for legibility; see our response to R1.3.
+We applied the same standard to the three new figures of the revised manuscript (Figs 5 to 7).
+Each caption opens with the conclusion the figure supports, and then identifies every panel, row,
+column and symbol.
+
+Both original figures were also reorganized for legibility; see our response to R1.3.
 
 \subsection{R2.8. Controls and baselines} \status{DONE}
 
@@ -827,21 +841,26 @@ increased feature dimensionality, or clustering.
 two ways.
 
 The first concerns the reviewer's request for a baseline against which the framework can be
-evaluated. In the revised manuscript every comparison of interaction fields, between regions,
-along transects and over whole fields, is set beside three baselines: the plug-in map read
-directly, a Wilcoxon test on the smoothed map values that treats each location as an independent
-observation, and our own posterior with the correlation between locations removed (Methods;
-Results, Tables 2 and 3). This shows
-where the framework changes a conclusion, and it separates the effect of ignoring spatial
-correlation from the effect of ignoring uncertainty altogether: across 19,201 region comparisons
-the three find differences in 90\%, 73\% and 46\% of cases for the Wilcoxon test, the
-decorrelated posterior and the joint posterior respectively.
+evaluated. In the revised manuscript every comparison of an interaction field between regions is
+set beside comparators that do not use the joint posterior: a Wilcoxon rank-sum test that treats
+each location as an independent observation, applied to the smoothed map of point estimates and,
+separately, to normalized counts with no spatial model; our own posterior with the correlation
+between locations removed; and the smoothed map read against a threshold (Methods; Results,
+Tables 2 and 3). This shows where the approach changes a conclusion, and it separates the effect
+of ignoring spatial correlation from the effect of ignoring uncertainty altogether: across 19,201
+region comparisons, the rank test on the smoothed map, the decorrelated posterior and the joint
+posterior found differences in 90\%, 73\% and 46\% of cases respectively. The rank test on
+normalized counts found a difference in 38\%. It missed 35\% of the differences that were
+credible by the joint posterior, and 20\% of the differences it found were not credible. Along
+transects and over whole fields, the plug-in map and statements made one location at a time are
+set beside the joint statements in the same way.
 
 The second concerns the tissue domains, and is the controls from the reviewer's menu: a spatial
 permutation test with full model refitting, a comparison with previously annotated tissue regions,
 and ligand-receptor pair shuffling. The tissue-domain analysis is no longer in the
-manuscript, because we are considering making it a paper of its own. We therefore report the controls here, and
-in full in the appendix attached to this letter. The code and summary outputs are in the public repository.
+manuscript, because we are considering making it a paper of its own. We therefore report the
+controls here, and in full in the appendix at the end of this letter (section A4, Fig C). The code
+and summary outputs are in the public repository.
 
 Throughout, spatial coherence of the resulting domain map is quantified with the
 entropy-based local indicator of spatial association (ELSA) computed on the categorical domain
@@ -861,7 +880,7 @@ refitting all 912 features under each of 49 permutations, which we carried out o
 high-throughput computing cluster. Because the clustering then had to be repeated for every
 permutation, both the observed and the permuted data were clustered with a faster
 implementation of the same steps rather than with Seurat; the pipeline is identical between
-the two arms of the control, which is what the comparison requires, and the manuscript now
+the two arms of the control, which is what the comparison requires, and the appendix
 states this.
 
 The result is unambiguous. The real data yielded 20 domains with ELSA at radius 50 of
@@ -877,7 +896,7 @@ Gaussian process to spatially meaningless data does not produce coherent tissue 
 produces a small number of incoherent fragments. The domains we report therefore reflect
 spatial structure present in the data, not structure imposed by the smoother.
 
-\subsubsection*{Control B: concordance with independent anatomical annotation}
+\subsubsection*{Control B: concordance with the published anatomical annotation}
 
 As a positive control we compared the emergent domains to the anatomical annotations
 published with the source dataset by Chen et al.\ (2022) for the same tissue section. These
@@ -893,7 +912,7 @@ tissue section, which is unavoidable, since a concordance check is only meaningf
 annotations of the same specimen. The two partitions are nonetheless built from very
 different features, theirs from binned expression across all genes and ours from the
 inferred interaction fields of 1477 ligand-receptor pairs, and the manual labeling step brings in
-anatomical knowledge from outside the dataset. We note in the manuscript that the two
+anatomical knowledge from outside the dataset. We note in the appendix that the two
 controls answer different questions: the coordinate shuffle asks whether the structure is
 real, and the concordance comparison asks whether the structure that survives is anatomically
 meaningful.
@@ -931,7 +950,7 @@ clustering implementation described below in a configuration that did not reprod
 between runs, and the difference between the true pairing and the shuffled null was smaller
 than the run-to-run spread. We have since rerun it, in that implementation with a single
 thread and a fixed seed, which makes it exactly reproducible, and separately in Seurat, the
-implementation behind the original Figures 5 and 6 (now S15 Fig and Fig 9).
+implementation behind the original Figures 5 and 6 (Figs A and B of the appendix).
 
 The true pairing did not produce more spatially coherent domains than shuffled pairings. In
 Seurat, with 19 shuffled sets, ELSA at radius 50 was 0.124 for the true pairing against a
@@ -953,7 +972,7 @@ directly, is that the common-minimum operator on raw counts passes little of thi
 information on to the clustering: for 42.6\% of pairs the same partner is the smaller one at
 more than 95\% of locations, so the interaction field is largely that partner's field.
 
-We report this control here and in the appendix attached to this letter, since the tissue-domain
+We report this control here and in the appendix at the end of this letter, since the tissue-domain
 analysis is no longer in the manuscript. It limits what can be concluded from that analysis: the domains reflect the collection
 of fitted ligand and receptor fields, not the specific pairings. We think this is the most
 useful thing the control tells a reader, and we would rather state it than leave the
@@ -962,12 +981,13 @@ reviewer to infer it.
 \subsubsection*{Reproducibility of the clustering, and which implementation was used where}
 
 Two implementations of the clustering step appear in this work, and we have made explicit in
-the manuscript which was used where and how reproducible each is. The original Figures 5 and 6 (now S15 Fig and Fig 9) were clustered with Seurat. Control A, and one arm of Control C,
+the appendix which was used where and how reproducible each is. The original Figures 5 and 6
+(Figs A and B of the appendix) were clustered with Seurat. Control A, and one arm of Control C,
 were clustered with a faster implementation of the same two steps (an RcppHNSW
 nearest-neighbor graph followed by Louvain clustering in igraph), because Control A needed
 the clustering repeated for every permuted dataset. The two give ELSA values on different
 scales, so each control compares observed and null within one implementation, and the
-manuscript now says which was used where.
+appendix says which was used where.
 
 The faster implementation is exactly reproducible with a single thread and a fixed seed, and
 not otherwise: across eight replicate runs on identical input with four threads and no seed,
@@ -975,7 +995,7 @@ ELSA at radius 50 ranged from 0.053 to 0.067. For Seurat we have not established
 reproducibility. As an indirect check, an independently written script re-ran the published
 feature-depth sweep at six depths and at full depth: mean ELSA at radius 50 was within 0.012
 of the published value at every depth, and 0.1236 against the published 0.1237 at full
-depth, with 19 domains against the published 20. The manuscript now treats each Seurat
+depth, with 19 domains against the published 20. The appendix treats each Seurat
 domain map as a single realization with an approximate domain count.
 
 \subsubsection*{What the controls establish together}
@@ -1050,10 +1070,10 @@ of the repository. It contains the design that fixed the regions, transects, thr
 examples before any comparison was computed, with a dated log of every later addition; the
 row-by-row comparison of our refits with the published fitting procedure; the scripts for the
 local pilot, for the refits and per-pair computations on the computing cluster (with the measured
-memory and run time of each stage), and for the tabulation; and the scripts that draw Figs 5 to 8
-and build S11 to S14. The posterior draws are large (about 41 GB for all genes) and are not
-stored, but every quantity in the manuscript is computed from per-pair summaries that are (S14
-File), and the draws can be regenerated from the tracked scripts.
+memory and run time of each stage), and for the tabulation; and the scripts that draw Figs 5 to 7
+and build S7 Fig, S8 Fig, S9 File and S10 Table. The posterior draws are large (about 41 GB for all
+genes) and are not stored, but every quantity in the manuscript is computed from per-pair
+summaries that are (S9 File), and the draws can be regenerated from the tracked scripts.
 
 \subsection{R2.10. Scientific positioning relative to existing work} \status{DONE}
 
@@ -1082,7 +1102,7 @@ inside a zero-inflated negative binomial count model, with Bayesian variable sel
 whether that spatial component is present, and its stated goal is likewise identifying
 spatially variable genes. Our contribution relative to it is not the count-GP combination,
 which we explicitly do not claim as novel, but the downstream use of the posterior fields as
-continuous objects that are convolved and then analyzed jointly. Spatial Variance Component
+continuous objects that are combined in ligand-receptor pairs and then compared. Spatial Variance Component
 Analysis (Arnol et al., \emph{Cell Reports}, 2019) decomposes expression variance into
 intrinsic, environmental, cell-cell interaction, and noise components and tests whether the
 interaction component is nonzero, which is a variance-partitioning aim rather than a
@@ -1118,34 +1138,38 @@ imaging by Mejia et al.\ (2020); SHADE (Eliason et al., 2026), which builds simu
 bands from joint posterior draws for interaction curves between cell types; SpaceBF (Seal and
 Neelon, 2026), which places pointwise credible intervals on ligand-receptor co-expression; and
 simulation studies reporting that tests treating locations as independent overstate evidence
-under spatial correlation (Vasconcelos et al., 2026; Seal and Neelon, 2026).
+under spatial correlation (Vasconcelos et al., 2026; Seal and Neelon, 2026). We also discuss
+C-SIDE (Cable et al., 2022), which compares expression between regions under an explicit
+assumption that pixels are independent; two Bayesian models that report posterior uncertainty for
+other purposes (BayesTME and MEFISTO); a Poisson model fitted by INLA that is the closest
+precedent for how we fit the counts (INLAomics); and two recent preprints on spatial
+autocorrelation in ligand-receptor co-expression tests. Table 4 of the revised manuscript sets
+our approach beside the twelve closest methods.
 
-Stating our contribution precisely, and more narrowly than the original submission did: we
-contribute a generative Bayesian geostatistical treatment of raw spatialomics counts that yields a
-posterior for every gene field and, through joint posterior draws, for every ligand-receptor
-interaction field; the use of those posteriors, with joint inference, to ask whether differences
-visible on interaction-field maps are supported, for regional averages, along transects and over
-whole fields, with the regions and examples fixed in advance; and the finding that clustering the
-full collection of inferred interaction fields produces tissue domains that correspond to anatomy
-(though, as the pair-shuffling control shows, not domains that depend on the specific
-ligand-receptor pairings). None of the ingredients is new on its own; the combination, applied to
+Stating our contribution precisely, and more narrowly than the original submission did, it has
+two parts. The first is a generative Bayesian geostatistical treatment of raw spatialomics counts
+that yields a posterior for every gene field and, through joint posterior draws, for every
+ligand-receptor interaction field. The second is the use of those posteriors, with joint
+inference, to ask whether differences between parts of an interaction field are supported by the
+data, for regional averages, along transects and over whole fields, with the regions and examples
+fixed in advance. The tissue-domain finding of the original submission is no longer among the
+contributions we claim. None of the ingredients is new on its own; the combination, applied to
 ligand-receptor interaction fields, is what we offer, and we now say so.
 
 We have also corrected an overstatement of our own that this comparison brought into focus.
 Earlier drafts described the uncertainty as propagated through to the interaction fields. In the
 original analysis it was not: the convolution and every stage downstream of it operated on
 posterior medians, so the interaction fields were point estimates. The revised analysis does
-propagate it, for the comparisons. We refitted every gene with the published model to obtain joint
-posterior draws, checked that the refits reproduce the published fits, and formed the posterior of
+propagate it, for the comparisons. We refitted every gene with the same model to obtain joint
+posterior draws, checked that the refits reproduce the stored fits, and formed the posterior of
 each interaction field draw by draw. The revised manuscript also reports how the plug-in fields
-differ from their posteriors (Fig 5): relative to the posterior median of the interaction, the
-plug-in field is never lower, and is higher by more than 25\% at 22\% of pair-bin combinations,
-most where neither partner is clearly the limiting one, while the spatial pattern changes little
-(median correlation over bins 0.988). Carrying the posterior through the clustering itself remains
-undone, and the Discussion says so.
+differ from their posteriors (Methods, and S11 Appendix with its Fig A): relative to the posterior
+median of the interaction field, the plug-in field is never lower, and is higher by more than
+25\% at 22\% of pair-bin combinations, most where neither partner is clearly the limiting one,
+while the spatial pattern changes little (median correlation over bins 0.988).
 
-All of this now appears in a new Discussion subsection, ``Relationship to existing
-methods,'' and all of these works are cited. That subsection also states plainly that we have
+All of this now appears in the Introduction and in a new Discussion subsection, ``Relationship
+to existing methods,'' and all of these works are cited. That subsection also states plainly that we have
 not run a head-to-head benchmark against any of them, and why: there is no shared target
 quantity on which an accuracy comparison would be meaningful without first defining a
 benchmark task and a ground truth, which we regard as a separate piece of work. We would
@@ -1177,44 +1201,43 @@ posterior predictive occurrence tracking observed occurrence closely across all 
 (correlation 0.99, median absolute difference 0.015). The other thing is whether the
 \emph{pipeline} has been shown to transfer, and it has not. That earlier work used a two-part
 semicontinuous observation model on normalized data rather than the raw-count model developed
-here, and it stopped at per-mechanism fields without going through the convolution and
-clustering stages. We have added a short passage to the Discussion making exactly this
-distinction, and stating that comprehensive evaluation across tissues and platforms remains
+here, and it stopped at per-mechanism fields, without the uncertainty-aware comparisons of this
+paper. We have added a short passage to the Discussion making exactly this
+distinction, and naming the application to other platforms and tissues as the first direction for
 future work. We would rather record the limited evidence we have with its limits attached
 than either overclaim from it or leave the reader with the impression that the method is
 inherently platform-specific.
 
-The revised manuscript states the scope of the demonstration explicitly wherever a general
-claim previously appeared: one field of view, from one section, of one embryo, on one
-platform, at one binning resolution. Claims of the form ``applicable to spatial omics data''
+The revised manuscript states the scope of the demonstration explicitly, in the Abstract, at
+the end of the Introduction and at the start of the Limitations: one field of view, from one
+section, of one embryo, on one platform, at one binning resolution. Claims of the form ``applicable to spatial omics data''
 have been narrowed to describe what we demonstrate, with the extension to other platforms
 stated as an expectation and its conditions given rather than asserted.
 
 We have added a short paragraph on what would need to hold for the approach to transfer,
 which we think is more useful to a reader than a broad claim: the observations must be
 counts with an interpretable exposure or offset, the spatial support must be dense enough
-that a Gaussian process is identifiable at the length scales of interest, and at
-single-cell-resolution platforms the binning step we rely on would need to be replaced by an
-explicit treatment of cell geometry. We also note that platforms with substantially sparser
+that a Gaussian process is identifiable at the length scales of interest, and on
+imaging-based platforms, where segmentation rather than binning defines the observation unit, the
+binning step we rely on would need to be replaced by an explicit treatment of cell geometry. We also note that platforms with substantially sparser
 capture may favor a zero-inflated likelihood, which our Table 1 comparison found
 unnecessary at this sparsity but which the framework accommodates.
 
 The specific changes are as follows. The Abstract previously asserted that ``the general
 methods piloted here can readily be applied to spatialomics data from diverse platforms with
-no need to alter data collection techniques''; it has been rewritten to state what was
-actually done and on what, and it now ends by naming the scope of the demonstration and
-pointing to the transfer conditions instead of asserting general applicability. The opening
-sentence of the model section previously claimed the model ``can be applied to most, if not
-all, existing spatialomics datasets''; it now states the property a dataset must have for
-the model to apply, and cross-references the Discussion. The Discussion claim that ``our
-methods are generally-applicable to any spatial transcriptomic data'' has been replaced by
-the paragraph of transfer conditions described above.
+no need to alter data collection techniques''; it has been rewritten to present the method and
+then to say that it is demonstrated on one section of one embryo, with no claim of general
+applicability. The opening sentence of the model section previously claimed the model ``can be
+applied to most, if not all, existing spatialomics datasets''; it now describes the data the
+model applies to, namely counts reported at a set of spatial locations together with the total
+count at each. The Discussion claim that ``our methods are generally-applicable to any spatial
+transcriptomic data'' has been replaced by the paragraph of transfer conditions described above.
 
 One further sentence needed correcting rather than softening. The limitations paragraph
 said that ``our general approach has thus far proved easy to adapt on all data types
-tested,'' which is not supportable in a manuscript that fits only Stereo-seq data. It now
-says that we have fitted the model only to Stereo-seq data here, so our expectation that
-adaptation is straightforward is an expectation rather than a demonstrated result.
+tested,'' which is not supportable in a manuscript that fits only Stereo-seq data. That sentence
+is removed. The Discussion now says that the raw-count model and the comparisons of this paper
+have so far been applied only to the Stereo-seq data shown here.
 
 \subsection{R2.12. Caution in biological interpretation} \status{DONE}
 
@@ -1231,41 +1254,32 @@ estimate,'' or ``potential interaction'' would be more appropriate.
 \noindent We agree, and we have revised the language throughout.
 
 We have replaced formulations that implied observed protein-level events with formulations
-describing model-derived estimates from transcript measurements. Descriptions of
-ligand-receptor quantities now consistently use ``inferred interaction field'' or
-``potential interaction'' rather than wording that implies binding was observed; references
-to signaling activity are now phrased as transcriptional evidence consistent with potential
-signaling; and language implying information transmission between regions has been removed
-or explicitly marked as interpretation.
+describing model-derived estimates from transcript measurements. Ligand-receptor quantities are
+now called ``interaction fields'', which the Abstract and the Introduction define as
+transcript-based proxies for the potential for signaling, rather than being described in wording
+that implies binding was observed, and language implying information transmission between regions
+has been removed. The caption of Fig 1 states that all quantities downstream of the transcript
+counts are model-derived proxies, not measurements.
 
-We have also added an explicit statement of the inferential chain and its assumptions in the
-Discussion, so a reader can see exactly how far the claims are from the measurement:
-transcript counts are a proxy for transcript abundance, transcript abundance is a proxy for
-protein abundance, co-localization of ligand and receptor proxies is a proxy for the
-opportunity for interaction, and none of these steps is directly observed here.
-We now also state the scope of the method plainly, in the Abstract and the Discussion: the
-interaction fields estimate the potential for signaling under the co-expression assumption
-standard in cell-cell communication analysis, and we propose them as a proxy for signaling
-rather than a measurement of it. The Discussion also notes that co-presence is assessed
-within a bin of 50 by 50 capture spots rather than at a shared cell surface.
+We have also added an explicit statement of the inferential chain and its assumptions to the
+Limitations, in the terms the reviewer suggests, so a reader can see exactly how far the claims are
+from the measurement: transcript counts are a proxy for local transcript abundance; transcript
+abundance is a proxy for protein abundance, a step we do not attempt to correct; co-localization
+of a ligand proxy and a receptor proxy is a proxy for the \emph{opportunity} for interaction; and
+none of the intermediate quantities, and no binding event, is directly observed in this work.
+The same paragraph states that the interaction fields are a proxy for the potential for signaling
+under the co-expression assumption, that co-presence is assessed within a bin of 50 by 50 capture
+spots rather than at a shared cell surface, and that the fields describe the relative and not the
+absolute abundance of each gene.
 
-The inferential chain now appears explicitly in the Discussion, in the terms the reviewer
-suggests: transcript counts are a proxy for local transcript abundance; transcript abundance
-is a proxy for protein abundance, a step we do not attempt to correct; co-localization of a
-ligand proxy and a receptor proxy is a proxy for the \emph{opportunity} for interaction; and
-none of the intermediate quantities, and no binding event, is directly observed in this
-work.
-
-We settled on ``inferred interaction field'' as the single term for the convolved output and
-use it consistently. Specific replacements include: a claim that the model outputs
-``directly estimate local ligand-receptor binding density'' now says they estimate a proxy
+We use ``interaction field'' as the single term for the combined output. Specific replacements
+include: a claim that the model outputs
+``directly estimate local ligand-receptor binding density'' now says they are a proxy
 for it; ``the maximum possible number of local binding events'' is now an upper bound
-implied by the estimated levels under a stated assumption; ``individual ligand-receptor
-binding density field'' in the discussion of the domain figure (now Fig 9) is now ``individual inferred
-ligand-receptor interaction fields''; and the invitation to readers to ``observe the true
-scale and structure of extracellular communication in mammalian tissues'' now invites them
-to explore the scale and structure of the inferred fields. We also removed several
-intensifiers that editorialized rather than described, including ``statistically-powerful,''
+implied by the estimated levels under a stated assumption; and the invitation to readers to
+``observe the true scale and structure of extracellular communication in mammalian tissues'' now
+invites them to explore the scale and structure of the inferred interaction fields. We also removed
+several intensifiers that editorialized rather than described, including ``statistically-powerful,''
 ``experimentally pioneered,'' and two uses of ``significant'' in a non-statistical sense.
 
 \section{Additional corrections} \status{DONE}
@@ -1280,7 +1294,8 @@ numbers changed.
 \noindent In preparing this revision we audited the feature and interaction counts reported
 in the original manuscript against the analysis outputs, and found errors that we have
 corrected throughout. We report them here because they change numbers and statements that
-appear in the text, in Table 1, and in the original Figures 5 and 6 (now S15 Fig and Fig 9).
+appear in the text, in Table 1, and in the original Figures 5 and 6 (now Figs A and B of the
+appendix at the end of this letter).
 
 First, the attrition from the curated feature list was not described. The list contains 918
 ligand or receptor genes. Three (\emph{a}, \emph{Calcb}, \emph{Cckar}) were excluded before
@@ -1308,24 +1323,26 @@ property of the minimum operator rather than an error, and we now state it in th
 alongside the count of interactions. Separately, 1481 was never the right figure
 for the 918-gene list either: 1493 FANTOM5 pairs have both partners among the 918 curated
 genes. We have corrected the count wherever it appears, including the upper limit of the
-feature-depth sweep in the domain figure (now Fig 9).
+feature-depth sweep in the domain figure (Fig B of the appendix).
 
-We do not expect this to affect the results materially, but we have not measured it directly.
+The duplication affected only the clustering of the tissue-domain analysis, which is no longer in
+the manuscript. We do not expect that it changed those results materially, but we have not
+measured it directly.
 The duplication gives four of the 1477 interactions twice their intended weight in a clustering
 over more than a thousand scaled dimensions. As an indirect check, a re-run of the full-depth
 clustering without the duplicated columns, by an independently written script, gave a mean
 ELSA at radius 50 of 0.1236 against the published 0.1237, and 19 domains against 20. Because
 we have not established that the Seurat clustering is exactly reproducible (see R2.8), that
 comparison bounds the combined effect of the duplication and of run-to-run variation rather
-than isolating the duplication. The manuscript now discloses the duplication in the Materials
-and methods.
+than isolating the duplication. The appendix discloses the duplication in its section A3.
 
-Both corrections have been applied to every occurrence in the manuscript text, in the
-Table 1 caption, and in the domain figure caption, and to the panel labels inside the domain
-figure image, which previously read ``1481 Features''.
+Both corrections have been applied to every occurrence in the manuscript text and in the
+Table 1 caption. In the appendix they are applied in the caption of the domain figure (Fig B) and
+in the panel labels inside its image, which previously read ``1481 Features''.
 
-Re-deriving the feature-depth experiment (now Fig 9) from its saved outputs also showed that
-three statements about it were wrong, and we have corrected them.
+Re-deriving the feature-depth experiment (Fig B of the appendix) from its saved outputs also
+showed that three statements about it in the original submission were wrong. That experiment is no
+longer in the manuscript, and the corrected statements are in section A3 of the appendix.
 
 The caption said that domains become more numerous as features are added. They become fewer:
 33 at 10 features, 24 at 150, and between 16 and 21 from 350 onward. The Results said that the
@@ -1343,22 +1360,25 @@ subsets of the same sizes (19 per depth). Mean ELSA at radius 50 then falls stea
 depth, from 0.372 at 10 features to 0.120 at 1000, with most of the change by a few hundred
 features. The rise and fall of coherence in the published curve does not appear with random
 subsets, which suggests it reflects the order of admission rather than the number of
-features. Both results are now in the Results.
+features. Both results are in section A3 of the appendix.
 
-Finally, the operator-comparison caption (now S15 Fig) and text said that the common minimum gave the most clusters at
+Finally, the caption and text of the operator comparison (Fig A of the appendix) said that the
+common minimum gave the most clusters at
 the lowest spatial entropy of the operators tested. It gave the most clusters, but the
 geometric mean had slightly lower spatial entropy (ELSA 0.047 against 0.050 at radius 100), a
-difference within run-to-run variation. The text now says so, and no longer ranks those two
+difference within run-to-run variation. The appendix says so, and no longer ranks those two
 operators on coherence.
 
 One further finding is disclosed for completeness. To obtain the joint posterior draws used in the
-revised analysis we refitted all 790 genes needed by the ligand-receptor pairs with the published
+revised analysis we refitted all 790 genes needed by the ligand-receptor pairs with the same
 specification, using current versions of the fitting software, since the versions used for the
-published fits were not recorded. For 778 genes the refits reproduce the published per-location
-posterior medians and interval widths within Monte Carlo error. For 12 sparsely detected genes they
-do not, and we could not establish why. Those genes enter 17 of the 1,477 pairs; we flag these pairs
-rather than exclude them, and every count in the revised manuscript is also reported without them,
-changing none by more than about 1\% (S13 Table).
+original fits were not recorded. For 778 genes the refits reproduce the stored per-location
+posterior medians and interval widths within Monte Carlo error. For 12 genes, most of them
+sparsely detected, they do not, and we could not establish why. Those genes enter 17 of the 1,477
+pairs; we flag these pairs rather than exclude them, and every count in the revised manuscript is
+also reported without them. Excluding them changes no regional count by more than about 1\% and
+no cross-field count by more than about 2\% (S10 Table).
 
+\input{response-appendix-controls}
 
 \end{document}
