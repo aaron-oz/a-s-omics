@@ -33,8 +33,8 @@ whether differences between parts of these fields are supported by the
 data, for averages over regions, along transects and over whole
 fields, and sets each answer beside answers commonly obtained without
 a posterior. On the tissue section studied, many differences that look
-clear on the maps, or that a test treating locations as independent
-finds, are not supported once the uncertainty, and in particular
+clear on the maps, or that are found by a test that treats locations as
+independent, are not supported once the uncertainty, and in particular
 its spatial correlation, is accounted for. The tissue-domain analysis
 of the original submission has been removed, and we are considering
 making it a paper of its own. The controls the reviewers requested for
