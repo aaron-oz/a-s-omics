@@ -1,0 +1,90 @@
+#+TITLE: Status: PLOS One revision, uncertainty reframing (2026-12-22)
+#+DATE: 2026-12-22
+
+* Read this first
+- This line of work is the round-1 revision of PLOS ONE manuscript PONE-D-26-04349 by Aaron Osgood-Zimmerman (AOZ) and Micha Sam Brickman Raredon (Sam). The paper compares ligand-receptor interaction fields between tissue regions with the joint posterior of a Bayesian spatial model, and sets that beside rank tests that treat locations as independent. The revision deadline is 2026-12-23.
+- The whole submission package is built and AOZ sent it to Sam on 2026-12-22 for final review and signature. The copies Sam has are in =Submission_PLOSOne/submission-2/resubmission-files/=, which is in Dropbox only and is kept out of git.
+- Most important next action: when Sam replies, apply his changes to the sources, rebuild what is affected, and refresh the copies in =resubmission-files/=. AOZ or Sam then uploads. Do not edit the manuscript or the letters without asking AOZ whether he or Sam has edited them.
+- Previous status doc: =docs/status/2026-12-15b-plosone-uncertainty-pivot.org=.
+- Session ended with: /end-session. Session notes: no auto-compaction was noticed. The session ran from 2026-12-21 to 2026-12-22.
+
+* What this session accomplished
+Paths are relative to =/var/home/aoz/Dropbox/genetics/a-s-omics= (working tree in Dropbox, git directory =~/code/a-s-omics.git=), and =S2= stands for =Submission_PLOSOne/submission-2=. All items were run or read by the agent unless marked "reported".
+- Sam's feedback of 2026-12-21 was read: 19 sticky notes in =S2/feedback-from-sam-2026-12-21/msbr-feedback-dec-21.pdf=. He accepted every compromise, answered the three questions (the share-or-amount scale is "an unanswered question in the field"; he used no AI tools; no figure for the result that 31% of visible differences were not credible), agreed to cut one repeated paragraph, and found a duplicated sentence in the Acknowledgments.
+- Manuscript =S2/plos-port/paper-plos-2026-12-15.tex= (30 pages, 0 errors):
+  - Acknowledgments duplicate fixed; the paragraph "Taken together, a regional difference ..." at the end of "Comparisons between two fields" cut; all =\sam{}= and =\ask{}= notes and their macros removed (commits 3b338fd, c189e7e).
+  - The share-or-amount check is in the paper: a new last section "Comparisons on the amount scale" in =S2/plos-port/S11-verification-appendix.tex= and one sentence in the third paragraph of the Limitations. Numbers were recomputed from =code-spatial-smoothing/uncertainty/pilot/results-regional-amount.csv=: of 91 region comparisons of the seven example pairs, 42 are credible on the share scale, 57 on the amount scale, 39 on both, 21 on only one (15 involve the liver), 3 on both in opposite directions. All 13 /Cd44/ comparisons are credible on both scales and 5 of them reverse direction; the previous status doc did not record the reversals.
+  - Methods, "Regions and transects": the published annotation is described as "fixed without reference to any of our comparisons", no longer as "independent of the fields being compared" (AOZ).
+  - Results, "Raw counts, rather than normalized counts ...", second paragraph: a sentence now says the comparison of the joint model of the total counts with the fixed offset is not like-for-like, because the joint fits used priors P(range < 500) = 0.5 and P(SD > 3) = 0.01 and empirical-Bayes integration. "significant computational cost" became "substantial".
+  - The title "Comparing uncertain maps of ligand-receptor interaction with spatial Bayesian hierarchical models" was confirmed by Sam on 2026-12-21. The alternative "Assessing differences on uncertain maps of ligand-receptor connectivity with Spatialomics" was dropped.
+  - AOZ verified the paragraph on the use of artificial intelligence tools.
+- Supporting items restaged in =S2/supporting-information/= under the manuscript's numbering, S6 to S11, with a rewritten README there. S8 Fig was stale (it predated the shared ratio axis of 2026-10-29) and was rebuilt, and now uses the abbreviations of the main region figure. =regional.csv= in S9 File gained the rank tests on normalized counts; with them it reproduces every row of Table 2. The generator is now =code-spatial-smoothing/uncertainty/klone/make-S9-S10.R=.
+- Response letter =S2/response-to-reviewers.tex= and =.pdf= (18 pages, reviewer-facing with =\draftmodefalse=, checker reports no open markers):
+  - rewritten to the current manuscript (title, Figs 1 to 7, Tables 1 to 4, S1 to S11);
+  - reviewed by one independent agent on the Fable model, read-only. Its findings were checked against the sources before being applied (commit 9afd1f9);
+  - every number checked by one agent on the Opus model, read-only. Reported: 104 numbers or number groups, 86 recomputed from primary files, 17 found in written records, 1 a property of the manuscript, 0 mismatches. The agent's two provenance findings were confirmed by the main agent and are under "Open problems" below;
+  - an appendix on the removed tissue-domain analysis was added and then dropped at AOZ's decision. The reply on controls and baselines now summarizes the three controls in one paragraph.
+- Cover letter: =S2/cover-letter-draft.org= (with AOZ's edits to its second paragraph), =S2/cover-letter.tex= generated from it, and =S2/cover-letter.pdf= (2 pages, not in git because it carries AOZ's signature image). Both authors sign.
+- Graphical abstract =S2/figures-regenerated/graphical-abstract-uq.png= redrawn after AOZ's review and approved by him for this submission. Sam has not seen the redrawn version unless he opened the copy sent on 2026-12-22.
+- Upload build: =S2/plos-port/paper-plos.tex= is now a generated copy of the dated manuscript with the two upload switches set; =paper-plos.pdf= (31 pages) and the marked-up =paper-plos-diff.pdf= (39 pages) build with 0 errors and no undefined references; =S2/submission-figures/Fig1.tif= to =Fig7.tif= exported. Commands are at the top of =S2/README-build.md=.
+- =S2/resubmission-files/=: copies of everything for Sam and for upload, with a =README.txt=. It also holds Word versions of both letters, made with pandoc and a restyled reference document so that they resemble the PDFs.
+- Public code READMEs (=README.md=, =Supplements for Publication/code/README.md=, =Supplements for Publication/code/spatial-modeling/README.md=) updated to the revised numbering and to the scripted figures.
+- Outside this repository: the title line in =~/.claude/CLAUDE.md= (file =~/code/config-system-files/claude-global/CLAUDE.md=) now says AOZ's title is Principal Statistician. It is committed there as 1b5b0c4, not by the agent.
+
+* Decisions made, and why
+- Keep the title named above (AOZ and Sam, 2026-12-21).
+- Drop the appendix on the tissue-domain analysis from the response letter (AOZ, 2026-12-22). Reason: the reviewers' comments as a whole led to a refocused paper, and the letter says so. The agent kept a one-paragraph summary of the three controls in the reply on controls, because Reviewer 2 asked for them by name and one result was unfavorable (shuffling the ligand-receptor pairing did not make the domains less coherent). AOZ was told and did not object.
+- No ground-truth simulation in this revision (AOZ, 2026-12-22). The letter says the revision concentrated on comparisons with existing practice and offers a simulation "if the reviewers would find it useful". AOZ rejected the sentence "We regard such a simulation as a natural next step".
+- The later additions to the analysis are described in the letter as added "to give a fuller comparison with methods in common use", and the rank test on normalized counts as "not chosen on the basis of its results" (AOZ's statement, 2026-12-22).
+- The words "honest", "plainly", "straightforward" and the clauses "rather than leaving ..." and "we would rather ..." were removed from the letter (AOZ).
+- The letter thanks the editor for "the extension", singular, and both authors sign the cover letter (AOZ).
+- AOZ's title is "Principal Statistician". "Founder and Principal Statistician" is for proposals and contracts. "Chief Scientist" is retired. A paper's author block gives the affiliation only (AOZ, 2026-12-22).
+- The joint-against-offset comparison is disclosed as not like-for-like. This was applied by the agent without a ruling, because AOZ was out of time and the change only weakens a claim. AOZ has not objected.
+- The Wilcoxon row of the graphical abstract has no mark, only the note "p-value only, no interval", because the test does not estimate a ratio (agent's recommendation, AOZ approved the figure).
+
+* Tried and ruled out
+- The response-letter appendix. It was assembled verbatim from the 2026-12-08 manuscript text and =S2/plos-port/S16-controls-appendix.tex=, with three figures, and existed from commit 290b77f to 5a9bffb. Its source text remains in =S16-controls-appendix.tex= and in git history. Do not restore it without asking AOZ.
+- A mark at the plug-in ratio on the Wilcoxon row of the graphical abstract. It would repeat the map's ratio and suggest that the test produced it.
+
+* Open problems
+- The joint-against-offset comparison (pattern correlation 0.986 to 0.997, level difference 5.1% to 13.5% with median 6.6%, median ratio of posterior standard deviations 0.998, over 23 features) has no script. The numbers are in working notes of 2026-07-30 and the message of commit c9628ba. The joint fits come from =Supplements for Publication/code/spatial-modeling/supp-3-raw-v-norm-joint-feat-total-model/02-array-run-model.R=, which uses different priors and empirical-Bayes integration. It is not known which stored offset fits were compared.
+- The anatomical-agreement control of the removed tissue-domain analysis was computed on a 20-domain map that has no generating script (=data-outputs/mouse-embryo-raw/controls/control-C-result.rds=: adjusted Rand index 0.401) and also on the published domain map (=control-C-result-paperdomains.rds=: 0.376). The letter now says "about 0.4" and gives no other value.
+- Once Sam edits a Word file, it and the PDF built from LaTeX differ. Either the Word file is submitted, or his edits are carried back into the =.tex= source.
+
+* Current state
+** Git
+- =uncertainty-pivot= is pushed at be5a969 and merged to main (merge 988d271 on 2026-12-22). The Dropbox tree stays on =uncertainty-pivot=; main is merged back into it after this doc is pushed, so that the doc is present there.
+- No worktrees are kept. Local branches =dev=, =main=, =mainh= and =master= in =~/code/a-s-omics.git= have no upstream and predate this session; read =origin/main=, not the local =main=.
+- Not in git on purpose: =S2/resubmission-files/= and =S2/cover-letter.pdf= (signature image), built PDFs, =S2/supporting-information/S9_File/= (its zip is tracked).
+- =~/code/config-system-files= is 2 commits ahead of and 7 behind its remote, with an uncommitted change to =claude-global/settings.json= that is not from this session.
+** Running or scheduled
+- Nothing.
+** Flagged before shutdown but not done
+- None.
+** Permissions Aaron granted this session
+- Commit, push and merge-to-main on =uncertainty-pivot= at the points named above, and the edit to =~/.claude/CLAUDE.md=. They do not carry over.
+
+* Todos for the next agent
+1. When Sam replies, apply his changes. First ask AOZ whether he or Sam edited any source, check that no Emacs buffer visiting the file is modified, and check =git status=. If Sam returns an edited Word file (=response-to-reviewers.docx= or =cover-letter.docx=), ask AOZ whether to submit the Word file or to carry the edits into =S2/response-to-reviewers.tex= or =S2/cover-letter-draft.org=. Then rebuild with the commands at the top of =S2/README-build.md=, run =python3 check-response-letter.py= in =S2=, regenerate =S2/cover-letter.tex= if the org draft changed, and copy the rebuilt files over the ones in =S2/resubmission-files/= (its =README.txt= lists them). Never edit reviewer quotes (the =rev= environments). Done when the folder matches the sources and AOZ confirms.
+2. After submission, make the joint-against-offset comparison reproducible: find which stored fits were compared, write a tracked script that computes the numbers, and propose to AOZ a like-for-like rerun (the 23 features fitted jointly with the offset fits' priors and full integration). The cost is unmeasured; the agent's rough guess is one to two hours of local compute. Do not run it without his OK.
+3. Only if the reviewers or AOZ ask: build the ground-truth simulation described in =code-spatial-smoothing/uncertainty/SIMULATION-DESIGN-2026-12-22.org=. AOZ must check its fidelity table and rule on its open choices before anything is built.
+- Traps: do not switch branches in the Dropbox tree. =paper-plos.tex= is generated; edit =paper-plos-2026-12-15.tex=. The copies in =resubmission-files/= do not update on their own.
+
+* Todos for Aaron
+1. Get Sam's review and his signature on the cover letter, then upload by 2026-12-23. The files to upload are in =S2/resubmission-files/=: the manuscript in PLOS layout, the marked-up copy, the response letter, the cover letter, =figures/Fig1.tif= to =Fig7.tif=, and the six items in =supporting-information/=. This blocks submission.
+2. Decide whether to rerun the joint-against-offset comparison like-for-like after submission. Options: leave the disclosure as it stands (no cost), or rerun 23 joint fits with the offset fits' priors (rough guess one to two hours of compute, unmeasured). The agent recommends the rerun. Nothing is blocked if it is deferred.
+3. Optional: push =~/code/config-system-files=, which holds the new title line, after reconciling it with its remote.
+
+* Documentation updated this session
+- =S2/README-build.md=: state for upload, the build commands, and the note that the appendix was dropped (commits a31231d, 9de052a, 5a9bffb).
+- =S2/supporting-information/README-supporting-information.md=: rewritten for S6 to S11 and S1 to S5 (a31231d, 5a9bffb).
+- =README.md=, =Supplements for Publication/code/README.md=, =Supplements for Publication/code/spatial-modeling/README.md=: revised numbering, scripted figures, and the missing script for the joint-against-offset numbers (9afd1f9, 5a9bffb).
+- =code-spatial-smoothing/uncertainty/SIMULATION-DESIGN-2026-12-22.org=: design sketch for a ground-truth simulation, not built (merge 988d271).
+
+* Key files
+- =S2/plos-port/paper-plos-2026-12-15.tex=: the manuscript the authors edit.
+- =S2/response-to-reviewers.tex=, =S2/cover-letter-draft.org=, =S2/cover-letter.tex=: the letters.
+- =S2/resubmission-files/=: the copies sent to Sam and to be uploaded (Dropbox only).
+- =S2/README-build.md=: how to rebuild everything.
+- =S2/feedback-from-sam-2026-12-21/msbr-feedback-dec-21.pdf=: Sam's notes on the 2026-12-15 draft.
+- =code-spatial-smoothing/uncertainty/SIMULATION-DESIGN-2026-12-22.org=: the simulation design sketch.

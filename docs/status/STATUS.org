@@ -7,10 +7,10 @@ status doc in this directory. Git history holds older versions of this file.
 
 * Active lines of work
 ** plosone-uncertainty-pivot
-- Latest status doc: [[file:2026-12-15b-plosone-uncertainty-pivot.org]] (2026-12-15)
-- State: the draft Submission_PLOSOne/submission-2/plos-port/paper-plos-2026-12-15.tex (renamed from paper-plos-2026-12-11.tex) is complete for this pass and ready for AOZ to send to Sam, with 13 red and 4 purple notes. Branch uncertainty-pivot is merged to main. A check of the region comparisons on the amount of mRNA, instead of the share of mRNA that the paper uses, is done for the seven example pairs (21 of 91 are credible on only one scale) and is not yet in the paper.
-- Next agent action: when Sam replies, apply the answers to the notes and add the share-or-amount check to the S11 Appendix and the Limitations. Then update the response and cover letters and the staged supporting files. Ask AOZ before editing the manuscript.
-- Open Aaron todos: send Sam the PDF with the S6 and S11 Appendices; get from Sam his review and his AI-tool use (both block submission), whether he wants a figure for the 31% result, and whether the share or the amount is the better scale.
+- Latest status doc: [[file:2026-12-22a-plosone-uncertainty-pivot.org]] (2026-12-22)
+- State: the full submission package for the round-1 revision of PLOS ONE manuscript PONE-D-26-04349 is built, and AOZ sent it to Sam on 2026-12-22 for final review and signature (copies in Submission_PLOSOne/submission-2/resubmission-files/, Dropbox only). Sam's notes of 2026-12-21 are applied, the response letter is 18 pages with no appendix, and branch uncertainty-pivot is merged to main. The deadline is 2026-12-23.
+- Next agent action: when Sam replies, apply his changes to the sources, rebuild, and refresh the copies in resubmission-files/. Ask AOZ before editing the manuscript or the letters.
+- Open Aaron todos: get Sam's review and signature and upload by 2026-12-23 (blocks submission); decide whether to rerun the joint-against-offset comparison of the total counts like-for-like after submission (it is disclosed in the paper as not like-for-like, and no script computes its numbers).
 - Still running: nothing.
 
 ** sampling-depth-lit-review
@@ -23,6 +23,7 @@ status doc in this directory. Git history holds older versions of this file.
 * Dormant or closed
 
 * All status docs (newest first)
+- [[file:2026-12-22a-plosone-uncertainty-pivot.org]] 2026-12-22 plosone-uncertainty-pivot: Sam's final notes applied, letters rewritten and independently checked, package built and sent to Sam for sign-off.
 - [[file:2026-12-15b-plosone-uncertainty-pivot.org]] 2026-12-15 plosone-uncertainty-pivot: AOZ's editing pass and Sam's Wilcoxon recipe applied, draft ready for Sam, share-or-amount check run.
 - [[file:2026-12-15a-plosone-uncertainty-pivot.org]] 2026-12-15 plosone-uncertainty-pivot: candidate versions of Sam's Wilcoxon test run; waiting for his recipe and for review of the draft.
 - [[file:2026-12-14a-plosone-uncertainty-pivot.org]] 2026-12-14 plosone-uncertainty-pivot: Sam's notes applied, Methods and Results separated, tissue-domain material cut, new draft and verification supplement in Dropbox for Sam.
