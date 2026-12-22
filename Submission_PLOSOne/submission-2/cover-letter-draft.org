@@ -88,7 +88,7 @@ Sincerely,
 [[file:~/code/coverage-overleaf/jrssa/sub-2/cover-letter/aaronoz-signature.png]]
 
 Aaron Osgood-Zimmerman
-Chief Scientist, OZ Labs, State College, PA, USA
+OZ Labs, State College, PA, USA
 aaron@ozlabs.tech
 
 # Room for Sam's signature.
