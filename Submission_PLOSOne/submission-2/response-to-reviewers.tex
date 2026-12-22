@@ -102,8 +102,11 @@ over whole fields, and it sets each answer beside the answers commonly obtained 
 To do this we refitted each of the 790 genes that enter a ligand-receptor pair, with the same
 model, to obtain joint posterior draws, which the original analysis had not stored. The regions,
 transects and examples were fixed before any posterior comparison was computed. Five elements of
-the analysis were added later and are listed in S11 Appendix; one of them, the rank test on
-normalized counts, was added after the other results were known. On the section studied, many differences that look clear
+the analysis were added after that point, to give a fuller comparison with methods in common use,
+and they are listed in S11 Appendix. None changed the regions, transects, threshold or examples.
+Four were specified before their own results were computed. The fifth, the rank test on
+normalized counts, was added last and follows the standard log-normalization workflow of Seurat;
+it was not chosen on the basis of its results. On the section studied, many differences that look clear
 on the maps, or that are found by a test that treats locations as independent, are not supported once the
 uncertainty, and in particular its spatial correlation, is accounted for. The tissue-domain
 analysis that the original submission centered on is no longer in the manuscript, and we are
@@ -1000,7 +1003,8 @@ scales, so each control compares observed and null within one implementation, an
 appendix says which was used where.
 
 The faster implementation is exactly reproducible with a single thread and a fixed seed, and
-not otherwise: across eight replicate runs on identical input with four threads and no seed,
+not otherwise: across eight replicate runs on one input (the interaction fields from the stored
+fits, with the true pairing) with four threads and no seed,
 ELSA at radius 50 ranged from 0.053 to 0.067. For Seurat we have not established exact
 reproducibility. As an indirect check, an independently written script re-ran the published
 feature-depth sweep at six depths and at full depth: mean ELSA at radius 50 was within 0.012
