@@ -22,7 +22,7 @@ choices.
 
 * The design: a mirrored field built from our own fits
 1. Truth. For each gene of the seven example pairs (the 13 genes fixed in advance, see
-   =design/DESIGN.org=), take one fitted rate field as the true field lambda(s), the expected
+   =DESIGN.org= in this folder), take one fitted rate field as the true field lambda(s), the expected
    count per unit of total count at each of the 26,000 bins. The true interaction field of a pair
    is min(lambda_L(s), lambda_R(s)), as in the paper.
 2. Exact nulls by mirroring. Reflect each true field, and the total counts N(s), left to right
