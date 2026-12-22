@@ -29,9 +29,11 @@ Changes on 2026-12-21, apart from the renumbering:
   fits", as the manuscript does. No number changed.
 
 No longer staged: the notation-to-code table (old S9 Table, now Table A of S6 Appendix), the
-controls figure (old S10 Fig) and the operator comparison (old S15 Fig), which are Figs C and A of
-the appendix to the response letter (`../response-appendix-controls.tex`), and the old S16 Appendix,
-whose text is in that appendix.
+controls figure (old S10 Fig), the operator comparison (old S15 Fig) and the old S16 Appendix.
+These belonged to the tissue-domain analysis and are no longer part of the submission; the
+figures remain in `../figures-regenerated/` and the appendix source in
+`../plos-port/S16-controls-appendix.tex`. The response letter summarizes the three controls in
+its reply on controls and baselines.
 
 ## Kept on FigShare (S1 to S5 File)
 
@@ -52,8 +54,7 @@ recorded it (probably a difference between GB and GiB), and it has not been reme
 
 Three archives of the original submission belonged to the tissue-domain analysis and are no longer
 cited in the manuscript: HD embeddings (38 GB, its S5 File), ELSA analysis (322 MB, its S6 File)
-and Clusters vs features (2.2 GB, its S7 File). The appendix to the response letter refers to them
-by those original numbers.
+and Clusters vs features (2.2 GB, its S7 File).
 
 The `figshare.com/s/<hash>` links are private shares, not published DOIs. They are suitable for
 review and should be converted to public, DOI-minted items on acceptance, as the response letter

@@ -149,9 +149,11 @@ model. Three differences from `supp-4`:
 - `control.inla = list(int.strategy = "eb")`, empirical Bayes, so the hyperparameter posterior
   is not integrated over.
 
-The manuscript reports this comparison qualitatively ("no visible change, not quantified"),
-because the archived S3 File holds joint-model outputs rather than a joint-versus-offset
-difference. If a like-for-like comparison is wanted, it has to be run rather than recovered.
+The revised manuscript reports this comparison with numbers (pattern correlation 0.986 to 0.997,
+level difference 5.1% to 13.5%, median ratio of posterior standard deviations 0.998). Those numbers
+were computed in a working session on 2026-07-30 and no script that computes them is in the
+repository (noted 2026-12-21). Because of the two differences above, the comparison is not
+like-for-like, and the manuscript now says so. A like-for-like comparison would have to be run.
 
 ## Untracked work in progress
 

@@ -1,5 +1,5 @@
-## Build the controls figure for reviewer comment R2.8. It was S10 Fig until 2026-12-14 and is now
-## Fig C of the appendix to the response letter (response-appendix-controls.tex).
+## Build the controls figure for reviewer comment R2.8. It was S10 Fig until 2026-12-14 and is
+## no longer part of the submission (the response letter summarizes the controls in words).
 ##
 ## Panels
 ##   A  spatial permutation test, domain coherence: null distribution of mean ELSA(d50)

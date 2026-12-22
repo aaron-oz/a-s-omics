@@ -7,7 +7,8 @@ is a generated copy of it with the two upload switches set, so do not edit it; r
 everything that depends on it with the commands below, run from `Submission_PLOSOne/submission-2/`.
 There are seven main figures and supporting items S1 to S11; the staged files and how each is
 built are listed in `supporting-information/README-supporting-information.md`. The response letter
-now ends with an appendix, `response-appendix-controls.tex`, which it reads with `\input`.
+had an appendix on the tissue-domain controls for part of 2026-12-21; it was dropped the same day
+(AOZ), and the reply on controls now summarizes them in one paragraph.
 
 ```bash
 T=$(mktemp -d)

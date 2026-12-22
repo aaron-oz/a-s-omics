@@ -17,8 +17,7 @@ Dear Dr. D'Acquisto,
 Please find attached our revised manuscript, PONE-D-26-04349, originally submitted as "Spatial
 Modeling of Tissues for Morphogenic Field Analysis" and now titled "Comparing uncertain maps of
 ligand-receptor interaction with spatial Bayesian hierarchical models", together with a
-point-by-point response to the reviewers and the marked-up manuscript. The response opens with a
-summary of the revision and ends with an appendix. We thank you and the reviewers for a careful
+point-by-point response to the reviewers and the marked-up manuscript. The response opens with a summary of the revision. We thank you and the reviewers for a careful
 review, and you for the extension that made a thorough revision possible.
 
 The reviewers' comments did what we believe the best reviews do: they
@@ -38,7 +37,7 @@ independent, are not supported once the uncertainty, and in particular
 its spatial correlation, is accounted for. The tissue-domain analysis
 of the original submission has been removed, and we are considering
 making it a paper of its own. The controls the reviewers requested for
-it are reported in the response letter and its appendix. Because the
+it are summarized in the response letter. Because the
 changes are extensive, the revision summary and the clean manuscript
 will be easier to read than the marked-up copy, which we nonetheless
 provide as required.
@@ -52,8 +51,8 @@ academic editor and both reviewers. In summary:
   threshold, and our posterior with its spatial correlation removed. For the tissue domains,
   refitting the whole pipeline on spatially permuted data collapses them; they agree well above
   chance with the anatomical annotation published for the same section; and shuffling which
-  receptor is paired with which ligand does not make them less coherent, a result we report in
-  full with the limit it places on our conclusions.
+  receptor is paired with which ligand does not make them less coherent, which limits what that analysis can say
+  about signaling.
 - We positioned the work against the methods the reviewers named and against the closest
   precedents for the new analysis, and narrowed our contribution statement to the
   combination we offer.

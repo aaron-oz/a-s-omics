@@ -18,7 +18,7 @@ declare -A SRC=(
 )
 # 2026-12-21: seven figures, matching paper-plos-2026-12-15.tex. The plug-in figure (Fig 5 of the
 # 2026-10-23 numbering) is now Fig A of S11 Appendix; the operator comparison and the domain figure
-# are Figs A and B of the appendix to the response letter.
+# are no longer part of the submission.
 rm -f "$out/Fig8.tif" "$out/Fig9.tif"
 for f in Fig1 Fig2 Fig3 Fig4 Fig5 Fig6 Fig7; do
   # never upscale: an image drawn at a lower resolution gets that resolution, so it still
