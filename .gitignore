@@ -45,3 +45,6 @@ Submission_PLOSOne/submission-2/plos-port/paper-plos-20??-??-??-edits-from-sub-1
 Submission_PLOSOne/submission-2/plos-port/paper-plos-voice-claude-edits.*
 Submission_PLOSOne/submission-2/plos-port/*.synctex.gz
 Submission_PLOSOne/submission-2/plos-port/auto/
+
+# the built cover letter carries a signature image; keep it out of the repository
+Submission_PLOSOne/submission-2/cover-letter.pdf

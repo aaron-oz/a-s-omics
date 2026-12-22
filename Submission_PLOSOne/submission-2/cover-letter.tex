@@ -1,0 +1,50 @@
+% Cover letter for the revision of PONE-D-26-04349. GENERATED from cover-letter-draft.org on 2026-12-22;
+% edit the .org file and regenerate, or edit this file and stop using the .org one.
+% Build: pdflatex cover-letter.tex (once). The signature image lives outside this repository.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{parskip}
+\pagestyle{empty}
+\begin{document}
+\hfill December 2026
+
+Dear Dr. D'Acquisto,
+
+Please find attached our revised manuscript, PONE-D-26-04349, originally submitted as ``Spatial Modeling of Tissues for Morphogenic Field Analysis'' and now titled ``Comparing uncertain maps of ligand-receptor interaction with spatial Bayesian hierarchical models'', together with a point-by-point response to the reviewers and the marked-up manuscript. The response opens with a summary of the revision. We thank you and the reviewers for a careful review, and you for the extension that made a thorough revision possible.
+
+The reviewers' comments did what we believe the best reviews do: they encouraged us to think critically about our work, beyond the specific points raised. While reflecting on their comments on controls and baselines and on the reach of our claims, we concluded that what our framework offers beyond existing methods is a spatial posterior distribution over every gene field and every ligand-receptor interaction field, and that the paper should be about what these distributions make possible. The revision therefore reframes the paper. The revised manuscript asks whether differences between parts of these fields are supported by the data, for averages over regions, along transects and over whole fields, and sets each answer beside answers commonly obtained without a posterior. On the tissue section studied, many differences that look clear on the maps, or that are found by a test that treats locations as independent, are not supported once the uncertainty, and in particular its spatial correlation, is accounted for. The tissue-domain analysis of the original submission has been removed, and we are considering making it a paper of its own. The controls the reviewers requested for it are summarized in the response letter. Because the changes are extensive, the revision summary and the clean manuscript will be easier to read than the marked-up copy, which we nonetheless provide as required.
+
+The response letter addresses every comment from the journal, the academic editor and both reviewers. In summary:
+
+\begin{itemize}
+\item At Reviewer 2's request we added baselines and controls. Every comparison of an interaction field between regions is now set against a rank test that treats locations as independent (applied to the smoothed map and to normalized counts), the smoothed map read against a threshold, and our posterior with its spatial correlation removed. For the tissue domains, refitting the whole pipeline on spatially permuted data collapses them; they agree well above chance with the anatomical annotation published for the same section; and shuffling which receptor is paired with which ligand does not make them less coherent, which limits what that analysis can say about signaling.
+\item We positioned the work against the methods the reviewers named and against the closest precedents for the new analysis, and narrowed our contribution statement to the combination we offer.
+\item We rewrote the model specification, added an appendix with a table mapping every mathematical symbol to the code that implements it, documented the analysis repository for reproduction, and built the figures from scripts at the journal's page size.
+\item In re-deriving our results from the archived outputs we found and corrected several errors of our own, including two feature counts, the reading of one column of Table 1, and statements about two figures of the original submission that our saved data did not support. These are listed under ``Additional corrections'' in the response letter.
+\item We have narrowed the paper's claims to match the evidence: the analysis uses one field of view of one section, and the inferred fields are a proxy for the potential for signaling rather than a measurement of it.
+\end{itemize}
+
+Funding Statement, unchanged in content; it now appears only in the Funding Statement and no longer in the manuscript text:
+
+\begin{quote}
+This work was supported by T32GM086287 from the NIGMS, and laboratory startup funds from the Yale School of Medicine, the Yale Department of Anesthesiology, and Bucknell University. The opinions expressed are those of the authors and do not necessarily represent the thoughts or opinions of NIGMS, NIH, or the United States government. The funders had no role in study design, data collection and analysis, decision to publish, or preparation of the manuscript.
+\end{quote}
+
+Thank you for your consideration.
+
+Sincerely,
+
+\includegraphics[width=4cm]{/var/home/aoz/code/coverage-overleaf/jrssa/sub-2/cover-letter/aaronoz-signature.png}
+
+Aaron Osgood-Zimmerman\\
+Chief Scientist, OZ Labs, State College, PA, USA\\
+aaron@ozlabs.tech
+
+\vspace{1.6cm}
+
+Micha Sam Brickman Raredon\\
+Yale School of Medicine, New Haven, CT, USA\\
+michasam.raredon@yale.edu
+\end{document}
