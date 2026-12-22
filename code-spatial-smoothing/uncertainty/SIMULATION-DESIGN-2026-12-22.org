@@ -1,0 +1,96 @@
+#+TITLE: Ground-truth simulation for the region comparisons: design sketch, not built
+#+DATE: 2026-12-22
+
+* Status
+This is a design sketch written on 2026-12-22 by an agent, during the round-1 revision of the
+PLOS ONE manuscript PONE-D-26-04349 (Aaron Osgood-Zimmerman, AOZ, and Micha Sam Brickman Raredon).
+Nothing here has been run. AOZ decided on 2026-12-22 not to run a simulation for that revision.
+The response letter (=Submission_PLOSOne/submission-2/response-to-reviewers.tex=, reply to
+Reviewer 2 on controls and baselines) offers one "if the reviewers would find it useful". Build
+this only if the reviewers ask, or if AOZ asks.
+
+* Why
+The paper shows that the joint posterior and the rank tests disagree about how many differences
+between regions the data support (46% of 19,201 comparisons for the joint posterior, 90% for a
+Wilcoxon rank-sum test on the smoothed map). Neither number is tied to a known truth, so the
+paper cannot say that one method is more often right. Reviewer 2 listed "simulated datasets with
+known ground truth" among possible controls.
+
+AOZ's concern (2026-12-22): there are very many ways to set a ground truth, and an open-ended
+simulation study invites endless questions. The design below is meant to have almost no free
+choices.
+
+* The design: a mirrored field built from our own fits
+1. Truth. For each gene of the seven example pairs (the 13 genes fixed in advance, see
+   =design/DESIGN.org=), take one fitted rate field as the true field lambda(s), the expected
+   count per unit of total count at each of the 26,000 bins. The true interaction field of a pair
+   is min(lambda_L(s), lambda_R(s)), as in the paper.
+2. Exact nulls by mirroring. Reflect each true field, and the total counts N(s), left to right
+   about the vertical midline of the field of view (200 by 130 bins). The mirrored field is
+   continuous at the seam and keeps the spatial structure of the fitted field. A region and its
+   mirror image then have identical truth and identical total counts, so the true ratio of their
+   regional averages is exactly 1, and any call of "different" is a false positive.
+3. Known non-nulls. The 13 fixed region comparisons of the paper have known true ratios in the
+   mirrored field. Most are not equal to 1.
+4. Simulate. Draw counts y(s) from Poisson(N(s) * lambda(s)) for each gene, R times.
+5. Rerun the paper's pipeline unchanged on each simulated data set: refit each gene with the
+   paper's model, priors and mesh; draw 1,000 joint posterior samples; form the posterior of the
+   interaction field draw by draw; compute the region comparisons with the same code.
+6. Report, for the joint posterior, the posterior with its spatial correlation removed, the
+   Wilcoxon rank-sum test on the smoothed (plug-in) map, and the Wilcoxon rank-sum test on
+   log-normalized counts:
+   - the share of mirror pairs called different (nominal 5% for the posterior intervals and for
+     the tests at level 0.05);
+   - for the posteriors, the share of 95% intervals that contain the true ratio;
+   - for the non-null comparisons, the share called different with the correct direction.
+
+* Choices that remain, with the default proposed
+| Choice | Default | Alternative |
+|--------+---------+-------------|
+| Which genes | The 13 genes of the seven example pairs, fixed before any posterior comparison | Add Cd44 |
+| What the true field is | One posterior draw per gene from the stored joint draws, fixed seed | The posterior median field, which is smoother than a draw |
+| Mirror axis | Vertical midline of the field of view | Horizontal midline |
+| Mirror regions tested | The five fixed boxes, each against its mirror image | Also the five anatomical regions, where they lie on one side |
+| Replicates R | 100 | 50 for a first pass |
+
+* Fidelity table (to be completed and checked by AOZ before anything is built)
+The simulation must test the paper's method, not a cheaper relative of it. Every row must stay
+SAME unless AOZ approves a change.
+| Element | Paper | Simulation | Status |
+|---------+-------+------------+--------|
+| Likelihood | Poisson, observed total count as fixed offset | same | SAME |
+| Priors | P(range < 500) = 0.95, P(SD > 0.1) = 0.05 | same | SAME |
+| Mesh and SPDE settings | as in =klone/uq-stage1.R= | same script | SAME |
+| Posterior draws | 1,000 joint draws per gene | same | SAME |
+| Interaction field | minimum of ligand and receptor, draw by draw | same | SAME |
+| Region contrasts and intervals | =klone/uq-stage2.R= and =klone/analyze-systematic.R= | same code | SAME |
+| Rank tests | as in =klone/analyze-systematic.R= and =klone/standardize-first-wilcoxon.R= | same code | SAME |
+| Data | observed counts | counts simulated from fitted fields | CHANGED, this is the point of the study |
+| Field of view | observed | mirrored about the midline | CHANGED, untested: the mirrored field has a symmetry that real tissue lacks |
+
+* What it would and would not show
+- It would show the false-positive rate, coverage and power of each method when the truth is
+  known and has realistic spatial correlation.
+- The truth comes from the paper's own model class. The simulation therefore tests calibration
+  when the model is roughly right. It does not test robustness to a wrong model (overdispersed
+  counts, non-stationary fields). A second arm with a deliberately different generator would
+  address that, and it is where the choices multiply, so it is left out by design.
+- The result may not favor the joint posterior. It could turn out too conservative or too
+  liberal. That is a possible outcome and should be reported as found.
+
+* Cost (rough, not measured for this design)
+- One fit per gene per replicate. Measured on the klone cluster on 2026-10-21
+  (=klone/README.org=): 5 minutes 20 seconds for one gene alone, 16 to 23 minutes for a batch
+  of ten.
+- 13 genes times 100 replicates is 1,300 fits. Rough estimate from those timings: 40 to 110
+  core-hours. On klone this belongs on the idle-cycle partition (=ckpt=), with requeue and a
+  throttled array, sized from one measured task.
+- Writing the driver, a pilot (two pairs, 20 replicates), the full run and the write-up: rough
+  guess, two to three working days.
+
+* First steps if this is built
+1. AOZ checks the fidelity table and rules on the "Choices that remain".
+2. Write the truth-and-mirror step and verify that mirror regions have identical truth.
+3. Pilot locally on two pairs and 20 replicates; check that the refit of simulated data recovers
+   the true field to within the posterior intervals at most bins.
+4. Measure one task on klone, then size and submit the full array.
