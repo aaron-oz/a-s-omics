@@ -922,7 +922,7 @@ against a reference embryo atlas. The comparison is thus between two partitions 
 tissue section, which is unavoidable, since a concordance check is only meaningful against
 annotations of the same specimen. The two partitions are nonetheless built from very
 different features, theirs from binned expression across all genes and ours from the
-inferred interaction fields of 1477 ligand-receptor pairs, and the manual labeling step brings in
+inferred interaction fields of 1,477 ligand-receptor pairs, and the manual labeling step brings in
 anatomical knowledge from outside the dataset. We note in the appendix that the two
 controls answer different questions: the coordinate shuffle asks whether the structure is
 real, and the concordance comparison asks whether the structure that survives is anatomically
@@ -973,12 +973,12 @@ true pairing sat inside the shuffled distribution, with 24 of the 99 shuffles mo
 The direction of the small difference is not consistent between implementations, and we read
 the result as no detectable effect of the pairing on domain coherence.
 
-That is not the same as the pairing carrying no information. True pairings produced 1449
+That is not the same as the pairing carrying no information. True pairings produced 1,449
 numerically distinct interaction fields. This count needs no clustering, so we computed it
-for 9,999 shuffled pairings: they produced 1424 on average (standard deviation 5.9), and only
-one reached 1449 or more, a permutation $p$ of 0.0002. True partners are also more alike in spatial pattern
+for 9,999 shuffled pairings: they produced 1,424 on average (standard deviation 5.9), and only
+one reached 1,449 or more, a permutation $p$ of 0.0002. True partners are also more alike in spatial pattern
 than random partners matched for how consistently one partner is the smaller of the two
-(mean Pearson correlation 0.111 against 0.068 across the 1477 pairs; paired $t$-test
+(mean Pearson correlation 0.111 against 0.068 across the 1,477 pairs; paired $t$-test
 $p = 4 \times 10^{-21}$, which is too small because the pairs share genes), although even random partners are positively correlated, so the
 pairing-specific part is modest. Our working interpretation, which we have not tested
 directly, is that the common-minimum operator on raw counts passes little of this
@@ -1327,24 +1327,24 @@ clustering contains four exactly duplicated rows, which we traced to input files
 duplicated and then read in alongside their originals. The four affected interactions are PDGFC-PDGFRA, PDGFC-PDGFRB, PDGFD-PDGFRA, and
 PDGFD-PDGFRB, and in each case the duplicate is numerically identical to its counterpart. The
 correct number of ligand-receptor interactions computable from the 912 fitted features is
-therefore 1477, which we confirmed by re-deriving it from the FANTOM5 pairings and checking
+therefore 1,477, which we confirmed by re-deriving it from the FANTOM5 pairings and checking
 it against the 1481 rows of the clustered object.
 
-These 1477 interactions are not 1477 numerically distinct fields. Because each field is the
+These 1,477 interactions are not 1,477 numerically distinct fields. Because each field is the
 pointwise minimum of its ligand and receptor fields, interactions that share a partner which is
 the smaller of the two at every location all reduce to that partner's field. For example,
 seven interactions of the ligand GDF9 with different receptors yield one and the same field.
-Counting this way, the 1477 interactions give 1449 numerically distinct fields. This is a
+Counting this way, the 1,477 interactions give 1,449 numerically distinct fields. This is a
 property of the minimum operator rather than an error, and we now state it in the manuscript
 alongside the count of interactions. Separately, 1481 was never the right figure
-for the 918-gene list either: 1493 FANTOM5 pairs have both partners among the 918 curated
+for the 918-gene list either: 1,493 FANTOM5 pairs have both partners among the 918 curated
 genes. We have corrected the count wherever it appears, including the upper limit of the
 feature-depth sweep in the domain figure (Fig B of the appendix).
 
 The duplication affected only the clustering of the tissue-domain analysis, which is no longer in
 the manuscript. We do not expect that it changed those results materially, but we have not
 measured it directly.
-The duplication gives four of the 1477 interactions twice their intended weight in a clustering
+The duplication gives four of the 1,477 interactions twice their intended weight in a clustering
 over more than a thousand scaled dimensions. As an indirect check, a re-run of the full-depth
 clustering without the duplicated columns, by an independently written script, gave a mean
 ELSA at radius 50 of 0.1236 against the published 0.1237, and 19 domains against 20. Because
@@ -1373,7 +1373,7 @@ without it.
 
 Because the published experiment admitted features in order of variance, it confounded the
 number of features with which features they were. We have added a control that admits random
-subsets of the same sizes (19 per depth). Mean ELSA at radius 50 then falls steadily with
+subsets of the same sizes (19 per depth, 18 at one depth). Mean ELSA at radius 50 then falls steadily with
 depth, from 0.372 at 10 features to 0.120 at 1000, with most of the change by a few hundred
 features. The rise and fall of coherence in the published curve does not appear with random
 subsets, which suggests it reflects the order of admission rather than the number of
