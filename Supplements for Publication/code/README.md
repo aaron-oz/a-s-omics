@@ -12,7 +12,22 @@ files carry the per-directory detail:
 - `omics-analysis/README.md` — the feature-selection, clustering, and figure stages
   (stages 2, 5, 6, 7, 8)
 
-The controls reported in the manuscript's *Controls* section are a separate body of code
+**Numbering (note added 2026-12-21).** This document describes the pipeline of the original
+submission and uses its numbering. In the revised manuscript:
+
+- S1 to S4 File keep their numbers, and the interactive fields (S8 File here) are S5 File.
+- The archives called S5, S6 and S7 File here (HD embeddings, ELSA analysis, clusters against
+  features) belonged to the tissue-domain analysis, which is no longer in the manuscript, and are
+  no longer cited there.
+- "Fig 5" and "Fig 6" here are the operator comparison and the domain figure of the original
+  submission. Neither is in the revised manuscript; rebuilt versions are in
+  `Submission_PLOSOne/submission-2/figures-regenerated/`.
+- The notation-to-code table (S9 Table here) is Table A of S6 Appendix. The controls figure
+  (S10 Fig here) is no longer part of the submission.
+- The uncertainty-aware comparisons that are the main results of the revised manuscript are a
+  separate body of code, at `code-spatial-smoothing/uncertainty/` in the repository root.
+
+The controls for the tissue domains are also a separate body of code
 with its own documentation, at `code-spatial-smoothing/controls/README.md` in the repository
 root. They are not part of the pipeline below; they consume its outputs.
 
@@ -336,19 +351,25 @@ all rownames.
 
 ## Which script made which figure
 
-| Manuscript item | Made by | Notes |
+| Item of the revised manuscript | Made by | Notes |
 |---|---|---|
-| Fig 1, Fig 2 | no script | Schematics, drawn by hand |
-| Fig 3, Fig 4 | stage 3, `02-array-run-model.R` | Per-feature `quilt.plot` panels. Composite assembly was by hand in Illustrator; no layout script exists. Regenerated panels at correct aspect are in `Submission_PLOSOne/submission-2/figures-regenerated/panels/` with a placement table |
-| Fig 5 | stage 6 | ggplot panels; composite assembled by hand |
-| Fig 6 rows 1--5 | stage 7 | |
-| Fig 6 rows 6--7 | stage 8 | |
+| Fig 1 | `Submission_PLOSOne/submission-2/figures-regenerated/fig1-schematic.R` | Redrawn in code for the revision |
+| Fig 2 | `Submission_PLOSOne/submission-2/figures-regenerated/fig2-data-parameters.R` | Redrawn in code for the revision |
+| Fig 3, Fig 4 | panels from stage 3, `02-array-run-model.R`; composites from `figures-regenerated/regenerate-figs-3-4.R` and `compose-figs-3-4.R` | The composites of the original submission were assembled by hand; these are scripted |
+| Figs 5 to 7 | `code-spatial-smoothing/uncertainty/paper-figs/make-main-figs.R` | Region, transect and whole-field comparisons |
 | Table 1 | stage 4, collation block | Reproduces exactly from the archived per-feature score files |
-| S10 Fig | `Submission_PLOSOne/submission-2/figures-regenerated/make-controls-figure.R` | The controls figure; has a generating script, unlike Figs 3--6 |
-| S9 Table | `Submission_PLOSOne/submission-2/plos-port/S9-notation-to-code.tex` | Maps each symbol in the model specification to the code that implements it |
+| S6 Appendix | `Submission_PLOSOne/submission-2/plos-port/S6-model-details.tex` | Model details and the notation-to-code table |
+| S7 to S10 | see `Submission_PLOSOne/submission-2/supporting-information/README-supporting-information.md` | Sources of each staged supporting item |
+| S11 Appendix, Fig A | `code-spatial-smoothing/uncertainty/jensen-bias-figure.R` | Plug-in fields against their posteriors |
 
-The composite assembly of Figs 3 through 6 was done by hand and no layout script survives.
-This is stated rather than implied: the panels are reproducible, the composites are not.
+| Figure of the original submission, not in the revised manuscript | Made by | Notes |
+|---|---|---|
+| Operator comparison (Fig 5 of the original submission) | panels from stage 6; composite from `figures-regenerated/regenerate-fig5.R` | |
+| Domain figure (Fig 6 of the original submission) | rows 1 to 5 from stage 7, the three-dimensional surfaces from stage 8; composite from `figures-regenerated/regenerate-fig6.R` | The surface renderings are reproduced from the original figure |
+| Controls figure (summarizes two of the three tissue-domain controls) | `figures-regenerated/make-controls-figure.R` | |
+
+The composites of the original submission's Figs 3 to 6 were assembled by hand, and no layout
+script for those originals survives. The figures listed above replace them.
 
 ---
 

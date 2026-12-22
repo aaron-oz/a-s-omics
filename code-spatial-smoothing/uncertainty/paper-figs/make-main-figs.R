@@ -78,7 +78,7 @@ key_b <- ggplot(data.frame(cat = factor(names(cat4), names(cat4)), x = 1, y = 4:
 regfig <- function(fields, file, ncol, h, map = TRUE, title_b = "B  Ratio of regional averages") {
   r <- fread(file.path(pd, "results-shuffle-regional.csv"))[field %in% fields]
   r[, field := factor(field, levels = fields)]
-  nm <- if (map) abbr else nice   # the main figure uses the abbreviations defined in its map
+  nm <- abbr   # both figures use the abbreviations defined in the map of the main figure (the SI figure spelled the names out until 2026-12-21)
   r[, cmp := factor(paste(nm[r1], "/", nm[r2]), levels = rev(unique(paste(nm[r1], "/", nm[r2]))))]
   r[, cat := lab(looks_diff, credible)][, y := as.numeric(cmp)]
   g <- ggplot(r) + geom_vline(xintercept = 1, color = "grey50", linewidth = 0.3) +
@@ -179,10 +179,10 @@ g <- g + plot_layout(heights = c(1, 1, 1, 0.33))
 save(g, "fig-wholefield-main.png", 7.5, 5.1)
 cat("done\n")
 
-## ---- SI: cross-field regional comparison (added to S12 Fig under the all-pairs region figure)
+## ---- SI: cross-field regional comparison (appended under the all-pairs region figure to make S8 Fig, formerly S12 Fig; see supporting-information/README)
 x <- fread(file.path(pd, "results-crossfield-regional.csv"))
 x <- merge(x, fread(file.path(pd, "results-shuffle-crossfield.csv"))[, .(region, dec_lo, dec_hi)], by = "region")
-x[, cat := lab(looks_diff, credible)][, reg := factor(nice[region], levels = rev(nice))]
+x[, cat := lab(looks_diff, credible)][, reg := factor(abbr[region], levels = rev(abbr))]
 gx <- ggplot(x, aes(y = reg)) + geom_vline(xintercept = 1, color = "grey50", linewidth = 0.3) +
   annotate("rect", xmin = 1 / 1.25, xmax = 1.25, ymin = -Inf, ymax = Inf, fill = "grey88") +
   geom_segment(aes(x = lo, xend = hi, yend = reg, color = cat), linewidth = 0.6) +

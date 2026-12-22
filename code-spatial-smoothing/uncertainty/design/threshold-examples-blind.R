@@ -1,7 +1,7 @@
 ## Blind version of threshold-examples.png for a second rater (REVIEW-2026-10-29.org item P4):
 ## the same five panels, same seed-drawn instances (threshold-examples.csv), same color scaling,
 ## but with NO regional averages and NO ratio printed, and panel letters re-shuffled with a fixed
-## seed so the rater cannot match them to S11 Fig B. Key written to threshold-examples-blind-key.csv.
+## seed so the rater cannot match them to S7 Fig B (formerly S11 Fig B). Key written to threshold-examples-blind-key.csv.
 ## Rebuilds the plug-in rate fields from the published common-minimum matrix, as analyze-systematic.R does.
 ## Run: OMP_NUM_THREADS=1 distrobox enter emacs-r -- Rscript threshold-examples-blind.R
 suppressMessages({library(data.table); library(ggplot2); library(patchwork)})
